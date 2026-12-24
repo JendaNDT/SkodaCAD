@@ -1,0 +1,49 @@
+stavy prvků: [('prurez', 'ok', ''), ('deska', 'ok', 'Počet těles: 0 → 1.')]
+obálka dílu: [-30.0, -40.0, 0.0, 30.0, 0.0, 10.0]
+objem: 22820.64 (očekávaný 60*40*10 - 0.5*6.552*9*40 = 22820.64 )
+map_error: ''
+bodů celkem: 11940, nezměřených (None): 1664
+plocha celkem: 7245.2 mm², nezměřená: 1016.7 mm² = 14.03 %
+nejmenší ZMĚŘENÁ tloušťka: 10.0  area_below: 0
+--- ThicknessMap.summary() ---
+   Nejtenčí místo: 10.00 mm (X -29.72  Y -39.17  Z 0.00)
+   Nejčastější tloušťka: 10.00 mm, největší: 60.00 mm
+   Celý díl má stěnu aspoň 5.00 mm – vyhovuje.
+   11940 bodů po 2.0 mm, výpočet 0.8 s
+bod nahoře x=0.05: RayCaster.thickness -> (None, True); první průsečík dolů (skutečný materiál pod bodem) = 1.137 mm
+bod nahoře x=0.5: RayCaster.thickness -> (None, True); první průsečík dolů (skutečný materiál pod bodem) = 2.374 mm
+bod nahoře x=1.0: RayCaster.thickness -> (None, True); první průsečík dolů (skutečný materiál pod bodem) = 3.747 mm
+--- audit ---
+přehled: tl Mapa tloušťky stěny (mapa tloušťky stěny): spočítáno – Tloušťka aspoň mez 85,97 %, Pod mezí 0,00 %, Tloušťku nejde změřit 14,03 %; problémových míst 1.
+podíly: [('Tloušťka aspoň mez', 85.97), ('Pod mezí', 0.0), ('Tloušťku nejde změřit', 14.03)]
+uncertain_percent (sloupec „Nelze spolehlivě vyhodnotit“): 14.03
+souhrn metody v auditu:
+   Nejtenčí místo: 10.00 mm (X -29.72  Y -39.17  Z 0.00)
+   Nejčastější tloušťka: 10.00 mm, největší: 60.00 mm
+   Celý díl má stěnu aspoň 5.00 mm – vyhovuje.
+   11940 bodů po 2.0 mm, výpočet 0.6 s
+HTML zprávy obsahuje slovo „vyhovuje“: True
+   řádek HTML: <li>Celý díl má stěnu aspoň 5.00 mm – vyhovuje.</li>
+HTML obsahuje „Tloušťku nejde změřit“: True
+zapsáno: ['/tmp/claude-0/s/881969570313/scratchpad/pokusy/skica-vykres-K1-audit/zprava.html', '/tmp/claude-0/s/881969570313/scratchpad/pokusy/skica-vykres-K1-audit/mista.csv', '/tmp/claude-0/s/881969570313/scratchpad/pokusy/skica-vykres-K1-audit/mapa-tloustky.csv']
+  místo TL-01: Tloušťku nejde změřit, 1016.7 mm² (14.03 %), střed (3.433862619911318e-16, -20.0, 5.971858490779968)
+--- CLI (návratový kód 0 ) ---
+Model: K1 deska s V drážkou (/tmp/claude-0/s/881969570313/scratchpad/pokusy/skica-vykres-K1-model.json)
+Parametry: 
+Strom prvků:
+  ✓ Skica „Průřez“
+  ✓ Vysunutí „Deska“ – Počet těles: 0 → 1.
+Vlastnosti dílu:
+  Objem:     22 821 mm³ (22.82 cm³)
+  Povrch:    7 245 mm²
+  Hmotnost:  0.179 kg (ocel, 7.85 g/cm³)
+  Rozměry:   60.00 × 40.00 × 10.00 mm
+  Těžiště:   X 0.00  Y -20.00  Z 5.10 mm
+  Počet těles: 1
+Mapa tloušťky stěny:
+  Nejtenčí místo: 10.00 mm (X -29.72  Y -39.17  Z 0.00)
+  Nejčastější tloušťka: 10.00 mm, největší: 60.00 mm
+  Celý díl má stěnu aspoň 5.00 mm – vyhovuje.
+  11940 bodů po 2.0 mm, výpočet 0.7 s
+Uloženo: /tmp/claude-0/s/881969570313/scratchpad/pokusy/skica-vykres-K1-out/skica-vykres-K1-model.step, /tmp/claude-0/s/881969570313/scratchpad/pokusy/skica-vykres-K1-out/skica-vykres-K1-model-tloustka.csv
+

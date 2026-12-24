@@ -1,0 +1,40 @@
+Face.radius válce: None
+1) klik na válec: řádků v panelu Měření = 0 | stavový řádek: 'Vybraný prvek  ·  pravým tlačítkem skica nebo díra na ploše,' | okna s chybou: []
+2) klik na válec + horní plochu: řádky Měření = ['Úhel osy a plochy: 90.00°', 'Nejkratší vzdálenost: 0.00 mm']
+   akce uložit: 'Uložit měření do modelu: Úhel osy a plochy: 90.00°' povolená = True
+Neočekávaná chyba:
+Traceback (most recent call last):
+  File "/home/user/SkodaCAD/src/skodacad/gui/main_window.py", line 311, in <lambda>
+    action.triggered.connect(lambda _checked=False: slot())
+                                                    ~~~~^^
+  File "/home/user/SkodaCAD/src/skodacad/gui/main_window.py", line 3513, in save_measurement
+    measurement_id = self._busy(
+        lambda: self.session.add_measurement(picked, value.kind, point))
+  File "/home/user/SkodaCAD/src/skodacad/gui/main_window.py", line 3876, in _busy
+    return work()
+  File "/home/user/SkodaCAD/src/skodacad/gui/main_window.py", line 3514, in <lambda>
+    lambda: self.session.add_measurement(picked, value.kind, point))
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/SkodaCAD/src/skodacad/session.py", line 1379, in add_measurement
+    record = new_measurement(self.result.part, faces, edges, kind, point,
+                             document.measurements)
+  File "/home/user/SkodaCAD/src/skodacad/measure.py", line 504, in new_measurement
+    record[key] = reference_for(part, item, point)  # bod rozhodne jen u kliknuté plochy
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/user/SkodaCAD/src/skodacad/measure.py", line 381, in reference_for
+    reference = face_reference(item, point)
+  File "/home/user/SkodaCAD/src/skodacad/measure.py", line 372, in face_reference
+    spec["radius"] = _round_number(face.radius, 6)
+                     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/user/SkodaCAD/src/skodacad/measure.py", line 357, in _round_number
+    rounded = round(value, decimals) + 0.0
+              ~~~~~^^^^^^^^^^^^^^^^^
+TypeError: type NoneType doesn't define __round__ method
+
+   uložených měření před/po: 0 / 0
+   zobrazená okna: [('critical', 'Neočekávaná chyba', "TypeError: type NoneType doesn't define __round__ method\n\nPodrobnosti jsou v souboru:\n/tmp/claude-0/s/881969570313/scratchpad/pokusy/home/skodacad-K2.log")]
+3) kóta průměru přidána: d1 | seznam kót v okně: ["d1 — ✕ Průměr otvoru: unsupported operand type(s) for *: 'NoneType' and 'int'"]
+   náhled listu – popisek: 'Pracovní náhled pohledů, řezu a kót. Zkontroluj čitelnost a výrobní údaje před exportem.'
+   náhled listu – popisek: "Nezobrazené kóty – oprav jejich vazbu nebo umístění:\nKóta d1: unsupported operand type(s) for *: 'NoneType' and 'int'"
+   okna: []
+log neočekávaných chyb: /tmp/claude-0/s/881969570313/scratchpad/pokusy/home/skodacad-K2.log existuje = False

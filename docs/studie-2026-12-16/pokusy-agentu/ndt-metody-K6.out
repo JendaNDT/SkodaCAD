@@ -1,0 +1,45 @@
+VERSION = 38, podporované 1–38
+
+== 1) klíč × číslo verze souboru (1 až 23)
+klíč pt (formát 19): přijato u verzí 1–23 (23 z 23), odmítnuto u: žádné
+    z toho verze nižší než 19: 18 (např. verze 1: přijato)
+klíč mt (formát 20): přijato u verzí 1–23 (23 z 23), odmítnuto u: žádné
+    z toho verze nižší než 20: 19 (např. verze 1: přijato)
+klíč rt (formát 21): přijato u verzí 1–23 (23 z 23), odmítnuto u: žádné
+    z toho verze nižší než 21: 20 (např. verze 1: přijato)
+klíč ndt.design (formát 22): přijato u verzí 1–23 (23 z 23), odmítnuto u: žádné
+    z toho verze nižší než 22: 21 (např. verze 1: přijato)
+kontrola, že se klíč opravdu načetl a zkontroloval (verze 1):
+    pt: hodnota po načtení zachována beze změny: True
+    mt: hodnota po načtení zachována beze změny: True
+    rt: hodnota po načtení zachována beze změny: True
+    ndt.design: hodnota po načtení zachována beze změny: True
+    pt s nesmyslnou hodnotou (tool_mm = -5), verze 1: ODMÍTNUTO (NDT studie „s1“: Hlavní nástroj – průměr [mm] musí být číslo 0,5–200.)
+    klíč rt u PT studie, verze 1: ODMÍTNUTO (NDT studie „s1“: nastavení RT („rt“) má jen RT (radiografická) studie.)
+srovnání – klíče, které číslo verze hlídají:
+    step_import ve verzi 23: ODMÍTNUTO (Import STEP vyžaduje formát modelu verze 24.)
+    drawing ve verzi 24: ODMÍTNUTO (Uložený výkres vyžaduje formát modelu verze 25.)
+
+== 2) dodané ukázky examples/ndt (jen čtení)
+examples/ndt/cilove_objemy/koutovy_svar_objem.json: verze v souboru 16, klíče žádají 16 (s1.target); načtení: přijato
+examples/ndt/cilove_objemy/tupy_svar_objem.json: verze v souboru 16, klíče žádají 21 (s2.rt); načtení: přijato  <-- číslo neodpovídá
+examples/ndt/deska.json: verze v souboru 13, klíče žádají 13 (ndt); načtení: přijato
+examples/ndt/kapsa.json: verze v souboru 13, klíče žádají 13 (ndt); načtení: přijato
+examples/ndt/koutovy_svar.json: verze v souboru 13, klíče žádají 13 (ndt); načtení: přijato
+examples/ndt/navrh_kapsa.json: verze v souboru 22, klíče žádají 22 (ndt.design); načtení: přijato
+examples/ndt/otvor.json: verze v souboru 13, klíče žádají 21 (s2.rt); načtení: přijato  <-- číslo neodpovídá
+examples/ndt/pristup.json: verze v souboru 13, klíče žádají 13 (ndt); načtení: přijato
+examples/ndt/sterbina.json: verze v souboru 18, klíče žádají 13 (ndt); načtení: přijato
+examples/ndt/trubka.json: verze v souboru 13, klíče žádají 13 (ndt); načtení: přijato
+examples/ndt/tupy_svar.json: verze v souboru 13, klíče žádají 13 (ndt); načtení: přijato
+examples/ndt/zebro.json: verze v souboru 13, klíče žádají 13 (ndt); načtení: přijato
+ukázek s nižším číslem, než žádají jejich klíče: 2
+
+== 3) co zapíše uložení (do scratchpadu, ukázka se nemění)
+examples/ndt/otvor.json: verze v souboru 13 -> po uložení 24; klíč rt zůstal: True
+model verze 1 s klíčem pt: to_dict() zapíše verzi 24
+model verze 1 s klíčem mt: to_dict() zapíše verzi 24
+model verze 1 s klíčem rt: to_dict() zapíše verzi 24
+model verze 1 s klíčem ndt.design: to_dict() zapíše verzi 24
+model verze 1 bez NDT: to_dict() zapíše verzi 24
+ukázka beze změny: True

@@ -1,0 +1,23 @@
+
+=== 1) sestavy beze změn, u dílu uživatel zvolí Zrušit
+před zavřením: díl neuložený=True (D=210), sestav otevřeno 2: „Krabička s víčkem – krabicka_s_vickem.json – sestava ŠkodaCAD“ neuložená=False; „Deska se šroubem M3 – deska_se_sroubem.json – sestava ŠkodaCAD“ neuložená=False
+w.close() vrátilo False; hlavní okno: okno vidět, díl stále neuložený=True, D=210
+položené dotazy v pořadí:
+   [MainWindow] Neuložené změny: Model má neuložené změny. Uložit je? → odpověď Cancel
+sestava 1: okno ZRUŠENO (objekt už neexistuje); sestava 2: okno ZRUŠENO (objekt už neexistuje); hlavní okno eviduje sestav: 0
+
+=== 2) jedna sestava neuložená: u sestavy Zahodit, u dílu Zrušit
+před zavřením: díl neuložený=True (D=210), sestav otevřeno 2: „Krabička s víčkem – krabicka_s_vickem.json – sestava ŠkodaCAD“ neuložená=False; „Deska se šroubem M3 – deska_se_sroubem.json – sestava ŠkodaCAD“ neuložená=True
+w.close() vrátilo False; hlavní okno: okno vidět, díl stále neuložený=True, D=210
+položené dotazy v pořadí:
+   [AssemblyWindow] Neuložené změny: Sestava má neuložené změny. Uložit je? → odpověď Discard
+   [MainWindow] Neuložené změny: Model má neuložené změny. Uložit je? → odpověď Cancel
+sestava 1: okno ZRUŠENO (objekt už neexistuje); sestava 2: okno ZRUŠENO (objekt už neexistuje); hlavní okno eviduje sestav: 0
+
+=== 3) jedna sestava neuložená: u sestavy Zrušit (díl se už neptá)
+před zavřením: díl neuložený=True (D=210), sestav otevřeno 2: „Krabička s víčkem – krabicka_s_vickem.json – sestava ŠkodaCAD“ neuložená=False; „Deska se šroubem M3 – deska_se_sroubem.json – sestava ŠkodaCAD“ neuložená=True
+w.close() vrátilo False; hlavní okno: okno vidět, díl stále neuložený=True, D=210
+položené dotazy v pořadí:
+   [AssemblyWindow] Neuložené změny: Sestava má neuložené změny. Uložit je? → odpověď Cancel
+sestava 1: okno ZRUŠENO (objekt už neexistuje); sestava 2: okno vidět; hlavní okno eviduje sestav: 1
+exit 0

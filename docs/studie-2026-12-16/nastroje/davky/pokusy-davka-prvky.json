@@ -1,0 +1,34 @@
+[
+ {
+  "id": "prvky-K1",
+  "druh": "riziko",
+  "oblast": "Výběr ploch a hran významem, pokročilé prvky modelování a import STEP",
+  "popis": "Synchronní import STEP může zůstat viset. `StepTask._receive` chytá jen `EOFError` a `OSError`; jiná výjimka při příjmu odpovědi (chyba rozbalení, nedostatek paměti) nezveřejní žádný výsledek, dohled po skončení procesu tiše skončí a `poll()` pak vrací pořád None. Smyčka v `build_step_import` nemá vlastní časový limit. Okno se tomu vyhne (dialog jde zrušit, přepočet běží v pomocném procesu); týká se přepočtu bez pomocného procesu – příkazová řádka, testy, kopie modelu. Pravděpodobnost je malá, test této cesty jsem nenašel.",
+  "dukaz": "src/skodacad/step_task.py:207–217 a :189–190; src/skodacad/features.py:1254–1257",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prvky-K2",
+  "druh": "riziko",
+  "oblast": "Výběr ploch a hran významem, pokročilé prvky modelování a import STEP",
+  "popis": "Převod STEP se opakuje při každém přepočtu dílu, protože prvek nemá mezipaměť tvaru. Při synchronním přepočtu vzniká pokaždé nový proces a v okně se soubor převede dvakrát (náhled, pak přepočet). U velkého souboru (až 16 MiB) může každá změna parametru trvat dlouho a narazit na limit 60 s. Na Linuxu se paměť měří spuštěním `ps` desetkrát za sekundu; bez `ps` selže každý import (záměrně bezpečně).",
+  "dukaz": "src/skodacad/features.py:1244–1262; src/skodacad/gui/main_window.py:1787, :1850; src/skodacad/step_task.py:118–124; src/skodacad/worker.py:284–286",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prvky-K4",
+  "druh": "riziko",
+  "oblast": "Výběr ploch a hran významem, pokročilé prvky modelování a import STEP",
+  "popis": "Kontroly při načtení souboru nejsou jednotné. `Document.from_dict` hlídá verzi i strukturu u řízeného přechodu, úkosu, žebra, sloupku a rozříznutí, ale přímé úpravy (formát 23) nemají pojistku verze vůbec a import STEP s proměnným zaoblením mají jen pojistku verze. Vadný záznam těchto prvků se projeví až chybou prvku při přepočtu a starý soubor s prvkem `move_face` se načte bez upozornění.",
+  "dukaz": "src/skodacad/document.py:162–224 (o `move_face` je v souboru jen komentář na :53)",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prvky-K5",
+  "druh": "riziko",
+  "oblast": "Výběr ploch a hran významem, pokročilé prvky modelování a import STEP",
+  "popis": "Šest testů ukázek načítá soubory cestou relativní k pracovní složce, takže projdou jen při spuštění z kořene repozitáře. Ostatní testy oblasti používají `conftest.EXAMPLES` nebo absolutní cestu.",
+  "dukaz": "tests/test_rib.py:238, :249; tests/test_boss.py:220; tests/test_split.py:217, :237, :480",
+  "zavaznost": "nizka"
+ }
+]

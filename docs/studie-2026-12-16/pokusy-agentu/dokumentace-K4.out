@@ -1,0 +1,52 @@
+== 1) Velikost a skladba CLAUDE.md ==
+   CLAUDE.md: 218550 B, 2404 řádků
+   oddílů „Známé pasti“: 38, dohromady 111933 B = 51.2 % souboru
+   oddíl „Uživatel a účel“: 19121 B = 8.7 %
+   oddíl „Rozhodnutí (14. 10. 2026)“: 32589 B = 14.9 %
+   oddíl „Architektura (`src/skodacad/`)“: 25012 B = 11.4 %
+   oddíl „Plán“: 25770 B = 11.8 %
+   v oddílu Plán: „Podrobná historie“ (schvalování a slučování etap) = 18211 B, 210 řádků
+
+== 2) Poslední sloučení a co o něm dokumenty říkají ==
+   main: 06de9f5 2026-11-16 P6.19: rozložení pro tisk u rozříznutí (formát 38) (#144)
+   git show --stat 06de9f5: CLAUDE.md               | 12 +++++++++---
+   git show --stat 06de9f5: README.md               | 19 +++++++++++++++----
+   git show --stat 06de9f5: docs/roadmapa-vyvoje.md |  2 +-
+   git show --stat 06de9f5: 3 files changed, 25 insertions(+), 8 deletions(-)
+   PR #139 je v main jako 68df322: P7.78–P7.80: karta Geometrické pokrytí UT podle rámu 3d (#139)
+   PR #142 je v main jako 69c9b5f: P6.16 + P7.81–P7.82: uzavření P6 a poslední rozdíly okna (rám 3a) (#14
+   PR #144 je v main jako 06de9f5: P6.19: rozložení pro tisk u rozříznutí (formát 38) (#144)
+   stavové věty „v PR“ v tabulce Plán (CLAUDE.md):
+     CLAUDE.md:2135: …v PR)
+     CLAUDE.md:2136: …P7.78–P7.80 a P7.81–P7.82 v PR
+     docs/roadmapa-vyvoje.md:73: výskyty „v PR“: žádné; konec řádku: …tisk](p6-19-rozlozeni-pro-tisk.md) (v38) | P6.4 na autorském dílu výslovně přeskočena; rohy se stýkajícími hranami a řízený kruhový přechod nemají v jádře přesné řešení |
+     docs/roadmapa-vyvoje.md:74: výskyty „v PR“: žádné; konec řádku: …ntační dávky P7.1–P7.47; poslední [hláška Ukázat jho v MT](p7-47-hlaska-ukazat-jho.md) (rozpracovaná dávka) | formální autorská přejímka P7.4 není prohlášena za hotovou |
+     docs/roadmapa-vyvoje.md:111: výskyty „v PR“: žádné; konec řádku: …| P6 | stabilní P1–P5, schválený seznam operací | vybrané pokročilé operace s referenčními díly |
+     docs/roadmapa-vyvoje.md:112: výskyty „v PR“: žádné; konec řádku: …| P7 | stabilní pracovní postupy P2–P6 | sjednocené a ověřené ovládání |
+
+== 3) Protichůdné stavové věty ==
+   CLAUDE.md:196: první krok dávky v draftu PR #134 (podle rozhodnutí „Větší dávky“).
+   CLAUDE.md:200: plocha“ u přiložené sondy. P7.61–P7.63 sloučené v PR #134 (`a52f73b`), ověřeně vydané.
+   CLAUDE.md:2299: „Nejnovější formát je 33 (čtení 1–33)“
+   src/skodacad/document.py:74: VERSION = 38
+   docs/roadmapa-vyvoje.md:78: „Nejnovější formát je **34** (načítá verze 1–34…“
+   git show --numstat 06de9f5 (přidáno / ubráno řádků): 9 3 CLAUDE.md; 1 1 docs/roadmapa-vyvoje.md
+   změna řádku P6 v 06de9f5 (-): …[rozříznutí a lem](docs/p6-17-rozriznuti.md) (v37, P6.17–P6.18, v PR) | P6.4 na autorském dílu výslovně přeskočena; rohy se stýkajícími hranami a řízený kruhový přechod
+   změna řádku P6 v 06de9f5 (+): …[rozříznutí a lem](docs/p6-17-rozriznuti.md) (v37, P6.17–P6.18, PR #143, `42e2db0`, ověřeně vydané) a [rozložení pro tisk](docs/p6-19-rozlozeni-pro-tisk.md) (v38, P6.19
+   čísla formátu zmíněná v CLAUDE.md jako „formát N“: 10–38 (26 různých)
+
+== 4) Záznam o ověření vydání podle PR (všechny soubory .md v repozitáři) ==
+   prohledáno souborů .md: 172
+   PR #132 (c85a561): zmínek čísla/commitu v .md 5, z toho se slovy „ověřeně vydané“ 4
+   PR #133 (016cde7): zmínek čísla/commitu v .md 6, z toho se slovy „ověřeně vydané“ 4
+   PR #134 (a52f73b): zmínek čísla/commitu v .md 10, z toho se slovy „ověřeně vydané“ 4
+   PR #135 (6da18ad): zmínek čísla/commitu v .md 6, z toho se slovy „ověřeně vydané“ 6
+   PR #136 (a70e9c3): zmínek čísla/commitu v .md 6, z toho se slovy „ověřeně vydané“ 4
+   PR #137 (1c8163c): zmínek čísla/commitu v .md 4, z toho se slovy „ověřeně vydané“ 4
+   PR #138 (7d2a236): zmínek čísla/commitu v .md 6, z toho se slovy „ověřeně vydané“ 6
+   PR #139 (68df322): zmínek čísla/commitu v .md 0, z toho se slovy „ověřeně vydané“ 0  ← žádný zápis
+   PR #140 (7e9a95a): zmínek čísla/commitu v .md 2, z toho se slovy „ověřeně vydané“ 2
+   PR #141 (c53a0da): zmínek čísla/commitu v .md 4, z toho se slovy „ověřeně vydané“ 2
+   PR #142 (69c9b5f): zmínek čísla/commitu v .md 0, z toho se slovy „ověřeně vydané“ 0  ← žádný zápis
+   PR #143 (42e2db0): zmínek čísla/commitu v .md 2, z toho se slovy „ověřeně vydané“ 2
+   PR #144 (06de9f5): zmínek čísla/commitu v .md 0, z toho se slovy „ověřeně vydané“ 0  ← žádný zápis

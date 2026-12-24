@@ -1,0 +1,23 @@
+=== A) cílová studie návrhu (s3) mezi více studiemi ===
+  [po otevření] ndt je None: False; studie: ['s1', 's2', 's3']; design: {"study": "s3", "parameters": [{"name": "a", "values": [40, 60, 80, 90, 100]}], "conditions": [{"measurement": "m1", "min": 15, "reason": "minimální stěna zadaná konstruktérem"}], "options": {"verify": false, "rejected": false}}; can_undo=False kroků Zpět=0
+  remove_ndt_study('s3'): DocumentError: Cílová studie „s3“ v modelu není.
+  [po pokusu o odebrání s3] ndt je None: False; studie: ['s1', 's2', 's3']; design: {"study": "s3", "parameters": [{"name": "a", "values": [40, 60, 80, 90, 100]}], "conditions": [{"measurement": "m1", "min": 15, "reason": "minimální stěna zadaná konstruktérem"}], "options": {"verify": false, "rejected": false}}; can_undo=False kroků Zpět=0
+
+=== B) táž studie s3, ale jako POSLEDNÍ studie modelu ===
+  [po odebrání s1 a s2] ndt je None: False; studie: ['s3']; design: {"study": "s3", "parameters": [{"name": "a", "values": [40, 60, 80, 90, 100]}], "conditions": [{"measurement": "m1", "min": 15, "reason": "minimální stěna zadaná konstruktérem"}], "options": {"verify": false, "rejected": false}}; can_undo=True kroků Zpět=2
+  ndt_design_settings() před: True
+  remove_ndt_study('s3'): PŘIJATO bez chyby (výsledek ok=True)
+  [po odebrání s3] ndt je None: True; studie: []; design: None; can_undo=True kroků Zpět=3
+  ndt_design_settings() po: None
+  'design' v to_dict(): False; 'ndt' v to_dict(): False
+  [po jednom Zpět] ndt je None: False; studie: ['s3']; design: {"study": "s3", "parameters": [{"name": "a", "values": [40, 60, 80, 90, 100]}], "conditions": [{"measurement": "m1", "min": 15, "reason": "minimální stěna zadaná konstruktérem"}], "options": {"verify": false, "rejected": false}}; can_undo=True kroků Zpět=2
+  ndt_design_settings() po Zpět: True
+
+=== C) kontrola: jde zadání návrhu odebrat výslovně? (set_ndt_design(None)) ===
+  [po set_ndt_design(None)] ndt je None: False; studie: ['s1', 's2', 's3']; design: None; can_undo=True kroků Zpět=1
+  remove_ndt_study('s3') bez zadání návrhu: PŘIJATO
+  [konec] ndt je None: False; studie: ['s1', 's2']; design: None; can_undo=True kroků Zpět=2
+
+real	0m3.131s
+user	0m3.187s
+sys	0m0.177s

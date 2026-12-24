@@ -1,0 +1,25 @@
+
+===== díra uvnitr, střed [0, 0] =====
+Face.radius válce: 5.0 | povrch: Geom_CylindricalSurface
+(a) session.measure_selection([válec]) -> ['Průměr: 10.00 mm', 'Tloušťka stěny: 15.00 mm', 'Obsah plochy: 314.16 mm²']
+    measure.measure přímo -> ['Průměr: 10.00 mm', 'Tloušťka stěny: 15.00 mm', 'Obsah plochy: 314.16 mm²']
+(b) session.measure_selection([válec, horní plocha]) -> ['Úhel osy a plochy: 90.00°', 'Nejkratší vzdálenost: 0.00 mm']
+    add_measurement -> m1 | ['Úhel osy a plochy: 90.00°']
+(c) add_drawing_dimension('diameter') -> d1
+    drawing_dimensions(): DimensionResult(id='d1', value=10.0, error='')
+    kóty na listu: [('d1', 'top', 'Ø10')]
+    upozornění na listu: []
+    export DXF -> skica-vykres-K2-uvnitr.dxf 21006 bajtů
+
+===== díra pres-okraj, střed [0, 12] =====
+Face.radius válce: None | povrch: Geom_RectangularTrimmedSurface
+(a) session.measure_selection([válec]) -> []
+    measure.measure přímo -> TypeError: unsupported operand type(s) for *: 'int' and 'NoneType'
+(b) session.measure_selection([válec, horní plocha]) -> ['Úhel osy a plochy: 90.00°', 'Nejkratší vzdálenost: 0.00 mm']
+    add_measurement -> NEOŠETŘENÁ TypeError: type NoneType doesn't define __round__ method
+    rounded = round(value, decimals) + 0.0
+(c) add_drawing_dimension('diameter') -> d1
+    drawing_dimensions(): DimensionResult(id='d1', value=None, error="unsupported operand type(s) for *: 'NoneType' and 'int'")
+    kóty na listu: []
+    upozornění na listu: ["Kóta d1: unsupported operand type(s) for *: 'NoneType' and 'int'"]
+    export DXF -> DocumentError: Výkres nelze vyvést: Kóta d1: unsupported operand type(s) for *: 'NoneType' and 'int'

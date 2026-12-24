@@ -1,0 +1,1412 @@
+[
+ {
+  "id": "jadro-R1",
+  "druh": "rozpor",
+  "oblast": "Jádro dílu, formát souboru, příkazová řádka a AI asistent",
+  "tvrzeni": "Rozložení pro tisk (formát 38, P6.19) je „v PR“.",
+  "zdroj_tvrzeni": "CLAUDE.md:2135 (tabulka Plán, řádek P6; tabulka je nadepsaná „Stav k 5. 11. 2026“, CLAUDE.md:2125)",
+  "skutecnost": "P6.19 je sloučené v main jako commit 06de9f5 (PR #144), což je i HEAD pracovní větve; VERSION je už 38. Datum v nadpisu tabulky je starší než její obsah (P6.17–P6.19 jsou z 15.–16. 11.).",
+  "dukaz": "git log --oneline: „06de9f5 P6.19: rozložení pro tisk u rozříznutí (formát 38) (#144)“; src/skodacad/document.py:74; git status čistý",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "jadro-R2",
+  "druh": "rozpor",
+  "oblast": "Jádro dílu, formát souboru, příkazová řádka a AI asistent",
+  "tvrzeni": "P7.78–P7.80 a P7.81–P7.82 jsou „v PR“ a vedené jako zbývající práce P7.",
+  "zdroj_tvrzeni": "CLAUDE.md:2136 (tabulka Plán, řádek P7)",
+  "skutecnost": "Obě dávky jsou sloučené v main: P7.78–P7.80 jako 68df322 (PR #139), P7.81–P7.82 spolu s P6.16 jako 69c9b5f (PR #142).",
+  "dukaz": "git log --oneline: „68df322 P7.78–P7.80: karta Geometrické pokrytí UT podle rámu 3d (#139)“ a „69c9b5f P6.16 + P7.81–P7.82: uzavření P6 a poslední rozdíly okna (rám 3a) (#142)“",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "jadro-R3",
+  "druh": "rozpor",
+  "oblast": "Jádro dílu, formát souboru, příkazová řádka a AI asistent",
+  "tvrzeni": "cli.py: příkazová řádka skodacad build, ai, paprsek, sonda, pokryti, polohy, draha, kapilarni, magneticka, radiografie, audit a sestava (12 příkazů).",
+  "zdroj_tvrzeni": "CLAUDE.md:669 (tabulka Architektura, řádek cli.py)",
+  "skutecnost": "CLI má 13 příkazů – navíc navrh (konstrukční návrh pro NDT, etapa 15). CLAUDE.md ho zmiňuje jen v textu etapy 15, v tabulce architektury chybí.",
+  "dukaz": "src/skodacad/cli.py:243–268 (parser navrh) a 301–302 (volání _navrh); README.md:1931",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "jadro-R4",
+  "druh": "rozpor",
+  "oblast": "Jádro dílu, formát souboru, příkazová řádka a AI asistent",
+  "tvrzeni": "„Uložení novou aplikací zapisuje verzi 21.“",
+  "zdroj_tvrzeni": "README.md:1577 (oddíl Formát modelu, odstavec o verzích NDT)",
+  "skutecnost": "Ukládá se nejnižší potřebná verze 24–38, nikdy 21; i soubor verze 1 se uloží jako 24. Věta je navíc součástí systémového pokynu AI.",
+  "dukaz": "src/skodacad/document.py:306–319; tests/test_document.py:62–67; src/skodacad/assistant.py:577–590 (oddíl README jde do pokynu AI)",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "jadro-R5",
+  "druh": "rozpor",
+  "oblast": "Jádro dílu, formát souboru, příkazová řádka a AI asistent",
+  "tvrzeni": "„Díly zůstávají ve své verzi (24–28).“",
+  "zdroj_tvrzeni": "README.md:1746 (popis sestav ve formátu modelu)",
+  "skutecnost": "Díl se uloží i ve verzi 32–38 podle použitých prvků: proměnné zaoblení 32, wall_mode 33, řízený přechod 34, úkos 35, žebro a sloupek 36, rozříznutí 37, rozložení pro tisk 38.",
+  "dukaz": "src/skodacad/document.py:306–314",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "jadro-R6",
+  "druh": "rozpor",
+  "oblast": "Jádro dílu, formát souboru, příkazová řádka a AI asistent",
+  "tvrzeni": "„Výrazy umí + - * / **, závorky, sqrt, sin, cos, tan (ve stupních), min, max, pi.“",
+  "zdroj_tvrzeni": "README.md:1239",
+  "skutecnost": "Jádro umí navíc // a %, asin, acos, atan (výsledek ve stupních), abs a round. Seznam v README, který čte i AI, je neúplný.",
+  "dukaz": "src/skodacad/expressions.py:22–30 (operátory) a 34–46 (funkce)",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "jadro-R7",
+  "druh": "rozpor",
+  "oblast": "Jádro dílu, formát souboru, příkazová řádka a AI asistent",
+  "tvrzeni": "Prvek revolve má hodnoty sketch, axis, angle.",
+  "zdroj_tvrzeni": "README.md:1251 (tabulka prvků)",
+  "skutecnost": "Rotace bere i operation (new / add / cut) a formulář okna ho nabízí; v tabulce README chybí, takže AI se z ní nedozví, že rotací jde ubírat.",
+  "dukaz": "src/skodacad/features.py:499–501; src/skodacad/schema.py:173",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "jadro-K1",
+  "druh": "riziko",
+  "oblast": "Jádro dílu, formát souboru, příkazová řádka a AI asistent",
+  "popis": "AI nástroj replace_model tiše zahodí práci uživatele, kterou model v odpovědi neuvede: zachovává jen NDT studie a výkres, ale replace_document přepíše všechna pole dokumentu – uložená měření, nastavení mapy tloušťky, popis i materiál spadnou na výchozí hodnoty. U dílu s importem STEP navíc AI vložená data nikdy nedostane (odstraňuje je _ai_document), takže je vrátit nemůže a prvek step_import po náhradě skončí chybou, dokud uživatel nedá Zpět.",
+  "dukaz": "src/skodacad/assistant.py:412–432 (zachování jen ndt 422–424 a drawing 426–429), 463–469 (_ai_document maže data); src/skodacad/session.py:733–744; src/skodacad/step_source.py (chybějící data = „Údaje vloženého STEP jsou neúplné nebo neplatné“). Testy kryjí jen NDT (tests/test_assistant.py – slova measurements ani thickness_map v něm nejsou) a výkres (tests/test_drawing_dimensions.py:100–119). Ověřeno čtením, nespuštěno.",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "jadro-K2",
+  "druh": "riziko",
+  "oblast": "Jádro dílu, formát souboru, příkazová řádka a AI asistent",
+  "popis": "Funkce ve výrazech volané se špatným počtem nebo typem argumentů vyhodí TypeError, kterou evaluate nepřevádí na ExpressionError. Týká se i běžného zápisu round(x, 2): každé číslo ve výrazu je float, takže druhý argument round selže vždy; stejně min(3) nebo sqrt(). U hodnoty prvku to skončí hláškou „Neočekávaná chyba jádra (TypeError…)“, u parametru ale syrová výjimka projde přes resolve_parameters, rebuild, ModelSession._change, CLI (build i --set) i nástroje AI.",
+  "dukaz": "src/skodacad/expressions.py:65–70 (chytá jen ZeroDivisionError, ValueError, OverflowError), 80 (literál → float), 99–100 (volání funkce), 119–122; src/skodacad/rebuild.py:105–108; src/skodacad/session.py:702–705; src/skodacad/cli.py:306 a 1043; src/skodacad/assistant.py:313–316. tests/test_expressions.py nemá test na round ani na počet argumentů. Semantika ověřena čistým Pythonem (round(2.567, 2.0) → TypeError), kód projektu nespuštěn.",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "jadro-K3",
+  "druh": "riziko",
+  "oblast": "Jádro dílu, formát souboru, příkazová řádka a AI asistent",
+  "popis": "AI nástroj set_parameters není atomický: parametry zapisuje po jednom, takže když pozdější selže (chybný výraz, neznámý název), dřívější už zůstanou změněné, přestože nástroj Claudovi odpoví „Změna se nepřijala, model je beze změny“. Souhrn přepočtu se nepřipojí a po tahu se self.seen nastaví na aktuální stav, takže se změněný model AI znovu nepošle. Pořadí v objektu také rozhoduje, zda projde dvojice parametrů, které na sebe odkazují.",
+  "dukaz": "src/skodacad/assistant.py:339–343 (smyčka set_parameter / add_parameter), 315–316 (text chyby), 318–324 (souhrn jen při changed), 733–734 (seen); src/skodacad/session.py:748–769. Test částečného selhání v tests/test_assistant.py není. Ověřeno čtením, nespuštěno.",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "jadro-K4",
+  "druh": "riziko",
+  "oblast": "Jádro dílu, formát souboru, příkazová řádka a AI asistent",
+  "popis": "Popis prvku do stromu (describe) se v rebuild volá mimo ochranu _run_feature. U ručně psaného nebo AI vytvořeného receptu se špatným typem pole (positions jako číslo, section jako seznam) vyhodí TypeError, takže místo chyby u jednoho prvku spadne celý přepočet; synchronní ModelSession.rebuild ji nechytá a _change v tu chvíli už nový dokument přijal.",
+  "dukaz": "src/skodacad/rebuild.py:115 (describe před _run_feature); src/skodacad/features.py:1345 a 1379 (len(positions)), 1370 (sizes.get(section)); src/skodacad/session.py:398–401 a 715–722; Document.from_dict typ těchto polí nekontroluje (src/skodacad/document.py:150–222). Ověřeno čtením a semantikou Pythonu (len(5) → TypeError), nespuštěno.",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "jadro-K5",
+  "druh": "riziko",
+  "oblast": "Jádro dílu, formát souboru, příkazová řádka a AI asistent",
+  "popis": "REPEATABLE_FEATURES jádro nevynucuje: pole a zrcadlení přijmou jakýkoli prvek, který má záznam operací. Ručně psaný nebo AI recept tak může opakovat i import STEP (má záznam z ctx.apply), přestože v seznamu není; seznam používá jen schéma a okno. Chybová hláška navíc jmenuje jen „vysunutí, rotace, díry, pole a zrcadlení“, i když opakovat jde i tažení, přechod, řízený přechod, normalizovaný díl, žebro a sloupek.",
+  "dukaz": "src/skodacad/features.py:1134–1136 (komentář „jen ty jde opakovat“), 1152–1170 (_source_operations seznam nečte), 1263 (step_import volá ctx.apply), 1164–1167 (text hlášky); seznam čtou jen src/skodacad/schema.py:615, src/skodacad/gui/feature_preview.py:55 a src/skodacad/gui/main_window.py:2933. Ověřeno čtením, nespuštěno.",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "jadro-K6",
+  "druh": "riziko",
+  "oblast": "Jádro dílu, formát souboru, příkazová řádka a AI asistent",
+  "popis": "V cli.py stojí blok if __name__ == __main__ uprostřed souboru, před definicí _ai a _examples_dir. Spuštění python -m skodacad.cli ai … by skončilo NameError; běžné vstupy (skript skodacad a python -m skodacad) fungují, protože main volají až po načtení celého modulu.",
+  "dukaz": "src/skodacad/cli.py:1129–1130 (raise SystemExit(main())), 1133 (def _ai), 1179 (def _examples_dir), 305 (volání _ai). Tvar python -m skodacad.cli se v docs ani ve workflow nepoužívá (grep). Ověřeno jen staticky.",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prvky-R1",
+  "druh": "rozpor",
+  "oblast": "Výběr ploch a hran významem, pokročilé prvky modelování a import STEP",
+  "tvrzeni": "Rozložení pro tisk P6.19 je „v PR“ (řádek P6 tabulky Plán: „rozložení pro tisk (v38, P6.19, v PR)“).",
+  "zdroj_tvrzeni": "CLAUDE.md:2135",
+  "skutecnost": "P6.19 je sloučené a je posledním commitem větve; formát 38 i rozložení pro tisk jsou v kódu.",
+  "dukaz": "git log: 06de9f5 „P6.19: rozložení pro tisk u rozříznutí (formát 38) (#144)“ = HEAD; src/skodacad/document.py:74; src/skodacad/split.py:216–230",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "prvky-R2",
+  "druh": "rozpor",
+  "oblast": "Výběr ploch a hran významem, pokročilé prvky modelování a import STEP",
+  "tvrzeni": "P7.78–P7.80 a P7.81–P7.82 jsou „v PR“ a ve sloupci Co zbývá stojí „P7.78–P7.82“.",
+  "zdroj_tvrzeni": "CLAUDE.md:2136",
+  "skutecnost": "Obě dávky jsou sloučené; druhá spolu s uzavřením P6.16. Zda jsou i ověřeně vydané, z gitu nepoznám.",
+  "dukaz": "git log: 68df322 „P7.78–P7.80 … (#139)“ a 69c9b5f „P6.16 + P7.81–P7.82 … (#142)“",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "prvky-R3",
+  "druh": "rozpor",
+  "oblast": "Výběr ploch a hran významem, pokročilé prvky modelování a import STEP",
+  "tvrzeni": "Tabulka Plán je nadepsaná „Stav k 5. 11. 2026“.",
+  "zdroj_tvrzeni": "CLAUDE.md:2125",
+  "skutecnost": "Tabulka popisuje práci až do 16. 11. 2026 (úkos, žebro a sloupek, P6.16, rozříznutí, rozložení pro tisk; PR #140–#144).",
+  "dukaz": "CLAUDE.md:2135; git log -12 (commity 7e9a95a až 06de9f5)",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prvky-R4",
+  "druh": "rozpor",
+  "oblast": "Výběr ploch a hran významem, pokročilé prvky modelování a import STEP",
+  "tvrzeni": "„Nejnovější formát je 33 (čtení 1–33)“; „díly se dál ukládají v nejnižší potřebné verzi 24–28“; README: „Uložení novou aplikací zapisuje verzi 21“ a „Díly zůstávají ve své verzi (24–28)“.",
+  "zdroj_tvrzeni": "CLAUDE.md:2299, CLAUDE.md:2054, README.md:1577, README.md:1746",
+  "skutecnost": "Nejnovější formát je 38 a čte se 1–38; díl se ukládá v nejnižší potřebné verzi 24–38 podle použitých prvků. Správně to uvádí README.md:1308–1312.",
+  "dukaz": "src/skodacad/document.py:74–76, :306–319",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prvky-R5",
+  "druh": "rozpor",
+  "oblast": "Výběr ploch a hran významem, pokročilé prvky modelování a import STEP",
+  "tvrzeni": "Víc hran v jednom prvku proměnného zaoblení by znamenalo „změnu formátu (37)“.",
+  "zdroj_tvrzeni": "CLAUDE.md:566, docs/p6-16-zaobleni-vice-hran-a-kruhy.md:35",
+  "skutecnost": "Číslo 37 mezitím obsadilo rozříznutí a 38 rozložení pro tisk; případné rozšíření by potřebovalo nejméně formát 39.",
+  "dukaz": "src/skodacad/document.py:72–74, :184",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prvky-R6",
+  "druh": "rozpor",
+  "oblast": "Výběr ploch a hran významem, pokročilé prvky modelování a import STEP",
+  "tvrzeni": "„Není to zatím uživatelský import“ (step_probe) a „Izolovaný experiment P3.3“ (step_task).",
+  "zdroj_tvrzeni": "src/skodacad/step_probe.py:1–4, src/skodacad/step_task.py:1",
+  "skutecnost": "Oba moduly jsou produkční cesta importu STEP: volá je přepočet prvku i dialog okna.",
+  "dukaz": "src/skodacad/features.py:1244–1262; src/skodacad/gui/main_window.py:1774, :1787",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prvky-R7",
+  "druh": "rozpor",
+  "oblast": "Výběr ploch a hran významem, pokročilé prvky modelování a import STEP",
+  "tvrzeni": "U normalizovaných dílů jsou „zdroje u každé tabulky“.",
+  "zdroj_tvrzeni": "src/skodacad/standards.py:3–4",
+  "skutecnost": "Tabulka trubek CHS má jen číslo normy a „běžné rozměry“, žádný jmenovaný zdroj. Ostatní tabulky zdroje mají, ale v komentářích, ne v docstringu (pravidlo o docstringu je v CLAUDE.md:239 psané pro holes.py, který ho plní).",
+  "dukaz": "src/skodacad/standards.py:165–166; src/skodacad/holes.py:8–19",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prvky-R8",
+  "druh": "rozpor",
+  "oblast": "Výběr ploch a hran významem, pokročilé prvky modelování a import STEP",
+  "tvrzeni": "„Víčko se při both neotáčí a nepřikládá na desku – jen se odsune. Otočení pro tisk je na dalším kroku.“",
+  "zdroj_tvrzeni": "docs/p6-17-rozriznuti.md:43–44",
+  "skutecnost": "Otočení a položení víčka vedle základny je hotové (P6.19, `arrange: print`, formát 38).",
+  "dukaz": "src/skodacad/split.py:216–230; src/skodacad/document.py:186; commit 06de9f5",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prvky-R9",
+  "druh": "rozpor",
+  "oblast": "Výběr ploch a hran významem, pokročilé prvky modelování a import STEP",
+  "tvrzeni": "Test W16: „pokyn AI obsahuje oba typy a verzi 23“.",
+  "zdroj_tvrzeni": "docs/p2-3-overeni.md:65",
+  "skutecnost": "Test dnes ověřuje, že pokyn AI obsahuje verzi 24.",
+  "dukaz": "tests/test_direct_edit.py:470–472",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prvky-R10",
+  "druh": "rozpor",
+  "oblast": "Výběr ploch a hran významem, pokročilé prvky modelování a import STEP",
+  "tvrzeni": "`gui/viewer.py` je „jediné místo GUI, které sahá na OCCT“ a GUI modeluje jen přes `ModelSession` (pravidlo 8).",
+  "zdroj_tvrzeni": "CLAUDE.md:719, CLAUDE.md:743",
+  "skutecnost": "Dialog importu STEP v hlavním okně spouští `StepTask` sám a tvar pro náhled dekóduje soukromou funkcí `worker._shape_from` (build123d a BinTools) přímo v okně; model pak mění přes `ModelSession.add_step_import`. Není to modelování, ale okno se tu jádra dotýká mimo viewer. Přímý import build123d nebo OCP má podle grep i gui/app.py a gui/drawing_preview.py (ty jsem nečetl).",
+  "dukaz": "src/skodacad/gui/main_window.py:1773–1775, :1787, :1827, :1850; src/skodacad/worker.py:43–49",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prvky-K1",
+  "druh": "riziko",
+  "oblast": "Výběr ploch a hran významem, pokročilé prvky modelování a import STEP",
+  "popis": "Synchronní import STEP může zůstat viset. `StepTask._receive` chytá jen `EOFError` a `OSError`; jiná výjimka při příjmu odpovědi (chyba rozbalení, nedostatek paměti) nezveřejní žádný výsledek, dohled po skončení procesu tiše skončí a `poll()` pak vrací pořád None. Smyčka v `build_step_import` nemá vlastní časový limit. Okno se tomu vyhne (dialog jde zrušit, přepočet běží v pomocném procesu); týká se přepočtu bez pomocného procesu – příkazová řádka, testy, kopie modelu. Pravděpodobnost je malá, test této cesty jsem nenašel.",
+  "dukaz": "src/skodacad/step_task.py:207–217 a :189–190; src/skodacad/features.py:1254–1257",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prvky-K2",
+  "druh": "riziko",
+  "oblast": "Výběr ploch a hran významem, pokročilé prvky modelování a import STEP",
+  "popis": "Převod STEP se opakuje při každém přepočtu dílu, protože prvek nemá mezipaměť tvaru. Při synchronním přepočtu vzniká pokaždé nový proces a v okně se soubor převede dvakrát (náhled, pak přepočet). U velkého souboru (až 16 MiB) může každá změna parametru trvat dlouho a narazit na limit 60 s. Na Linuxu se paměť měří spuštěním `ps` desetkrát za sekundu; bez `ps` selže každý import (záměrně bezpečně).",
+  "dukaz": "src/skodacad/features.py:1244–1262; src/skodacad/gui/main_window.py:1787, :1850; src/skodacad/step_task.py:118–124; src/skodacad/worker.py:284–286",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prvky-K3",
+  "druh": "riziko",
+  "oblast": "Výběr ploch a hran významem, pokročilé prvky modelování a import STEP",
+  "popis": "U díry se výslovně zadaný průměr, který vyjde přesně 0 (například výrazem), tiše nahradí tabulkovou hodnotou, protože `hole_shape` používá zápis `diameter or tabulka`; kontrola „průměr musí být větší než 0“ se k němu nedostane. U vymodelovaného závitu se zadaný průměr mlčky ignoruje a záporná hloubka vyznačeného závitu se neodmítne.",
+  "dukaz": "src/skodacad/holes.py:162, :171, :178, :183, :192, :194, :157–160, :163–169; src/skodacad/features.py:1095–1096, :1103, :1108",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prvky-K4",
+  "druh": "riziko",
+  "oblast": "Výběr ploch a hran významem, pokročilé prvky modelování a import STEP",
+  "popis": "Kontroly při načtení souboru nejsou jednotné. `Document.from_dict` hlídá verzi i strukturu u řízeného přechodu, úkosu, žebra, sloupku a rozříznutí, ale přímé úpravy (formát 23) nemají pojistku verze vůbec a import STEP s proměnným zaoblením mají jen pojistku verze. Vadný záznam těchto prvků se projeví až chybou prvku při přepočtu a starý soubor s prvkem `move_face` se načte bez upozornění.",
+  "dukaz": "src/skodacad/document.py:162–224 (o `move_face` je v souboru jen komentář na :53)",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prvky-K5",
+  "druh": "riziko",
+  "oblast": "Výběr ploch a hran významem, pokročilé prvky modelování a import STEP",
+  "popis": "Šest testů ukázek načítá soubory cestou relativní k pracovní složce, takže projdou jen při spuštění z kořene repozitáře. Ostatní testy oblasti používají `conftest.EXAMPLES` nebo absolutní cestu.",
+  "dukaz": "tests/test_rib.py:238, :249; tests/test_boss.py:220; tests/test_split.py:217, :237, :480",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "session-R1",
+  "druh": "rozpor",
+  "oblast": "ModelSession (otevřený model) a přepočet na pozadí",
+  "tvrzeni": "*Ukázat variantu* je jen pohled: `_probe_override` (sonda s úhlem a odrazy varianty) platí pro přiložení, paprsek i mapu pokrytí",
+  "zdroj_tvrzeni": "CLAUDE.md:1397 (Známé pasti – NDT návrh poloh sondy)",
+  "skutecnost": "Platí jen při synchronním výpočtu. V okně (session s runnerem) `start_ndt_coverage` pošle workeru jen dokument, `ndt_placement_request` a volby; worker si postaví novou `ModelSession`, kde je `_probe_override` None, takže `_placed_probe` vrátí sondu uloženou ve studii a mapa se spočítá s jejím úhlem a odrazy (`trace_beam` je bere ze sondy přiložení). Panel počet odrazů neposílá. Odvozeno čtením kódu, nespuštěno.",
+  "dukaz": "src/skodacad/session.py:2410–2421, 2241, 3779–3784; src/skodacad/worker.py:243–250; src/skodacad/gui/ndt_panel.py:1593–1600, 1654–1659; src/skodacad/gui/main_window.py:214; src/skodacad/ndt/ut.py:265–283",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "session-R2",
+  "druh": "rozpor",
+  "oblast": "ModelSession (otevřený model) a přepočet na pozadí",
+  "tvrzeni": "rozložení pro tisk (v38, P6.19, v PR)",
+  "zdroj_tvrzeni": "CLAUDE.md:2135 (tabulka Plán, řádek P6)",
+  "skutecnost": "P6.19 je sloučené: commit 06de9f5 „P6.19: rozložení pro tisk u rozříznutí (formát 38) (#144)“ je HEAD pracovní větve i origin/main.",
+  "dukaz": "git log --oneline -1 → 06de9f5; git rev-parse --short origin/main → 06de9f5",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "session-R3",
+  "druh": "rozpor",
+  "oblast": "ModelSession (otevřený model) a přepočet na pozadí",
+  "tvrzeni": "P7.78–P7.80 a P7.81–P7.82 v PR (ve sloupci „Co zbývá“ P7.78–P7.82); tabulka je nadepsaná „Stav k 5. 11. 2026“",
+  "zdroj_tvrzeni": "CLAUDE.md:2136 a 2125 (tabulka Plán, řádek P7)",
+  "skutecnost": "Obě dávky jsou na main: 68df322 (#139) a 69c9b5f (#142). Tabulka nese datum 5. 11., ale popisuje i práci z 16. 11. (poslední commit 2026-11-16).",
+  "dukaz": "git log --oneline --grep \"P7.78\" → 68df322; git log --oneline --grep \"P7.81\" → 69c9b5f; git log -1 --format=%ad --date=short → 2026-11-16",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "session-R4",
+  "druh": "rozpor",
+  "oblast": "ModelSession (otevřený model) a přepočet na pozadí",
+  "tvrzeni": "`worker.py` – … mapa pokrytí, návrh poloh, plán dráhy (`submit_plan`), mapa PT (`submit_pt`), mapa MT (`submit_mt`), mapa RT (`submit_rt`) a kontrola sestavy (`submit_assembly_check`)",
+  "zdroj_tvrzeni": "CLAUDE.md:672 (tabulka Architektura)",
+  "skutecnost": "Výčet není úplný: worker zná i úlohy `audit` (`submit_audit`), `design` (`submit_design`) a `loft_wall` (`submit_loft_wall`) a převod STEP hlídá vláknem `guard_step`.",
+  "dukaz": "src/skodacad/worker.py:112–113, 371–373, 403–412, 272–307",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "session-R5",
+  "druh": "rozpor",
+  "oblast": "ModelSession (otevřený model) a přepočet na pozadí",
+  "tvrzeni": "Neplatná úprava vyvolá ``DocumentError`` a model zůstane beze změny.",
+  "zdroj_tvrzeni": "src/skodacad/session.py:8–10 (docstring modulu)",
+  "skutecnost": "U konstrukčního návrhu session propouští `DesignError` (potomek ValueError, ne DocumentError): `ndt_design_settings`, `set_ndt_design` a `_get_ndt_design` volají `Design.from_dict` / `check` bez převodu, volající proto chytají obě výjimky. Chyba geometrie se neodmítá vůbec – úprava se přijme a prvek má stav chyba.",
+  "dukaz": "src/skodacad/session.py:3603–3613, 3626–3631; src/skodacad/ndt/design.py:72; src/skodacad/gui/design_panel.py:433, 446, 464; tests/test_session_editing.py:56–66",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "session-K1",
+  "druh": "riziko",
+  "oblast": "ModelSession (otevřený model) a přepočet na pozadí",
+  "popis": "Mapa pokrytí UT počítaná na pozadí nezná sondu ukázané varianty návrhu poloh ani přehrávané polohy plánu (`_probe_override`): pomocný proces počítá se sondou uloženou ve studii, výsledek se ale uloží jako platný pro stav okna, kde je přiložená sonda s jiným úhlem nebo počtem odrazů. Klíč mapy (`_coverage_context`) sondu ukázky neobsahuje ani při synchronním výpočtu, takže jiná ukázka ve stejné poloze mapu nezneplatní. Odvozeno čtením, nespuštěno.",
+  "dukaz": "src/skodacad/session.py:2410–2421, 2278–2281, 2296, 3779–3784, 3963–3965, 4516–4517; src/skodacad/worker.py:243–250; test nenalezen (grep `_probe_override|ndt_probe_preview|show_ndt_access_variant` v tests/*.py: jen tests/test_gui.py:2289 a tests/test_ndt_access.py:293–299, oba bez výpočtu pokrytí na pozadí)",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "session-K2",
+  "druh": "riziko",
+  "oblast": "ModelSession (otevřený model) a přepočet na pozadí",
+  "popis": "Zastavit během přepočtu po Zpět rozhází historii: `cancel()` hledá spočítaný stav jen v `_undo`, po `undo()` je ale v `_redo`. Příklad D0→D1→D2, Zpět, Zastavit: dokument D2, `_undo=[D0]`, `_redo=[D2, D1]` – další Zpět přeskočí D1 a nová úprava D1 z historie smaže úplně. V okně je to dosažitelné, Zastavit je povolené při každém přepočtu. Odvozeno čtením, nespuštěno.",
+  "dukaz": "src/skodacad/session.py:574–585, 4852–4858; src/skodacad/gui/main_window.py:2231–2234, 2406, 2425–2458; testy jen pro dopřednou změnu: tests/test_background.py:110–131, tests/test_output_gui.py:259–268",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "session-K3",
+  "druh": "riziko",
+  "oblast": "ModelSession (otevřený model) a přepočet na pozadí",
+  "popis": "Každá přijatá úprava spustí celý přepočet dílu, i když geometrii nemění (přejmenování studie, poznámka, popisové pole výkresu, název dílu); `model_signature` se k přeskočení nepoužívá. Nový objekt výsledku tím zneplatní pohledy klíčované identitou výsledku – mapy PT/MT/RT (minuty výpočtu), audit, pokrytí i přiložení sondy.",
+  "dukaz": "src/skodacad/session.py:722, 392–403, 2506–2507, 2522, 2655–2667, 2984–2997, 3230–3233; src/skodacad/rebuild.py:92–96, 99–125",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "session-K4",
+  "druh": "riziko",
+  "oblast": "ModelSession (otevřený model) a přepočet na pozadí",
+  "popis": "Sedm mezipamětí kreseb má klíč z `id()` objektu, který si samy nedrží, a `open`, `new_document` ani `_reset_build_state` je nemažou. Po uvolnění objektu může nový dostat stejnou adresu a pohled vrátí starou kresbu (řez, náhled cíle, kresba objemového pokrytí a RT, plán). Ostatní mezipaměti objekt drží a porovnávají `is`. Výskyt jsem nepotvrdil, jen čtením.",
+  "dukaz": "src/skodacad/session.py:1681–1688, 1954–1966, 2441–2450, 3082–3096, 4547–4550, 4587–4591; pro srovnání 2247, 2296",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "session-K5",
+  "druh": "riziko",
+  "oblast": "ModelSession (otevřený model) a přepočet na pozadí",
+  "popis": "Odebrání poslední NDT studie nastaví `doc.ndt = None` a tím bez upozornění smaže i zadání konstrukčního návrhu (`ndt.design`); odebrání cílové studie návrhu mezi více studiemi naopak `_change` odmítne kontrolou `Design.check`. Chování je nejednotné (zadání vrátí jen Zpět). Odvozeno čtením.",
+  "dukaz": "src/skodacad/session.py:2015–2023; src/skodacad/document.py:294–300; src/skodacad/ndt/design.py:317–320; testy `remove_ndt_study` jen u dílů bez návrhu: tests/test_ndt_session.py:228–240, 347",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "session-K6",
+  "druh": "riziko",
+  "oblast": "ModelSession (otevřený model) a přepočet na pozadí",
+  "popis": "Odeslání úlohy pomocnému procesu není ošetřené: `_submit` neověřuje, že záložní proces žije, a `conn.send` může vyhodit OSError až poté, co `_change` úpravu zapsal do dokumentu a historie – volající dostane jinou výjimku než DocumentError. Ve workeru se u odpovědi chytá jen EOFError/OSError, takže výsledek, který nejde zabalit, proces shodí a okno ohlásí jen „Pomocný proces přepočtu spadl“ bez příčiny. Odvozeno čtením.",
+  "dukaz": "src/skodacad/worker.py:419–428, 258–261, 493–504; src/skodacad/session.py:709–722, 402",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "skica-vykres-R1",
+  "druh": "rozpor",
+  "oblast": "Skica a řešič vazeb, měření, řez, mapa tloušťky a pracovní výkres",
+  "tvrzeni": "Audit „nikdy nepíše vyhovuje“; slovo „vyhovuje“ ve zprávě být nesmí a hlídá to test.",
+  "zdroj_tvrzeni": "CLAUDE.md (NDT etapa 14 a Známé pasti – předběžný audit); src/skodacad/ndt/audit.py:12",
+  "skutecnost": "Souhrn mapy tloušťky obsahuje větu „Celý díl má stěnu aspoň X mm – vyhovuje.“, kdykoli je nastavená mez a žádný změřený bod není pod ní. Audit tento souhrn vypisuje beze změny do HTML zprávy u položky mapy tloušťky (ta se do auditu bere právě jen s nastavenou mezí). Test zprávy tuhle větev nepokrývá – vstupem jsou jen RT, MT a PT, test mapy v auditu má mez 21 mm na 20mm desce. Odvozeno čtením kódu, nespuštěno.",
+  "dukaz": "src/skodacad/thickness_map.py:188-192; src/skodacad/ndt/audit.py:442-444, :654-658; src/skodacad/session.py:3274-3284, :3384-3386; tests/test_ndt_audit.py:87-94, :116-133; tests/test_thickness_map.py:68",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "skica-vykres-R2",
+  "druh": "rozpor",
+  "oblast": "Skica a řešič vazeb, měření, řez, mapa tloušťky a pracovní výkres",
+  "tvrzeni": "„Popis formátu je v README.md“; AI dostává jako popis formátu oddíl README „Formát modelu“.",
+  "zdroj_tvrzeni": "CLAUDE.md (Rozhodnutí 14. 10. 2026; tabulka architektury, řádek assistant.py)",
+  "skutecnost": "README objekt `drawing` (formáty 25–28) nepopisuje vůbec: slovo „drawing“ se v něm nevyskytuje a ukázka kořene formátu ho nemá. Strukturu lze zjistit jen z kódu a z docs/p4-3-vazby-kot.md; README má pouze návod k ovládání.",
+  "dukaz": "README.md:1222-1236 (kořen bez `drawing`), README.md:299-329 (jen ovládání); počet výskytů „drawing“ v README = 0 (grep); src/skodacad/drawing_data.py:14-108; src/skodacad/document.py:242-254",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "skica-vykres-R3",
+  "druh": "rozpor",
+  "oblast": "Skica a řešič vazeb, měření, řez, mapa tloušťky a pracovní výkres",
+  "tvrzeni": "Pravidlo 8: GUI nesmí modelovat přes build123d/OCCT, jen přes `ModelSession`; výjimkou je gui/viewer.py.",
+  "zdroj_tvrzeni": "CLAUDE.md, Pravidla, bod 8",
+  "skutecnost": "Náhled i export výkresu počítá hlavní okno samo: volá `drawing_sheet.layout` (skrývání čar OCCT), `annotations` a `export` přímo, používá soukromé `session._require_computed` a `drawing_export._title_rows`. `ModelSession` nemá metodu pro list, kóty na listu ani export. Dialog náhledu navíc importuje `build123d.GeomType` a prochází hrany build123d.",
+  "dukaz": "src/skodacad/gui/main_window.py:3330-3350, :3359-3395; src/skodacad/gui/drawing_preview.py:4, :51, :64-71; src/skodacad/session.py:1409-1564 (jen data výkresu)",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "skica-vykres-R4",
+  "druh": "rozpor",
+  "oblast": "Skica a řešič vazeb, měření, řez, mapa tloušťky a pracovní výkres",
+  "tvrzeni": "Pravidlo 11: vlastní dialogy jdou přes `MainWindow._exec_dialog`, aby je test mohl nahradit.",
+  "zdroj_tvrzeni": "CLAUDE.md, Pravidla, bod 11",
+  "skutecnost": "Dialog náhledu výkresu se spouští přímo `.exec()`; je to jediný vlastní dialog hlavního okna mimo `_exec_dialog`. Žádný test proto `show_drawing_preview` nevolá (testy zkoušejí jen třídy `DrawingPreviewDialog` a `SheetPreview` zvlášť).",
+  "dukaz": "src/skodacad/gui/main_window.py:3350 (proti :2085-2089, :3311); tests/test_command_search.py:234 je jediná zmínka akce náhledu v testech; tests/test_drawing_annotations.py:115-124, tests/test_drawing_collisions.py:91-95",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "skica-vykres-R5",
+  "druh": "rozpor",
+  "oblast": "Skica a řešič vazeb, měření, řez, mapa tloušťky a pracovní výkres",
+  "tvrzeni": "„Starší soubory verze 1–20 se načtou beze změny. Uložení novou aplikací zapisuje verzi 21.“",
+  "zdroj_tvrzeni": "README.md:1577-1578",
+  "skutecnost": "Aplikace čte verze 1–38 a ukládá nejnižší potřebnou verzi 24–38; výčet verzí v tomto odstavci končí verzí 21. README si tu odporuje i s vlastním řádkem 1311 („nejnižší potřebnou verzi 24–28; verze 1–38“).",
+  "dukaz": "src/skodacad/document.py:74-76, :303-319; README.md:1570-1578 proti README.md:1308-1311",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "skica-vykres-R6",
+  "druh": "rozpor",
+  "oblast": "Skica a řešič vazeb, měření, řez, mapa tloušťky a pracovní výkres",
+  "tvrzeni": "Schválený bod V4: „Viditelné hrany plně, skryté čárkovaně; zobrazení skrytých hran lze vypnout.“",
+  "zdroj_tvrzeni": "docs/p4-1-navrh-vykresu.md:22 (autor schválil V1–V9)",
+  "skutecnost": "Skryté hrany se kreslí vždy; uložená data výkresu, session ani okno žádný přepínač nemají.",
+  "dukaz": "src/skodacad/drawing_export.py:176-178 (PDF), :230-231 (DXF); src/skodacad/gui/drawing_preview.py:60-62; src/skodacad/drawing_data.py:14-108 (žádný klíč)",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "skica-vykres-R7",
+  "druh": "rozpor",
+  "oblast": "Skica a řešič vazeb, měření, řez, mapa tloušťky a pracovní výkres",
+  "tvrzeni": "Dokumenty P4: „strojírenské tolerance … a úplné popisové pole zatím chybí“, „Popisek uvádí název, materiál a měřítko“, „Kóty, řez ani popisové pole v něm [náhledu] zatím nejsou“, „automatická kontrola kolizí … zatím není hotová“, „funkce výkresu dosud není hotová“.",
+  "zdroj_tvrzeni": "docs/p4-5-rez-export.md:14-15, :24-25; docs/p4-3-vazby-kot.md:35-43; docs/p4-4-koty-na-listu.md:16-19; docs/p4-1-navrh-vykresu.md:3; docstring src/skodacad/drawing_sheet.py:64 („budoucí popisové pole“)",
+  "skutecnost": "Odchylky kót (formát 26), popisové pole s číslem, revizí, autorem a datem (formát 27), náhled s kótami, řezem a popisovým polem i odhad překrytí jsou v kódu hotové; dokumenty popisují stav před těmito kroky a nebyly doplněny. Drsnost a značky opravdu chybí.",
+  "dukaz": "src/skodacad/drawing_data.py:39-47, :71-84; src/skodacad/drawing_annotations.py:149-161, :197-204; src/skodacad/drawing_export.py:69-87; src/skodacad/gui/drawing_preview.py:50-103; src/skodacad/document.py:251-254",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "skica-vykres-R8",
+  "druh": "rozpor",
+  "oblast": "Skica a řešič vazeb, měření, řez, mapa tloušťky a pracovní výkres",
+  "tvrzeni": "„například +0,1 a −0,1 se zobrazí jako ±0,1“ (desetinná čárka na výkresu).",
+  "zdroj_tvrzeni": "README.md:308-309",
+  "skutecnost": "Popisky kót i odchylek se skládají s desetinnou tečkou a záporná odchylka s ASCII pomlčkou; test to potvrzuje („80 ±0.1“, „Ø24 +0.02/-0.05“).",
+  "dukaz": "src/skodacad/drawing_annotations.py:146, :151-161; tests/test_drawing_export.py:137-138",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "skica-vykres-R9",
+  "druh": "rozpor",
+  "oblast": "Skica a řešič vazeb, měření, řez, mapa tloušťky a pracovní výkres",
+  "tvrzeni": "Skicář: „přidej vazbu tlačítkem vlevo“, „Dole vpravo je vidět, kolik rozměrů zbývá určit“.",
+  "zdroj_tvrzeni": "README.md:210-217",
+  "skutecnost": "Od P7.57 skicář běží jako režim hlavního okna: nástroje jsou v horní paletě, vazby nabízí pravá karta Výběr, seznam vazeb je v levé kartě a stav určenosti ukazuje pilulka dole. Rozložení z README odpovídá už nezobrazovanému dialogu.",
+  "dukaz": "src/skodacad/gui/main_window.py:2085-2089; src/skodacad/gui/sketch_mode.py:445-471, :541-558; docs/p7-57-skicar-v-okne.md:9-26",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "skica-vykres-R10",
+  "druh": "rozpor",
+  "oblast": "Skica a řešič vazeb, měření, řez, mapa tloušťky a pracovní výkres",
+  "tvrzeni": "Tabulka Plán „Stav k 5. 11. 2026“: rozložení pro tisk „(v38, P6.19, v PR)“ a „P7.78–P7.80 a P7.81–P7.82 v PR“. (Mimo moji oblast, viděno cestou.)",
+  "zdroj_tvrzeni": "CLAUDE.md, oddíl Plán (řádky P6 a P7)",
+  "skutecnost": "Všechny tři dávky jsou už ve větvi main: P6.19 je HEAD (#144), P7.78–P7.80 je #139 a P7.81–P7.82 s P6.16 je #142; nadpis tabulky má navíc starší datum než její obsah. Zda byla vydání ověřena, z gitu nepoznám.",
+  "dukaz": "git log: 06de9f5 (#144), 69c9b5f (#142), 68df322 (#139); pracovní větev je shodná s HEAD 06de9f5",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "skica-vykres-K1",
+  "druh": "riziko",
+  "oblast": "Skica a řešič vazeb, měření, řez, mapa tloušťky a pracovní výkres",
+  "popis": "Souhrn mapy tloušťky tvrdí „Celý díl má stěnu aspoň X mm – vyhovuje.“, i když část bodů změřit nešla: plocha pod minimem se počítá jen ze změřených bodů a podíl nezměřených (šedých) míst souhrn neuvádí. Stejná věta jde do panelu, příkazové řádky i do zprávy NDT auditu, kde tatáž místa audit zároveň vede jako „nelze spolehlivě vyhodnotit“.",
+  "dukaz": "src/skodacad/thickness_map.py:138-144, :173-195; src/skodacad/ndt/audit.py:186-202, :654-658; src/skodacad/cli.py:1103",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "skica-vykres-K2",
+  "druh": "riziko",
+  "oblast": "Skica a řešič vazeb, měření, řez, mapa tloušťky a pracovní výkres",
+  "popis": "Nehlídané `Face.radius`, které build123d u některých válců vrací jako None (známý neopravený nález N1 popisuje jen `selectors.find_face`). V oblasti jsou další místa: průměr jedné plochy se tiše nezměří (výjimku spolkne session), uložení měření dvojice s takovou plochou skončí neošetřeným TypeError (session chytá jen MeasureError a SelectionError, okno jen DocumentError → obecné okno „Neočekávaná chyba“) a kóta průměru na výkresu ukáže anglický text výjimky místo české chyby. Nereprodukováno, odvozeno z kódu.",
+  "dukaz": "src/skodacad/measure.py:109, :372; src/skodacad/session.py:1361-1364, :1378-1382; src/skodacad/gui/main_window.py:3512-3517; src/skodacad/drawing_dimensions.py:217, :221-222; src/skodacad/drawing_annotations.py:178; .venv/lib/python3.13/site-packages/build123d/topology/two_d.py:1240-1246; docs/p2-3-overeni.md:68-76",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "skica-vykres-K3",
+  "druh": "riziko",
+  "oblast": "Skica a řešič vazeb, měření, řez, mapa tloušťky a pracovní výkres",
+  "popis": "Výkres se počítá mimo `ModelSession` a synchronně ve vlákně okna: tři pohledy a řez skrýváním čar (až 50 000 porovnání hran na pohled) běží pod `_busy`, takže u složitého dílu okno stojí a výpočet nejde zastavit. Obsluha náhledu není pokrytá žádným testem a self-test balíčků výkres vůbec nevyváží, takže cesta PDF (Qt zapisovač v zabalené aplikaci Windows a macOS) není automaticky ověřená.",
+  "dukaz": "src/skodacad/gui/main_window.py:3334-3350, :3363-3395; src/skodacad/drawing_geometry.py:38-40, :92-93; src/skodacad/gui/app.py (hledání „drawing“/„výkres“ najde jen přepnutí sekce :1140-1148, :1642-1647); tests/test_gui.py:2876-2914 (jen DXF)",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "skica-vykres-K4",
+  "druh": "riziko",
+  "oblast": "Skica a řešič vazeb, měření, řez, mapa tloušťky a pracovní výkres",
+  "popis": "Každá změna jen výkresu, uloženého měření nebo nastavení mapy spustí úplný přepočet dílu: `_change` vždy končí `rebuild()` a ten nemá zkratku pro nezměněný otisk geometrie, přestože `model_signature` výkres ani měření nezahrnuje. U pomalého modelu čeká každé posunutí kóty nebo úprava popisového pole na celý přepočet a operace výkresu jsou mezitím odmítané hláškou o přepočtu.",
+  "dukaz": "src/skodacad/session.py:693-722, :392-403, :651-654, :1417-1564; src/skodacad/rebuild.py:92-96",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "skica-vykres-K5",
+  "druh": "riziko",
+  "oblast": "Skica a řešič vazeb, měření, řez, mapa tloušťky a pracovní výkres",
+  "popis": "Neošetřené výjimky ve skicáři mimo `EditError`/`SolveError`: kóta vzdálenosti bodu od čáry smrsknuté do bodu dělí nulou (stav, na který skicář sám upozorňuje) a `add_dimension` chytá jen `EditError`; nehašovatelná hodnota v odkazu vazby nebo čáry (ručně upravený soubor) dá `TypeError`, ačkoli `solve_profile` slibuje, že výjimku nikdy nevyhodí. Program nespadne, ale uživatel dostane technické okno „Neočekávaná chyba“, při přepočtu „Neočekávaná chyba jádra (TypeError…)“.",
+  "dukaz": "src/skodacad/profile_edit.py:372-375; src/skodacad/gui/sketcher.py:678-683, :949-955; src/skodacad/solver.py:153, :194, :229-232; src/skodacad/session.py:977-986; src/skodacad/gui/app.py:58-68; src/skodacad/rebuild.py:175-176",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "skica-vykres-K6",
+  "druh": "riziko",
+  "oblast": "Skica a řešič vazeb, měření, řez, mapa tloušťky a pracovní výkres",
+  "popis": "Mezipaměť řezu má klíč `(id(part), plane)` a díl sama nedrží; `open` a `new_document` navíc nemažou nastavení řezu ani tuto mezipaměť a starý výsledek uvolní dřív, než vznikne nový. Když nový díl dostane adresu uvolněného a rovina se nezmění, vrátí se řez starého dílu; jinak po otevření jiného modelu zůstane rovina z předchozího. Teoretické, nepozorováno.",
+  "dukaz": "src/skodacad/session.py:1676-1688, :346-384 (zvlášť :350, :364), :300-302; src/skodacad/gui/main_window.py:3636 (jediné volání `clear_section`)",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "sestavy-R1",
+  "druh": "rozpor",
+  "oblast": "Sestavy: formát, sestavení, vazby, kontroly a okno sestavy",
+  "tvrzeni": "Tabulka Architektura popisuje `gui/assembly_window.py` jako okno sestavy „(P5.2B, P5.3B, P5.4B)“ a řádky `assembly_session.py` a `assembly_build.py` končí stavem po P5.4; jiné moduly sestav v tabulce nejsou.",
+  "zdroj_tvrzeni": "CLAUDE.md:664–668 a :706 (tabulka Architektura)",
+  "skutecnost": "Okno má 2672 řádků a obsahuje i celé P7.11–P7.36 (panely, pohledy, izolace, viditelnost, průhlednost, hromadný výběr, posun, otáčení, rukojeti, osy, parametry). V tabulce chybí osm existujících modulů: `assembly_parameter_usage.py`, `assembly_parameter_rename.py`, `gui/assembly_parameters.py`, `gui/assembly_parameter_preview.py`, `gui/assembly_access.py`, `gui/assembly_panel.py`, `gui/guide_drag.py`, `gui/rotation_drag.py`. První tři a `assembly_access` jsou zmíněné aspoň v pastech (CLAUDE.md:1716, :2006, :2016, :2024), zbylé čtyři v CLAUDE.md nejsou vůbec, stejně jako dávky P7.29–P7.31 (jeden díl, panel pohybu).",
+  "dukaz": "wc -l src/skodacad/gui/assembly_window.py = 2672; grep názvů modulů a „P7.29|P7.30|P7.31“ v CLAUDE.md (jen řádky 706, 1716, 2006, 2016, 2024, 2245); commity 94156aa (#106) a 4236308 (#107); docs/p7-29-otaceni-jednoho-dilu.md, docs/p7-30-posun-jednoho-dilu.md, docs/p7-31-panel-pohybu.md; README.md:459, :463, :490",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "sestavy-R2",
+  "druh": "rozpor",
+  "oblast": "Sestavy: formát, sestavení, vazby, kontroly a okno sestavy",
+  "tvrzeni": "„Díly zůstávají ve své verzi (24–28)“, „díly dál ve verzi 24–28“, „díly se dál ukládají v nejnižší potřebné verzi 24–28“.",
+  "zdroj_tvrzeni": "README.md:1746; CLAUDE.md:476 a :2054",
+  "skutecnost": "Díly se ukládají v nejnižší potřebné verzi až do 38 (verze 32–38 patří proměnnému zaoblení, režimu stěny loftu, řízenému přechodu, úkosu, žebru a sloupku, rozříznutí a rozložení pro tisk). Sestava takové díly čte bez omezení přes `Document.from_dict`. README o pár set řádků výš (README.md:1311) to uvádí správně.",
+  "dukaz": "src/skodacad/document.py:66–76; src/skodacad/assembly_build.py:391–394; README.md:1311",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "sestavy-R3",
+  "druh": "rozpor",
+  "oblast": "Sestavy: formát, sestavení, vazby, kontroly a okno sestavy",
+  "tvrzeni": "Tabulka Plán se záhlavím „Stav k 5. 11. 2026“ uvádí „P7.78–P7.80 a P7.81–P7.82 v PR“ a u P6 „rozložení pro tisk (v38, P6.19, v PR)“.",
+  "zdroj_tvrzeni": "CLAUDE.md:2125 a :2135–2136",
+  "skutecnost": "Všechny tři dávky jsou sloučené ve větvi main; poslední commit je z 16. 11. 2026. Zda jsou vydání ověřená, jsem neověřoval (mimo moji oblast).",
+  "dukaz": "git log --oneline: 68df322 „P7.78–P7.80 … (#139)“, 69c9b5f „P6.16 + P7.81–P7.82 … (#142)“, 06de9f5 „P6.19 … (#144)“ = HEAD",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "sestavy-R4",
+  "druh": "rozpor",
+  "oblast": "Sestavy: formát, sestavení, vazby, kontroly a okno sestavy",
+  "tvrzeni": "K1: přesný průnik jádrem nedestruktivně „(`ndt.geometry.overlap`, S12)“.",
+  "zdroj_tvrzeni": "docs/p5-4-navrh-kontrol.md:26 a :52",
+  "skutecnost": "Kód volá přímo `ndt.geometry._common` (potřebuje i těžiště průniku), nedestruktivní chování zůstává; rozdíl je jen ve jménu funkce. CLAUDE.md uvádí `_common` správně.",
+  "dukaz": "src/skodacad/assembly_check.py:175–186",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "sestavy-K1",
+  "druh": "riziko",
+  "oblast": "Sestavy: formát, sestavení, vazby, kontroly a okno sestavy",
+  "popis": "Zpět po uložení do jiné složky. „Uložit jako“ jinam (a každé uložení ukázky, které kopíruje díly do `dily/`) přepíše cesty komponent, ale historii Zpět/Znovu nechá. `undo` pak obnoví recept se starými relativními cestami a sestaví ho vůči nové složce: komponenty se ukážou jako „chybí“, nebo se potichu najde jiný soubor stejného jména; další Uložit takový stav zapíše. Konkrétně u ukázky `krabicka_s_vickem`: posunout víčko, Uložit, Zpět → krabička `../krabicka.json` zmizí. Odvozeno čtením kódu, nespuštěno; test, který by vracel krok provedený před uložením jinam, jsem nenašel.",
+  "dukaz": "src/skodacad/assembly_session.py:138–165 (save historii nemaže; maže ji jen `_open`, :131–136), :894–906 (undo/redo sestaví vůči aktuální `self.path`); src/skodacad/gui/assembly_window.py:1216–1238; tests/test_assembly.py:531–547 (po `insert` uloží s kopií dílů vedle cizího souboru stejného jména, Zpět nezkouší)",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "sestavy-K2",
+  "druh": "riziko",
+  "oblast": "Sestavy: formát, sestavení, vazby, kontroly a okno sestavy",
+  "popis": "`TypeError` z funkcí ve výrazech. Výraz s funkcí se špatným počtem nebo typem argumentů (`round(H, 1)` – konstanty se převádějí na float, takže druhý argument `round` selže vždy; `max(3)`, `sqrt()`) vyhodí `TypeError`, který `expressions.evaluate` nepřevádí na `ExpressionError`. Sestavení chytá jen `ExpressionError` a okno jen tři své typy, takže zadání do pole polohy nebo vzdálenosti vazby skončí anglickou „Neočekávaná chyba“ místo české hlášky (pravidlo 3). Při otevření ručně upraveného souboru navíc `_open` už vyměnil `assembly` a `path`, ale `result` zůstane starý, a příkazová řádka vypíše traceback. Ošetřené je to jen v dialogu parametrů. Odvozeno čtením kódu, nespuštěno; u dílů jsem totéž neověřoval.",
+  "dukaz": "src/skodacad/expressions.py:63–70, :80, :99–100; src/skodacad/assembly_build.py:486–490, :572–577, :713–716; src/skodacad/assembly_session.py:131–136, :200–204, :859–861; src/skodacad/gui/assembly_parameters.py:305; src/skodacad/gui/assembly_window.py:2301; src/skodacad/cli.py:306",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "sestavy-K3",
+  "druh": "riziko",
+  "oblast": "Sestavy: formát, sestavení, vazby, kontroly a okno sestavy",
+  "popis": "Poloha s výrazem, který nejde vyhodnotit (neznámý parametr, překlep), se z formuláře přijme jako krok Zpět: komponenta přejde do stavu „chyba dílu“, zmizí ze 3D a sestava přestane být úplná, což zablokuje kontrolu, kusovník, STEP i hromadný pohyb. U parametrů a u vzdálenosti vazby se stejná chyba před přijetím odmítá. Test se jmenuje „…is_czech_error_and_nothing_changes“, ale ověřuje právě přijetí chybného výrazu.",
+  "dukaz": "src/skodacad/assembly_session.py:186–219, :226–229, :531–541, :850–856; src/skodacad/assembly_build.py:572–577; src/skodacad/gui/assembly_window.py:1354–1369; tests/test_assembly_gui.py:1852–1860",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "sestavy-K4",
+  "druh": "riziko",
+  "oblast": "Sestavy: formát, sestavení, vazby, kontroly a okno sestavy",
+  "popis": "Další cesty, kudy uteče jiná výjimka, než jaké okno chytá: (a) `_offset_value` rozpozná dřívější posun regulárním výrazem a `float()` selže `ValueError` u uživatelského výrazu tvaru `(D) + (E)` nebo `(H) + (1-2)` (parametr `E`/`e` je povolený název); u výrazu `(a) * (b) + (3)` a posunu o −3 vrátí neplatný text `a) * (b`, který odmítne až validace hláškou o neúplné sestavě. (b) `Assembly.load` převádí jen chybějící soubor a neplatný JSON; soubor v jiném kódování otevřený z okna sestavy dá `UnicodeDecodeError`. (c) `_poll` a `changeEvent` volají `session.rebuild()` mimo `_run`. Odvozeno čtením kódu, nespuštěno.",
+  "dukaz": "src/skodacad/assembly_session.py:997–1006 (použití :604–606, :729–730); src/skodacad/expressions.py:48, :126–128; src/skodacad/assembly.py:506–516; src/skodacad/gui/assembly_window.py:1207–1212, :1986, :2655, :2301",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "sestavy-K5",
+  "druh": "riziko",
+  "oblast": "Sestavy: formát, sestavení, vazby, kontroly a okno sestavy",
+  "popis": "Kontrola na pozadí sestavuje sestavu v pomocném procesu znovu z disku, ale platnost výsledku se porovnává jen klíčem okna při spuštění a při dokončení; `CheckResult` vlastní klíč geometrie nenese a `changeEvent` během kontroly díly znovu nenačítá. Když se soubor dílu změní mezi posledním sestavením v okně a čtením v pomocném procesu, okno převezme nálezy spočítané pro jinou geometrii, než jakou ukazuje, a drží je do dalšího sestavení. Odvozeno čtením kódu, nespuštěno.",
+  "dukaz": "src/skodacad/worker.py:236–242; src/skodacad/gui/assembly_window.py:1579–1582, :1597–1603, :2649–2651; src/skodacad/assembly_session.py:325–340; src/skodacad/assembly_check.py:86–97, :240–247",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "sestavy-K6",
+  "druh": "riziko",
+  "oblast": "Sestavy: formát, sestavení, vazby, kontroly a okno sestavy",
+  "popis": "Sestava z mnoha různých souborů dílů v okně: díly se staví v pomocném procesu po jednom a po každém hotovém dílu proběhne celé `session.rebuild()` (znovu najde, přečte a otiskne zdroj každé komponenty) a celé `_refresh()` včetně stromu a nového vykreslení. Práce tak roste zhruba s druhou mocninou počtu různých souborů; měření P8.1 pokrývá jen kopie jednoho kvádru a skupiny krabičky. Odvozeno čtením kódu, neměřeno.",
+  "dukaz": "src/skodacad/gui/assembly_window.py:1952–1989, :2311–2343; src/skodacad/assembly_build.py:542–565; docs/p8-1-vykonnostni-baseline.md:60–67",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "ndt-metody-R1",
+  "druh": "rozpor",
+  "oblast": "NDT: PT, MT, RT, předběžný audit a konstrukční návrh",
+  "tvrzeni": "Audit nikdy nepíše „vyhovuje\"; slova „vyhovuje\", „protokol o zkoušce\" a „zkušební protokol\" ve zprávě být nesmí (test).",
+  "zdroj_tvrzeni": "src/skodacad/ndt/audit.py:12 (docstring); CLAUDE.md, Známé pasti (NDT – předběžný audit); README.md:904",
+  "skutecnost": "Zpráva vkládá do oddílu „Souhrn metody\" doslova summary() každého spočítaného výsledku. U položky mapy tloušťky, jejíž mez díl splní, je to věta „Celý díl má stěnu aspoň … mm – vyhovuje.\" Test zakázaných slov tuto cestu nepokrývá (zpráva v testu nemá mapu tloušťky; test se session volí mez 21 mm na 20mm desce, tedy větev „Pod minimem\"). Zjištěno četbou kódu, nespuštěno.",
+  "dukaz": "src/skodacad/thickness_map.py:192; src/skodacad/ndt/audit.py:442-444 a 654-658; src/skodacad/session.py:3280-3284 a 3384-3386; tests/test_ndt_audit.py:116-133; tests/test_ndt_audit_session.py:96-108; tests/test_thickness_map.py:68",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "ndt-metody-R2",
+  "druh": "rozpor",
+  "oblast": "NDT: PT, MT, RT, předběžný audit a konstrukční návrh",
+  "tvrzeni": "Povinné texty návrhu jsou „v panelu, zprávě i CSV, doslova\": obecné upozornění a povinné upozornění metody cílové studie (a dalších zahrnutých studií).",
+  "zdroj_tvrzeni": "docs/ndt/26-navrh-etapa-15.md:84-87",
+  "skutecnost": "Panel konstrukčního návrhu ukazuje jen obecné upozornění a DESIGN_NOTE; upozornění metody (UT / PT / MT / RT) v něm není, ačkoli tabulka ukazuje procenta cílové studie. Zpráva HTML, CSV a výpis CLI ho přes DesignResult.disclaimers() mají. Test okna kontroluje jen slovo „pevnost\".",
+  "dukaz": "src/skodacad/gui/design_panel.py:296-299 (jediné použití DISCLAIMER v souboru, žádné volání disclaimers()); src/skodacad/ndt/design.py:582-583 a 641-643; tests/test_ndt_design_gui.py:61",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "ndt-metody-R3",
+  "druh": "rozpor",
+  "oblast": "NDT: PT, MT, RT, předběžný audit a konstrukční návrh",
+  "tvrzeni": "Starší soubory verze 1–20 se načtou beze změny. Uložení novou aplikací zapisuje verzi 21.",
+  "zdroj_tvrzeni": "README.md:1577-1578",
+  "skutecnost": "Document.to_dict zapisuje nejméně verzi 24 (až 38 podle prvků); i model se zadáním ndt.design se uloží jako verze 24.",
+  "dukaz": "src/skodacad/document.py:306-319 (VERSION = 38 na ř. 74); tests/test_ndt_design_session.py:19 a 27",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "ndt-metody-R4",
+  "druh": "rozpor",
+  "oblast": "NDT: PT, MT, RT, předběžný audit a konstrukční návrh",
+  "tvrzeni": "PT zkouší pevnou sadu 65 směrů; nejmenší volný úhel se dohledá s přesností 0,5°; síť má nejvýš asi 2000 vzorků; výstup píše „odhad z 65 směrů\".",
+  "zdroj_tvrzeni": "src/skodacad/ndt/pt.py:8-9 (docstring); CLAUDE.md:377 (Rozhodnutí, etapa 11); docs/ndt/19-navrh-etapa-11.md:104-115",
+  "skutecnost": "Kód používá 81 směrů (kolmice + 64 + prstenec 16 směrů 88° od kolmice) a výstup píše „Odhad z 81 pevných směrů\"; přesnost dohledání je 0,1° a automatický krok cílí na 1500 vzorků. Oddíl Známé pasti (PT) v CLAUDE.md prstenec i 0,1° popisuje správně.",
+  "dukaz": "src/skodacad/ndt/pt.py:31-35 a 75-77",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "ndt-metody-R5",
+  "druh": "rozpor",
+  "oblast": "NDT: PT, MT, RT, předběžný audit a konstrukční návrh",
+  "tvrzeni": "Test rozsahu (test_ndt_scope.py) bude hlídat, že zpráva HTML i CSV obsahují upozornění všech zahrnutých metod a žádné zakázané označení.",
+  "zdroj_tvrzeni": "docs/ndt/25-navrh-etapa-14.md:98-99",
+  "skutecnost": "tests/test_ndt_scope.py zprávu auditu vůbec nekontroluje. Upozornění v HTML a v mista.csv a tři zakázaná slova (jen v HTML) hlídá tests/test_ndt_audit.py.",
+  "dukaz": "tests/test_ndt_scope.py (86 řádků, žádná zmínka o auditu ani HTML); tests/test_ndt_audit.py:128-133 a 145-146",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "ndt-metody-R6",
+  "druh": "rozpor",
+  "oblast": "NDT: PT, MT, RT, předběžný audit a konstrukční návrh",
+  "tvrzeni": "Ověření polovičním krokem: … UT: rozteč řádků a krok cíle.",
+  "zdroj_tvrzeni": "docs/ndt/26-navrh-etapa-15.md:236-238",
+  "skutecnost": "U UT se půlí jen rozteč řádků plánu. PlanOptions.for_plan krok cíle nepřenáší, takže objemový cíl se při ověření počítá stejným (doporučeným) krokem cíle; u plošného cíle se krok cíle bere z rozteče řádků plánu.",
+  "dukaz": "src/skodacad/ndt/design.py:1046-1047; src/skodacad/ndt/plan.py:417-421 a 1356-1360",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "ndt-metody-R7",
+  "druh": "rozpor",
+  "oblast": "NDT: PT, MT, RT, předběžný audit a konstrukční návrh",
+  "tvrzeni": "Etapa 14: „implementace po krocích ve vývojové větvi\"; etapa 15: „zatím neslučovat\", „Výsledek CI ještě není potvrzen\", „Zatím neslučovat do main bez souhlasu autora\".",
+  "zdroj_tvrzeni": "docs/ndt/25-navrh-etapa-14.md:3-4; docs/ndt/26-navrh-etapa-15.md:486, 494 a 506",
+  "skutecnost": "Oba moduly jsou na main (HEAD = main = 06de9f5 obsahuje src/skodacad/ndt/audit.py i design.py) a záhlaví téhož dokumentu 26 uvádí sloučení 15B v PR #29. Samotné PR #28 a #29 jsem v mělkém klonu ověřit nemohl.",
+  "dukaz": "docs/ndt/26-navrh-etapa-15.md:3-4; git log (HEAD 06de9f5; klon je mělký, 54 commitů)",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "ndt-metody-R8",
+  "druh": "rozpor",
+  "oblast": "NDT: PT, MT, RT, předběžný audit a konstrukční návrh",
+  "tvrzeni": "skodacad navrh … [--ulozit]; „--ulozit uloží zadání do modelu\".",
+  "zdroj_tvrzeni": "docs/ndt/26-navrh-etapa-15.md:289-292",
+  "skutecnost": "Volba se jmenuje --ulozit-zadani (README ji uvádí správně).",
+  "dukaz": "src/skodacad/cli.py:267; README.md:1933-1937",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "ndt-metody-R9",
+  "druh": "rozpor",
+  "oblast": "NDT: PT, MT, RT, předběžný audit a konstrukční návrh",
+  "tvrzeni": "P7.78–P7.80 a P7.81–P7.82 jsou „v PR\"; rozložení pro tisk (v38, P6.19) je „v PR\".",
+  "zdroj_tvrzeni": "CLAUDE.md, tabulka Plán (řádky P6 a P7)",
+  "skutecnost": "Všechny tři dávky jsou sloučené na main: #139 (68df322), #142 (69c9b5f) a #144 (06de9f5, současný HEAD). Je to mimo moji oblast, uvádím jen jako zastaralý stavový údaj.",
+  "dukaz": "git log --oneline: 68df322, 69c9b5f, 06de9f5",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "ndt-metody-K1",
+  "druh": "riziko",
+  "oblast": "NDT: PT, MT, RT, předběžný audit a konstrukční návrh",
+  "popis": "Zpráva auditu (HTML a z něj PDF v okně) obsahuje slovo „vyhovuje\", když je v auditu mapa tloušťky se splněnou mezí: AuditEntry.summary() vrací ThicknessMap.summary() a html() ho bez filtru vloží do „Souhrn metody\". Mapa tloušťky s mezí se do auditu zařadí sama (bez výběru studií). Testy tuto větev nespouštějí. Zjištěno četbou kódu, nespuštěno.",
+  "dukaz": "src/skodacad/thickness_map.py:184-192; src/skodacad/ndt/audit.py:442-444 a 654-658; src/skodacad/session.py:3274-3284 a 3384-3386; src/skodacad/gui/audit_panel.py:440; tests/test_ndt_audit.py:116-133; tests/test_ndt_audit_session.py:96-108",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "ndt-metody-K2",
+  "druh": "riziko",
+  "oblast": "NDT: PT, MT, RT, předběžný audit a konstrukční návrh",
+  "popis": "Zastavení návrhu (nebo pád pomocného procesu) během ověřování polovičním krokem může dát v neúplném výsledku zdvojené řádky variant: run() předává on_variant i jako on_verify, takže ověřená varianta přijde z pomocného procesu podruhé, session ji jen připojí do seznamu a neúplný výsledek se složí z celého seznamu. Dokončený běh je v pořádku (bere výsledek z run()). Testy pozadí mají ověření vypnuté a zastavují hned po startu. Zjištěno četbou kódu, nespuštěno.",
+  "dukaz": "src/skodacad/ndt/design.py:1073-1074 a 1127; src/skodacad/worker.py:139-147; src/skodacad/session.py:457-458, 562-563 a 3692-3699; tests/test_ndt_design_session.py:111-135",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "ndt-metody-K3",
+  "druh": "riziko",
+  "oblast": "NDT: PT, MT, RT, předběžný audit a konstrukční návrh",
+  "popis": "Výstup MT (souhrn, CSV a přes ně zpráva auditu) uvádí meze prohlídky bez zdroje a oko Ø 50 bez označení „zvoleno pro výpočet\", ačkoli vymezení MT žádá uvést, které hodnoty jsou zvolené, a dialog nastavení MT původ ukazuje. V PT výstupu zdroj i označení jsou, ale šikmá mez 5° je tam pod zdrojem ASME / BINDT, zatímco dialog MT ji vede jako zvolenou. Pro NDT-17 to znamená neúplnou dohledatelnost původu hodnot.",
+  "dukaz": "src/skodacad/ndt/mt.py:269-272 proti src/skodacad/ndt/pt.py:177-181; docs/ndt/22-vymezeni-mt.md:56-58; src/skodacad/gui/mt_dialog.py:25 a 44-47",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "ndt-metody-K4",
+  "druh": "riziko",
+  "oblast": "NDT: PT, MT, RT, předběžný audit a konstrukční návrh",
+  "popis": "Dosah náhledu RT je zapsaný dvakrát: konstanta PREVIEW_REACH v session a natvrdo 0,45 / 0,75 v AuditResult.rt_previews. Změna jedné hodnoty by rozešla náhled v panelu a obrázek ve zprávě auditu.",
+  "dukaz": "src/skodacad/session.py:259 a 3186; src/skodacad/ndt/audit.py:570-572",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "ndt-metody-K5",
+  "druh": "riziko",
+  "oblast": "NDT: PT, MT, RT, předběžný audit a konstrukční návrh",
+  "popis": "Moduly sahají na privátní rozhraní jiných modulů: návrh volá ModelSession._run_plan, RT bere volume_coverage._sample_volume, PT thickness_map._Surface. Přejmenování se projeví až za běhu v dané větvi (návrh s UT plánem, RT objem svaru).",
+  "dukaz": "src/skodacad/ndt/design.py:1050; src/skodacad/ndt/rt.py:1201 a 1206; src/skodacad/ndt/pt.py:28",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "ndt-metody-K6",
+  "druh": "riziko",
+  "oblast": "NDT: PT, MT, RT, předběžný audit a konstrukční návrh",
+  "popis": "Čísla verzí 19–22 v kódu nic nevynucují: načtení přijme klíč pt / mt / rt / ndt.design u souboru s jakoukoli nižší verzí a dodané ukázky nesou neodpovídající čísla (otvor.json verze 13 s klíčem rt). Starší aplikaci chrání jen to, že zápis dává nejméně verzi 24.",
+  "dukaz": "src/skodacad/document.py:265-272, 294-300 a 306-319; src/skodacad/ndt/study.py:118-145; examples/ndt/otvor.json:3 a 26",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "okno-R1",
+  "druh": "rozpor",
+  "oblast": "Hlavní okno: rám, plovoucí karty, lišta, paleta, strom, pilulka, hledání příkazů a stav okna",
+  "tvrzeni": "Řádek P7 tabulky Plán: „P7.78–P7.80 a P7.81–P7.82 v PR“, ve sloupci Co zbývá „P7.78–P7.82“. Řádek P6: „rozložení pro tisk (v38, P6.19, v PR)“.",
+  "zdroj_tvrzeni": "CLAUDE.md:2135–2136 (tabulka nadepsaná „Stav k 5. 11. 2026“)",
+  "skutecnost": "Všechny tři dávky jsou sloučené ve větvi main: P7.78–P7.80 jako 68df322 (#139), P7.81–P7.82 jako 69c9b5f (#142) a P6.19 jako 06de9f5 (#144, současný HEAD). Kód je obsahuje (např. `percent_text` v pilulce, `src/skodacad/gui/main_window.py:2796`). Nadpis tabulky uvádí stav k 5. 11., řádky ale popisují práci do 16. 11. Zda jsou dávky i „ověřeně vydané“, z repozitáře nepoznám.",
+  "dukaz": "`git log --oneline -14`: 06de9f5 (#144), 69c9b5f (#142), 68df322 (#139); CLAUDE.md:2135, 2136",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "okno-R2",
+  "druh": "rozpor",
+  "oblast": "Hlavní okno: rám, plovoucí karty, lišta, paleta, strom, pilulka, hledání příkazů a stav okna",
+  "tvrzeni": "„zbývající rozdíly proti návrhu v P7.58“ a v tom dokumentu „Rozdíly v tabulce výše zůstávají“.",
+  "zdroj_tvrzeni": "CLAUDE.md:2136; docs/p7-58-ulozeni-a-srovnani.md:37–46 a 69",
+  "skutecnost": "Tabulka P7.58 je z 8. 11. a většinu rozdílů pozdější kroky zavřely: pilulka „Vybráno: …“ (`src/skodacad/gui/main_window.py:2772–2782`), krátké řádky stromu (2568–2572), řádek „Osy: rovnoběžné“ a desetinná čárka (`src/skodacad/gui/tool_cards.py:53–65`), přepínač pohledů skicáře (`src/skodacad/gui/sketch_mode.py:433`), „Obvod horní plochy“ a skryté pole Název (commit 69c9b5f). Aktuální seznam šesti vědomých mezí je v `docs/p7-81-obvod-plochy.md:30–37`; částečně zastaralý je i seznam v `docs/p7-64-responzivita.md:76–83`.",
+  "dukaz": "docs/p7-58-ulozeni-a-srovnani.md:39, 42–44 proti src/skodacad/gui/main_window.py:2782 a src/skodacad/gui/tool_cards.py:53–65; docs/p7-81-obvod-plochy.md:30–37",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "okno-R3",
+  "druh": "rozpor",
+  "oblast": "Hlavní okno: rám, plovoucí karty, lišta, paleta, strom, pilulka, hledání příkazů a stav okna",
+  "tvrzeni": "„Nové hlavní okno (P7 – nativní prototyp): Pás činností nahoře, strom dílu vlevo a jeden panel po celé výšce vpravo.“",
+  "zdroj_tvrzeni": "README.md:54–61",
+  "skutecnost": "Od P7.48–P7.53 jsou panely plovoucí karty nad 3D. Pravá karta má výšku svého obsahu, ne celou výšku okna, levá karta má záložky Prvky | Parametry | Díl, příkazy jsou v plovoucí paletě pod lištou 52 px a zprávy ve stavové pilulce. Slova „plovoucí“, „pilulka“ ani „paleta“ README neobsahuje (hledáno grepem).",
+  "dukaz": "README.md:56 proti src/skodacad/gui/floating.py:306–312 a src/skodacad/gui/main_window.py:254–255, 1446–1460, 2338–2363",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "okno-R4",
+  "druh": "rozpor",
+  "oblast": "Hlavní okno: rám, plovoucí karty, lišta, paleta, strom, pilulka, hledání příkazů a stav okna",
+  "tvrzeni": "„P7.48, P7.49 a P7.50 jsou implementované (vydání A), další kroky čekají.“",
+  "zdroj_tvrzeni": "docs/p7-48-plan-noveho-okna.md:3–6",
+  "skutecnost": "Tentýž dokument má na ř. 211–223 odškrtnuté všechny kroky P7.48–P7.58 a git je má sloučené (#128 ad7fb19, #130 0a0683e, #131 0a2f37b). Zastaralá je jen úvodní věta.",
+  "dukaz": "docs/p7-48-plan-noveho-okna.md:211–223; `git log`: ad7fb19, 0a0683e, 0a2f37b",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "okno-R5",
+  "druh": "rozpor",
+  "oblast": "Hlavní okno: rám, plovoucí karty, lišta, paleta, strom, pilulka, hledání příkazů a stav okna",
+  "tvrzeni": "Plán: ikony Duo jako soubory `gui/icons/duo/*.svg` načtené přes `QSvgRenderer`, přibalené ve spec; „Testy skicáře přejdou z dialogu na režim (`_exec_dialog` odpadne).“",
+  "zdroj_tvrzeni": "docs/p7-48-plan-noveho-okna.md:84–86 a 176–177",
+  "skutecnost": "Ikony jsou slovník `DUO` v `src/skodacad/gui/duo_icons.py` (41 klíčů), složka `src/skodacad/gui/icons` neexistuje. `_exec_dialog` zůstal: pro `SketcherDialog` spouští `SketchMode` a testy ho dál nahrazují. CLAUDE.md (P7.48 a P7.57) to popisuje správně, liší se jen plán.",
+  "dukaz": "src/skodacad/gui/main_window.py:2085–2089; tests/test_gui.py:747; src/skodacad/gui/cad_icons.py:24",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "okno-R6",
+  "druh": "rozpor",
+  "oblast": "Hlavní okno: rám, plovoucí karty, lišta, paleta, strom, pilulka, hledání příkazů a stav okna",
+  "tvrzeni": "„levá karta = `model_card.ModelTabs` (features / parameters / part, `sidebar_tab` v `okno.json`)“",
+  "zdroj_tvrzeni": "CLAUDE.md:822",
+  "skutecnost": "Od verze 2 se klíč jmenuje `left_tab`. `sidebar_tab` je jen jméno z verze 1, které se při čtení převádí.",
+  "dukaz": "src/skodacad/gui/window_state.py:24–26 a 54–55; src/skodacad/gui/workspace.py:426",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "okno-R7",
+  "druh": "rozpor",
+  "oblast": "Hlavní okno: rám, plovoucí karty, lišta, paleta, strom, pilulka, hledání příkazů a stav okna",
+  "tvrzeni": "„klikni na Připnout do lišty. Řádek Oblíbené nabídne až šest tlačítek.“ a text v okně „Upraví horní lištu bez spuštění příkazu.“",
+  "zdroj_tvrzeni": "README.md:95–96; src/skodacad/gui/command_search.py:108 a 245",
+  "skutecnost": "V okně dílu nejsou oblíbené v horní liště ani v řádku s nápisem: `FavoriteBar` je vložený na konec plovoucí palety a popisek „Oblíbené:“ je skrytý. Řádek pod lištou zůstal jen v okně sestavy, kde se `host` nepředává.",
+  "dukaz": "src/skodacad/gui/favorite_commands.py:247–252; src/skodacad/gui/main_window.py:285–288; src/skodacad/gui/assembly_window.py:1144",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "okno-K1",
+  "druh": "riziko",
+  "oblast": "Hlavní okno: rám, plovoucí karty, lišta, paleta, strom, pilulka, hledání příkazů a stav okna",
+  "popis": "Tmavý vzhled: neplatná hodnota v poli parametru, kroku mapy nebo polohy řezu dostane pevný světlý podklad #fdecea, ale barvu písma dál určuje styl okna z tokenu `fg` (v tmavém vzhledu #f2f2f4). Text je pak na podkladu téměř neviditelný (kontrast asi 1,02 : 1, můj výpočet z hodnot barev). Pevnou barvu #c0392b má i hláška chyby modelu v levé kartě a chybné řádky seznamu kót (na tmavé kartě asi 2,5 : 1). Odporuje to pravidlu „barvy jen přes ui_theme“. Odvozeno z kódu a z pravidla Qt, že vlastní styl widgetu přebíjí jen vlastnosti, které sám nastavuje; okno jsem nespouštěl.",
+  "dukaz": "src/skodacad/gui/main_window.py:171 (použití 2271, 3574, 3727), 168, 572, 3226; src/skodacad/gui/workspace.py:296–298; src/skodacad/gui/ui_theme.py:28–37; test kontrastu hlídá jen tokeny (tests/test_ui_theme.py:79–88), testy okna jen řetězec „c0392b“ (tests/test_gui.py:675)",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "okno-K2",
+  "druh": "riziko",
+  "oblast": "Hlavní okno: rám, plovoucí karty, lišta, paleta, strom, pilulka, hledání příkazů a stav okna",
+  "popis": "Připnuté oblíbené se v paletě nezmenšují. `fit_width` kvůli jejich šířce schová tlačítka stránky až na první, ale tlačítka oblíbených (až 6 kusů po nejvýš 124 px a tlačítko „Upravit…“) zůstávají. Když se nevejdou ani pak, karta dostane jen volné místo (při 960 px s oběma bočními kartami asi 356 px) a obsah je širší než karta. Tento stav nehlídá skript responzivity (čistý dočasný profil), self-test responzivity (běží dřív, než se něco připne, a pak je připnuté jedno tlačítko) ani testy šířky palety. Odvozeno z kódu, neměřeno.",
+  "dukaz": "src/skodacad/gui/ribbon.py:189–200 a 234–243; src/skodacad/gui/favorite_commands.py:23, 111, 241–245; src/skodacad/gui/floating.py:296–303; docs/p7-64-responzivita.py:38–41; src/skodacad/gui/app.py:299, 307, 433; `fit_width` v testech jen tests/test_gui.py:3453 a tests/test_tool_cards.py:285–309",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "okno-K3",
+  "druh": "riziko",
+  "oblast": "Hlavní okno: rám, plovoucí karty, lišta, paleta, strom, pilulka, hledání příkazů a stav okna",
+  "popis": "Hlídání responzivity má mezery. Skript není v CI ani v balíčku (ruční běh pod Xvfb na Linuxu) a po každé změně velikosti volá `workspace.reset()`, který pod 1180 px skryje levou kartu – všechny rámy v 960 × 600 a 1024 × 700 tak měří bez levé karty. Nativní self-test kontroluje jen 960 × 600 a 1280 × 800 pro model a kartu NDT v 960 × 600 opět po `reset()`. Kombinaci levá karta + karta NDT 320 px v nejmenším okně a škálování 125–150 % na skutečných Windows nehlídá nic.",
+  "dukaz": "docs/p7-64-responzivita.py:141–146, 195–199, 229; src/skodacad/gui/workspace.py:377–378; src/skodacad/gui/app.py:1515–1527; grep „p7-64-responzivita“ v .github/workflows a packaging bez nálezu",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "okno-K4",
+  "druh": "riziko",
+  "oblast": "Hlavní okno: rám, plovoucí karty, lišta, paleta, strom, pilulka, hledání příkazů a stav okna",
+  "popis": "Seznamy Měření, Uložená měření a Kóty výkresu se při každé obnově vymažou a naplní znovu, přitom dva z nich se obnovují v každém `_refresh_all`. Strom prvků a seznam NDT studií řádky kvůli pádům přístupnosti macOS používají znovu podle id; tyto seznamy pravidlo nedodržují a na Macu spoléhají jen na opravnou knihovnu vázanou na Qt 6.11.3.",
+  "dukaz": "src/skodacad/gui/main_window.py:3089, 3168, 3207 (volání 2321–2322) proti 2525–2527",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "okno-K5",
+  "druh": "riziko",
+  "oblast": "Hlavní okno: rám, plovoucí karty, lišta, paleta, strom, pilulka, hledání příkazů a stav okna",
+  "popis": "`closeEvent` nejdřív zavře okna sestav (každé se zeptá na své změny) a teprve potom se ptá na neuložený díl. Když uživatel zavření u dílu zruší, díl zůstane otevřený, ale sestavy už jsou zavřené.",
+  "dukaz": "src/skodacad/gui/main_window.py:3903–3907",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "okno-K6",
+  "druh": "riziko",
+  "oblast": "Hlavní okno: rám, plovoucí karty, lišta, paleta, strom, pilulka, hledání příkazů a stav okna",
+  "popis": "Bublina textu pilulky má dva zapisovatele. `_status_message` do ní zvenku zapisuje dlouhou nápovědu `HELP_HINT` nebo celý popis výběru, ale každé `StatusPill._refresh` (po `set_state`, `set_focus`, změně šířky nebo vzhledu) ji přepíše. Po cestách bez nové zprávy (například odemčení po práci AI nebo změna šířky v úzkém okně) bublina zmizí a celý popis výběru u přiložené sondy pak není nikde vidět. Žádný test tuto bublinu nehlídá.",
+  "dukaz": "src/skodacad/gui/main_window.py:2735, 2739, 1213, 2838; src/skodacad/gui/status_pill.py:77–80, 122, 140–142; testy jen zkrácení textu (tests/test_status_pill.py:46, tests/test_tool_cards.py:356)",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prohlizec-selftest-R1",
+  "druh": "rozpor",
+  "oblast": "3D prohlížeč OCCT, spuštění aplikace a self-test",
+  "tvrzeni": "V tabulce Plán (nadpis „Stav k 5. 11. 2026“) je u P6 „rozložení pro tisk (v38, P6.19, v PR)“ a u P7 „P7.78–P7.80 a P7.81–P7.82 v PR“.",
+  "zdroj_tvrzeni": "CLAUDE.md:2125, 2135, 2136",
+  "skutecnost": "Všechny tři dávky jsou sloučené v main: P7.78–P7.80 jako `68df322` (#139), P7.81–P7.82 s P6.16 jako `69c9b5f` (#142) a P6.19 jako `06de9f5` (#144), což je současný HEAD.",
+  "dukaz": "`git log --oneline -6`: 06de9f5 (#144), 42e2db0 (#143), 69c9b5f (#142), c53a0da (#141), 7e9a95a (#140), 68df322 (#139)",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "prohlizec-selftest-R2",
+  "druh": "rozpor",
+  "oblast": "3D prohlížeč OCCT, spuštění aplikace a self-test",
+  "tvrzeni": "macOS Apple Silicon – „prohlížeč přes `Cocoa_Window`“.",
+  "zdroj_tvrzeni": "CLAUDE.md:2401-2402 (oddíl Plán)",
+  "skutecnost": "Na Macu se používá `Aspect_NeutralWindow` s půjčeným NSView; `Cocoa_Window` se nepoužívá (totéž říká sám CLAUDE.md:1737-1738). Stejně zastaralý je docstring `_as_capsule` „Windows HWND / macOS NSView jako PyCapsule“ – kapsle se tvoří jen ve větvi Windows.",
+  "dukaz": "src/skodacad/gui/viewer.py:1833-1841 (větev darwin), :1829-1832 (jediné volání `_as_capsule`), :271-272 (docstring)",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prohlizec-selftest-R3",
+  "druh": "rozpor",
+  "oblast": "3D prohlížeč OCCT, spuštění aplikace a self-test",
+  "tvrzeni": "Ruční příprava prostředí: `uv venv .venv && uv pip install --python .venv/bin/python -e \".[dev]\"`.",
+  "zdroj_tvrzeni": "CLAUDE.md:757",
+  "skutecnost": "Extra `dev` obsahuje jen pytest a ruff; PySide6 je v extra `gui`. Hook cloudové session i README instalují `.[dev,gui]` – s příkazem z CLAUDE.md by nešlo okno, self-test ani testy okna.",
+  "dukaz": "pyproject.toml:15-18; .claude/hooks/session-start.sh:27, :30; README.md:1904",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prohlizec-selftest-R4",
+  "druh": "rozpor",
+  "oblast": "3D prohlížeč OCCT, spuštění aplikace a self-test",
+  "tvrzeni": "Text vydání pro Mac: „Zatím neověřeno na skutečném Macu.“",
+  "zdroj_tvrzeni": ".github/workflows/macos.yml:179 (poznámka vydání `nejnovejsi-mac`)",
+  "skutecnost": "README i CLAUDE.md uvádějí, že autor 20. 10. 2026 potvrdil ruční funkční průchod na Apple M4 / macOS 27.0.1; poznámka vydání se od té doby nezměnila.",
+  "dukaz": "README.md:25-27; CLAUDE.md:2403 („[x] funkční průchod na M4“) proti .github/workflows/macos.yml:179",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prohlizec-selftest-R5",
+  "druh": "rozpor",
+  "oblast": "3D prohlížeč OCCT, spuštění aplikace a self-test",
+  "tvrzeni": "`gui/viewer.py` je „jediné místo GUI, které sahá na OCCT“ (pravidlo 8 a hlavička modulu).",
+  "zdroj_tvrzeni": "CLAUDE.md:719; src/skodacad/gui/viewer.py:1-12",
+  "skutecnost": "Self-test v `gui/app.py` importuje OCP a build123d na 16 řádcích (kontroly kamery, materiálu a výběru přímo nad OCCT) a `gui/drawing_preview.py` importuje `build123d.GeomType`. Nejde o modelování v produkčních cestách, ale věta doslova neplatí.",
+  "dukaz": "src/skodacad/gui/app.py:163-164, 220, 1615, 1699, 1736, 2826, 2891, 2977-2978, 3092, 3188, 3311, 3615, 3808, 3951; src/skodacad/gui/drawing_preview.py:4",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prohlizec-selftest-R6",
+  "druh": "rozpor",
+  "oblast": "3D prohlížeč OCCT, spuštění aplikace a self-test",
+  "tvrzeni": "Docstring `_self_test_window`: „Selhání OpenGL není chyba aplikace.“",
+  "zdroj_tvrzeni": "src/skodacad/gui/app.py:245-246",
+  "skutecnost": "Platí jen pro většinu scénářů. Čtyři scénáře parametrů sestavy čtou `viewer._view.Proj()` bez kontroly `viewer.ready`; bez 3D by skončily řádkem ✕ a celkovým „VÝSLEDEK: CHYBA“. Cesta bez OpenGL se na GitHubu netestuje, takže to není ověřené během.",
+  "dukaz": "src/skodacad/gui/app.py:4285, 4397, 4527, 4652 (bez strážce) proti :272-274 a :1027 (strážce s řádkem „!“)",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prohlizec-selftest-K1",
+  "druh": "riziko",
+  "oblast": "3D prohlížeč OCCT, spuštění aplikace a self-test",
+  "popis": "V běžném provozu chybí záchyt nativního pádu: `faulthandler` se zapíná jen v self-testu, aplikace je sestavená bez konzole a `sys.excepthook` chytí jen výjimky Pythonu. Pád OCCT nebo Qt (CLAUDE.md jich popisuje několik) tak u uživatele nezanechá v `skodacad.log` žádnou stopu.",
+  "dukaz": "src/skodacad/gui/app.py:153 (jediné použití `faulthandler` v src i packaging), app.py:58-68 a :89; packaging/skodacad.spec:66 (`console=False`)",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "prohlizec-selftest-K2",
+  "druh": "riziko",
+  "oblast": "3D prohlížeč OCCT, spuštění aplikace a self-test",
+  "popis": "Self-test je pevně svázán se soukromými atributy prohlížeče (308 přístupů `viewer._…`, z toho 100× `_view`, 71× `_surface`, 36× `_ais`) a pytest volá jen 9 z 64 funkcí scénářů. Změna vnitřku `OccViewer` nebo okna tak projde místními testy i krokem „Testy“ a selže až v úloze `kontrola-stazeni` po sestavení balíčku (nebo při místním běhu pod Xvfb).",
+  "dukaz": "počty z grepu nad src/skodacad/gui/app.py (308 přístupů, 64 definic `_self_test_`); v tests/ je volaných 9 různých funkcí (např. tests/test_native_lifecycle_wait.py); .github/workflows/windows.yml:103-130",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "prohlizec-selftest-K3",
+  "druh": "riziko",
+  "oblast": "3D prohlížeč OCCT, spuštění aplikace a self-test",
+  "popis": "Jedna nesplněná kontrola v jádru 3D části zahodí zbytek zprávy: `_check_render_size` a řetěz kreslení / výběr / mapa / řez nemají vlastní `try/except`, takže skončí v obecném záchytu a neproběhne 34 scénářů okna, pomocný proces ani import STEP. Dalších 21 scénářů hlásí chybu jen typem a textem bez výpisu zásobníku (u Řízeného přechodu navíc jiným znakem ✗) a chyba importu balíčku se loguje do `~/SkodaCAD` bez ohledu na `SKODACAD_HOME`, které CI vypisuje.",
+  "dukaz": "src/skodacad/gui/app.py:264, :270-271, :207-212, :2491; bez výpisu např. :1013, :1057, :1155, :1540, :1979, :4815, :5125; :2269; packaging/skodacad-gui.py:20 proti .github/workflows/windows.yml:128",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prohlizec-selftest-K4",
+  "druh": "riziko",
+  "oblast": "3D prohlížeč OCCT, spuštění aplikace a self-test",
+  "popis": "Některé řádky „OK“ nic nekontrolují: výsledek `viewer.dump` se jen vypíše (✓ i při False), stejně tak „čára ve 3D“ u měření, a `probe_drawing` neznámou variantu tiše nakreslí jako bod. Překlep nebo zapomenutá větev nového druhu kreslení proto projde jako „✓ Kreslení značek měření“.",
+  "dukaz": "src/skodacad/gui/app.py:266-269, :5164-5166, :5184-5185, :5208-5210, :5142-5148; src/skodacad/gui/viewer.py:1486-1490 a :1555-1570 (chybí větev pro neznámou variantu)",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prohlizec-selftest-K5",
+  "druh": "riziko",
+  "oblast": "3D prohlížeč OCCT, spuštění aplikace a self-test",
+  "popis": "Hlášení neočekávané chyby nemá pojistku proti opakování: obsluha otevře modální `QMessageBox.critical`, při něm dál běží časovač `_poll` (50 ms), který nemá `try/except`. Trvalá chyba při přebírání přepočtu by tak otevírala další a další dialogy. Odvozeno z kódu, nespouštěno.",
+  "dukaz": "src/skodacad/gui/app.py:58-68; src/skodacad/gui/main_window.py:297-300, :2365-2391",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prohlizec-selftest-K6",
+  "druh": "riziko",
+  "oblast": "3D prohlížeč OCCT, spuštění aplikace a self-test",
+  "popis": "Filtry cest obou workflow neobsahují `README.md` ani `docs/ndt/*.md`, přestože je balíček přibaluje (README jako popis formátu pro AI asistenta, čtyři vymezení NDT pro „Celé upozornění“). Změna jen těchto souborů nespustí testy, sestavení ani nové vydání – stažená aplikace si ponechá staré texty do příští změny v `src/`.",
+  "dukaz": ".github/workflows/windows.yml:11-17 a :20-26; .github/workflows/macos.yml:13-19 a :22-28; packaging/skodacad.spec:23-26",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "testy-ci-R1",
+  "druh": "rozpor",
+  "oblast": "Testy, GitHub Actions, sestavení balíčků a výkonnostní měření",
+  "tvrzeni": "Tabulka Plán nadepsaná „Stav k 5. 11. 2026“ uvádí „P7.78–P7.80 a P7.81–P7.82 v PR“ a u P6 „rozložení pro tisk (v38, P6.19, v PR)“.",
+  "zdroj_tvrzeni": "CLAUDE.md:2125, 2135, 2136",
+  "skutecnost": "Všechny tři dávky jsou sloučené na main (P7.78–P7.80 = #139, P7.81–P7.82 = #142, P6.19 = #144, dnešní HEAD). Tabulka zároveň obsahuje údaje až z 16. 11., takže neplatí ani datum v nadpisu.",
+  "dukaz": "git log: 68df322 (#139), 69c9b5f (#142), 06de9f5 (#144)",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "testy-ci-R2",
+  "druh": "rozpor",
+  "oblast": "Testy, GitHub Actions, sestavení balíčků a výkonnostní měření",
+  "tvrzeni": "P7.61 je „první krok dávky v draftu PR #134“.",
+  "zdroj_tvrzeni": "CLAUDE.md:196",
+  "skutecnost": "PR #134 je sloučený a vydaný; říká to i samo CLAUDE.md o čtyři řádky níž.",
+  "dukaz": "CLAUDE.md:200; git log a52f73b (#134)",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "testy-ci-R3",
+  "druh": "rozpor",
+  "oblast": "Testy, GitHub Actions, sestavení balíčků a výkonnostní měření",
+  "tvrzeni": "Ruční příprava prostředí: `uv venv .venv && uv pip install --python .venv/bin/python -e \".[dev]\"`.",
+  "zdroj_tvrzeni": "CLAUDE.md:757",
+  "skutecnost": "Hook i README instalují `.[dev,gui]`. S pouhým `.[dev]` chybí PySide6, který 22 testovacích modulů importuje na úrovni modulu bez ochrany, takže úplná sada v takovém prostředí neprojde sběrem (odvozeno z kódu, nespouštěno).",
+  "dukaz": ".claude/hooks/session-start.sh:27,30; README.md:1903; tests/test_p84_windows.py:2; tests/test_command_search.py:7",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "testy-ci-R4",
+  "druh": "rozpor",
+  "oblast": "Testy, GitHub Actions, sestavení balíčků a výkonnostní měření",
+  "tvrzeni": "„Bez knihoven půjde jádro i testy jádra; testy okna se pak jen přeskočí.“",
+  "zdroj_tvrzeni": ".claude/hooks/session-start.sh:19",
+  "skutecnost": "Přeskočení zajišťuje jen 22 z 26 modulů s `importorskip(..., exc_type=ImportError)`. Čtyři volání `exc_type` nemají (nainstalovaný pytest 9.2.0 pak chytá jen ModuleNotFoundError) a dalších 22 modulů importuje PySide6 přímo; ty při chybějícím Qt skončí chybou sběru, ne přeskočením (odvozeno z kódu, nespouštěno).",
+  "dukaz": "tests/test_assembly_gui.py:9; tests/test_ndt_design_gui.py:8; tests/test_assembly_access.py:7; tests/test_window_state.py:8; tests/test_viewer_surface.py:7; tests/test_p85_icon_startup.py:5",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "testy-ci-R5",
+  "druh": "rozpor",
+  "oblast": "Testy, GitHub Actions, sestavení balíčků a výkonnostní měření",
+  "tvrzeni": "Poznámka vydání pro Mac: „Zatím neověřeno na skutečném Macu.“",
+  "zdroj_tvrzeni": ".github/workflows/macos.yml:179",
+  "skutecnost": "README i CLAUDE.md uvádějí funkční průchod autora na Apple M4 / macOS 27.0.1 z 20. 10. 2026; zastaralá věta se zveřejní s každým vydáním z main.",
+  "dukaz": "README.md:25-27; CLAUDE.md:2403",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "testy-ci-R6",
+  "druh": "rozpor",
+  "oblast": "Testy, GitHub Actions, sestavení balíčků a výkonnostní měření",
+  "tvrzeni": "Komentář u limitu kroku Testy: „testy ~12 min“.",
+  "zdroj_tvrzeni": ".github/workflows/macos.yml:65",
+  "skutecnost": "Doložené časy jsou výrazně delší: macOS 19:30 a Windows až 29:34, proto je limit 35 min.",
+  "dukaz": "CLAUDE.md:1699, 1702; .github/workflows/windows.yml:63",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "testy-ci-R7",
+  "druh": "rozpor",
+  "oblast": "Testy, GitHub Actions, sestavení balíčků a výkonnostní měření",
+  "tvrzeni": "Testy okna s dialogem musí dialog nahradit „(fixture `no_dialogs`)“ – čte se jako společná fixture.",
+  "zdroj_tvrzeni": "CLAUDE.md:750 (pravidlo 11)",
+  "skutecnost": "Fixture není v `tests/conftest.py`; je jen v `tests/test_gui.py` a žádný jiný modul ji nepoužívá. Jedenáct modulů si dialogy nahrazuje samo, testy sestav mají jinou fixture `dialogs`.",
+  "dukaz": "tests/test_gui.py:730-749; tests/test_assembly_gui.py:23-39; tests/conftest.py:15-58",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "testy-ci-R8",
+  "druh": "rozpor",
+  "oblast": "Testy, GitHub Actions, sestavení balíčků a výkonnostní měření",
+  "tvrzeni": "„`.app` se balí `ditto -c -k --keepParent`“.",
+  "zdroj_tvrzeni": "CLAUDE.md:1949",
+  "skutecnost": "Workflow volá `ditto -c -k --sequesterRsrc --keepParent`.",
+  "dukaz": ".github/workflows/macos.yml:102",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "testy-ci-R9",
+  "druh": "rozpor",
+  "oblast": "Testy, GitHub Actions, sestavení balíčků a výkonnostní měření",
+  "tvrzeni": "„V CI se používají oddělené profily `ci-macos` a `ci-windows`“ a „Používáme nezměněné `soak_p8.py`, `soak_p8_gui.py`“.",
+  "zdroj_tvrzeni": "docs/p8-5-rozpocty.md:102, :16",
+  "skutecnost": "Matice P8.5 spouští jen `ci-windows` (týž dokument to na řádcích 476–477 říká správně) a `soak_p8_gui.py` dostal po rozhodnutí ze 7. 11. háček `MEASURER_CHECK`.",
+  "dukaz": ".github/workflows/p85-budgets.yml:41-46; tests/soak_p8_gui.py:29,137",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "testy-ci-R10",
+  "druh": "rozpor",
+  "oblast": "Testy, GitHub Actions, sestavení balíčků a výkonnostní měření",
+  "tvrzeni": "„Aplikace sestavuje GitHub automaticky po každé změně ve větvi `main`“.",
+  "zdroj_tvrzeni": "README.md:20",
+  "skutecnost": "Jen při změně `src/**`, `tests/**`, `examples/**`, `packaging/**`, `pyproject.toml` nebo souboru workflow; změna jen README nebo `docs/` sestavení nespustí, i když jsou `README.md` a čtyři soubory `docs/ndt` přibalené.",
+  "dukaz": ".github/workflows/windows.yml:9-17; packaging/skodacad.spec:23-26",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "testy-ci-K1",
+  "druh": "riziko",
+  "oblast": "Testy, GitHub Actions, sestavení balíčků a výkonnostní měření",
+  "popis": "Výměna vydání má mezeru: nejdřív `gh release delete … || true`, potom `gh release create`. Selže-li druhý příkaz nebo je-li běh mezi nimi zrušen (další push do main ruší běžící běh přes `cancel-in-progress`), odkaz ke stažení z README nevede na žádný soubor, dokud neproběhne další úspěšné vydání.",
+  "dukaz": ".github/workflows/windows.yml:155-160 a :29-31; .github/workflows/macos.yml:175-181 a :31-33; README.md:13, 31",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "testy-ci-K2",
+  "druh": "riziko",
+  "oblast": "Testy, GitHub Actions, sestavení balíčků a výkonnostní měření",
+  "popis": "Nástroje kontrol a přechodné závislosti nejsou zamčené: `pytest>=8`, `ruff>=0.6`, žádný zámkový soubor; jádro OCCT určuje jen rozsah z build123d (`cadquery-ocp-novtk<8.1,>=8.0`), numpy a scipy volně. CI i cloud instalují při každém běhu znovu, takže nové vydání ruff, pytest nebo jádra může shodit kontrolu PR či změnit geometrii beze změny v repozitáři.",
+  "dukaz": "pyproject.toml:13-18, 38; .github/workflows/windows.yml:57, 60; metadata nainstalovaného build123d 0.13.0 (Requires-Dist cadquery-ocp-novtk<8.1,>=8.0); nainstalováno pytest 9.2.0 a ruff 0.17.7; v kořeni není uv.lock ani requirements",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "testy-ci-K3",
+  "druh": "riziko",
+  "oblast": "Testy, GitHub Actions, sestavení balíčků a výkonnostní měření",
+  "popis": "Sada nejde spustit bez Qt: 22 modulů testů okna importuje PySide6 na úrovni modulu bez `importorskip` a 4 volání `importorskip` nemají `exc_type=ImportError`. Bez PySide6 nebo bez systémových knihoven Qt skončí sběr chybami a pytest nespustí ani testy jádra (odvozeno z kódu a chování pytest, nespouštěno).",
+  "dukaz": "tests/test_p84_windows.py:2; tests/test_viewer_surface.py:7; tests/test_command_search.py:7; tests/test_guide_drag.py:7 (a 18 dalších); tests/test_assembly_gui.py:9; tests/test_ndt_design_gui.py:8; tests/test_assembly_access.py:7; tests/test_window_state.py:8",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "testy-ci-K4",
+  "druh": "riziko",
+  "oblast": "Testy, GitHub Actions, sestavení balíčků a výkonnostní měření",
+  "popis": "Workflow P8.3 při každé změně `assembly_window.py` nebo `tests/test_assembly_gui.py` znovu vkládá do aktuálního souboru historickou metodu `_refresh_tree_visibility` z commitu `93843f4` a srovnávač vyžaduje přesné počty volání (800/1600 čtení zdrojů, 1× viditelnost stromu, 5× analýza použití). Správná úprava okna sestavy, která změní atributy používané starou metodou nebo počet čtení zdrojů, tuto kontrolu shodí.",
+  "dukaz": ".github/workflows/p83-tree-appearance.yml:6-11, 44, 49-114; tests/compare_p83.py:67-73",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "testy-ci-K5",
+  "druh": "riziko",
+  "oblast": "Testy, GitHub Actions, sestavení balíčků a výkonnostní měření",
+  "popis": "Kontrola PR závisí na cizí síťové adrese: `fetch_onshape` stahuje STEP z gistu třetí osoby (otisk SHA-256 se hlídá, obsah tedy podvrhnout nejde), a to ve dvou úlohách u každého hotového PR měnícího `src/**` nebo `tests/**`. Smazání gistu nebo výpadek shodí workflow bez vztahu ke změně.",
+  "dukaz": "tests/p35_cross_os.py:32-42; .github/workflows/p35-cross-os.yml:6-7, 32, 51",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "testy-ci-K6",
+  "druh": "riziko",
+  "oblast": "Testy, GitHub Actions, sestavení balíčků a výkonnostní měření",
+  "popis": "Měřiče P8.1 a P8.2 jsou navázané na soukromá jména produkčního kódu (`_refresh_tree_visibility`, `_build_level`, `_shape_bytes`, `runner._active`, `runner._idle` …), ale jejich workflow běží jen při změně měřicích souborů a `tests/test_p82_profile.py` zkouší jen `Recorder`. Přejmenování v produkci se projeví až při dalším měření; dnes všech 33 cílů existuje (ověřeno hledáním v `src/`).",
+  "dukaz": "tests/profile_p8.py:81-132; tests/benchmark_p8.py:184-187; .github/workflows/p81-performance.yml:6-9; .github/workflows/p82-profile.yml:6-9",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "panely-R1",
+  "druh": "rozpor",
+  "oblast": "Pravá karta: editor prvku, panely NDT, průvodce, audit, konstrukční návrh, dialogy a panel AI",
+  "tvrzeni": "Krok průvodce se odvodí jen při výběru studie voláním `Wizard.update(key=…)`.",
+  "zdroj_tvrzeni": "CLAUDE.md:856 (Známé pasti – vzhled okna, P7.55)",
+  "skutecnost": "Třída `Wizard` metodu `update` nemá; stavy kroků nastavuje `set_states(states, key)`. Tentýž soubor to o 15 řádků níž říká sám (CLAUDE.md:871: metoda průvodce je `set_states`, ne `update`).",
+  "dukaz": "src/skodacad/gui/ndt_wizard.py:269; volání src/skodacad/gui/ndt_panel.py:1227, 1248, 1262, 1300; CLAUDE.md:871",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "panely-R2",
+  "druh": "rozpor",
+  "oblast": "Pravá karta: editor prvku, panely NDT, průvodce, audit, konstrukční návrh, dialogy a panel AI",
+  "tvrzeni": "P7.78–P7.80 a P7.81–P7.82 jsou „v PR“, rozložení pro tisk P6.19 je „v PR“ a P7.61 je „první krok dávky v draftu PR #134“; tabulka plánu nese „Stav k 5. 11. 2026“.",
+  "zdroj_tvrzeni": "CLAUDE.md:2136, 2135, 196, 2125",
+  "skutecnost": "Vše je sloučené v main: P7.78–P7.80 commit 68df322 (PR #139), P7.81–P7.82 spolu s P6.16 commit 69c9b5f (PR #142), P6.19 commit 06de9f5 (PR #144, současný HEAD), P7.61–P7.63 commit a52f73b (PR #134 – to o čtyři řádky níž říká i CLAUDE.md:200). Tabulka přitom popisuje práci až do 16. 11. Zda jsou vydání i ověřená, z repozitáře nepoznám.",
+  "dukaz": "git log --oneline -12 (06de9f5, 69c9b5f, 68df322, a52f73b); CLAUDE.md:200",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "panely-R3",
+  "druh": "rozpor",
+  "oblast": "Pravá karta: editor prvku, panely NDT, průvodce, audit, konstrukční návrh, dialogy a panel AI",
+  "tvrzeni": "Čísla v dialozích PT, MT a zón jsou text, „aby se nezaokrouhlila – nezměněné OK vrátí totéž nastavení“.",
+  "zdroj_tvrzeni": "docstringy src/skodacad/gui/pt_dialog.py:4–5, src/skodacad/gui/mt_dialog.py:4–5, src/skodacad/gui/zone_dialog.py:6–7; CLAUDE.md:699–700",
+  "skutecnost": "Pole se předvyplňují formátem `:g`, tedy na 6 platných číslic (1234.567 → „1234,57“, 0.1234567 → „0,123457“; ověřeno krátkým výpisem). Hodnota s více číslicemi (ruční úprava JSON, AI, příkazová řádka) se při OK beze změny zaokrouhlí, strážce rovnosti v session ji vyhodnotí jako změnu a vznikne krok Zpět. Bezztrátově (`repr`) formátuje jen dialog RT; cíl svaru používá `.10g`.",
+  "dukaz": "src/skodacad/gui/pt_dialog.py:40–41; src/skodacad/gui/mt_dialog.py:57–58; src/skodacad/gui/zone_dialog.py:33–34; src/skodacad/gui/rt_dialog.py:54–59; src/skodacad/gui/target_dialog.py:66–68; src/skodacad/session.py:2482",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "panely-R4",
+  "druh": "rozpor",
+  "oblast": "Pravá karta: editor prvku, panely NDT, průvodce, audit, konstrukční návrh, dialogy a panel AI",
+  "tvrzeni": "Dialog *Sonda…*: nezměněné OK vrátí totožný záznam (bez kroku Zpět).",
+  "zdroj_tvrzeni": "docstring src/skodacad/gui/probe_dialog.py:7–8; CLAUDE.md:703",
+  "skutecnost": "Platí jen pro neověřenou studii s uloženou sondou a hodnotami na 2 desetinná místa (frekvence a měnič na 1). Pole jsou `QDoubleSpinBox`, takže např. 2,25 MHz nejde zadat ani zachovat; studie bez klíče `device` (každá nová) dostane při OK zapsanou výchozí sondu; a `set_ndt_device` jde vždy přes `_edit_study(setup=True)`, které smaže `verified` – u ověřené studie tak OK beze změny zruší ověření a přidá krok Zpět. Vyvozeno čtením kódu, nespuštěno.",
+  "dukaz": "src/skodacad/gui/probe_dialog.py:98–103, 189–197; src/skodacad/gui/ndt_panel.py:2698–2700; src/skodacad/session.py:2031–2040, 4641–4653; src/skodacad/ndt/study.py:403–410, 431–436",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "panely-R5",
+  "druh": "rozpor",
+  "oblast": "Pravá karta: editor prvku, panely NDT, průvodce, audit, konstrukční návrh, dialogy a panel AI",
+  "tvrzeni": "`gui/viewer.py` je jediné místo GUI, které sahá na OCCT, a GUI nesmí modelovat přes build123d/OCCT – jen přes `ModelSession`.",
+  "zdroj_tvrzeni": "CLAUDE.md:719 (tabulka architektury) a pravidlo 8 (CLAUDE.md:743)",
+  "skutecnost": "Mimo viewer.py importuje build123d nebo OCP ještě `gui/app.py` (16 importů, všechny uvnitř `_run_self_test` a funkcí `_self_test_*` – zkušební scény, ne práce uživatele) a `gui/drawing_preview.py` (`GeomType`, jen čtení hran při kreslení náhledu výkresu). Žádný ze 14 modulů pravé karty je neimportuje a není v nich žádné přímé volání OCCT; pravidlo ale obchází `gui/design_panel.py`, který volá `rebuild()` jádra přímo a skládá si dočasnou `ModelSession` – přepočet varianty tak běží mimo session okna.",
+  "dukaz": "grep importů build123d/OCP v src/skodacad/gui: app.py:163, 164, 220, 1615, 1699, 1736, 2826, 2891, 2977, 2978, 3092, 3188, 3311, 3615, 3808, 3951; drawing_preview.py:4, 65–68; design_panel.py:49, 497, 530–531",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "panely-K1",
+  "druh": "riziko",
+  "oblast": "Pravá karta: editor prvku, panely NDT, průvodce, audit, konstrukční návrh, dialogy a panel AI",
+  "popis": "Náhled varianty konstrukčního návrhu přepočítává díl synchronně v hlavním vlákně a mimo `ModelSession`: `DesignPanel.preview()` je napojený na změnu výběru v tabulce a volá `rebuild()` jádra; `export()` to přes výběr řádků udělá pro každou variantu. U pomalého dílu okno stojí bez ukazatele a bez možnosti zastavit. Kresba mapy si skládá dočasnou `ModelSession()` a volá její soukromou `_rt_volume_drawing`; `start()` navíc volá `ndt_design_estimate` (plný přepočet kopie dílu) bez kurzoru čekání.",
+  "dukaz": "src/skodacad/gui/design_panel.py:49, 322, 455, 496–497, 530–541, 598–610; src/skodacad/session.py:3638–3643; src/skodacad/ndt/design.py:788–806",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "panely-K2",
+  "druh": "riziko",
+  "oblast": "Pravá karta: editor prvku, panely NDT, průvodce, audit, konstrukční návrh, dialogy a panel AI",
+  "popis": "OK beze změny v dialogu *Sonda…* a v editoru cílového objemu není u ověřené studie bez účinku: zápis jde vždy přes `_edit_study(setup=True)`, které smaže `verified`, takže zmizí odborné ověření, vznikne krok Zpět a model je neuložený. Strážce rovnosti mají jen PT/MT/RT, zóny a materiál UT. Vyvozeno čtením kódu, nespuštěno; stávající testy identity běží na neověřené studii.",
+  "dukaz": "src/skodacad/session.py:2040, 1896, 4650–4651 (proti 2482); src/skodacad/gui/ndt_panel.py:2698–2700, 1478–1480 (proti 2504, 2670); tests/test_gui.py:523, 2067",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "panely-K3",
+  "druh": "riziko",
+  "oblast": "Pravá karta: editor prvku, panely NDT, průvodce, audit, konstrukční návrh, dialogy a panel AI",
+  "popis": "Dialogy s čísly jako text nejsou jednotné a některé hodnotu tiše změní: PT, MT a zóny předvyplňují `:g` (6 platných číslic); úprava úseku plánu předvyplní body na 3 desetinná místa a OK u dosud neupraveného plánu vždy zapíše a označí ho jako ručně upravený; `DesignDialog` převede uložený rozsah `from/to/step` na výčet `values` (jiný JSON → krok Zpět a zahozené výsledky návrhu) a rozsah, který jádro přijme (např. 40:105:20), při OK odmítne.",
+  "dukaz": "src/skodacad/gui/pt_dialog.py:41; src/skodacad/gui/mt_dialog.py:58; src/skodacad/gui/zone_dialog.py:34; src/skodacad/gui/ndt_panel.py:2452–2464, 2779–2780; src/skodacad/gui/design_panel.py:79–82, 133–135, 233; src/skodacad/ndt/design.py:135, 150–151; src/skodacad/session.py:3634–3636, 4382",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "panely-K4",
+  "druh": "riziko",
+  "oblast": "Pravá karta: editor prvku, panely NDT, průvodce, audit, konstrukční návrh, dialogy a panel AI",
+  "popis": "Zavření okna během práce AI má slabá místa. `shutdown()` po `QApplication.processEvents()` sahá na `self._worker`, který mezitím mohl `_finished` (doručený signál `done`) nastavit na `None` → `AttributeError` uprostřed `closeEvent`; zbytek úklidu (časovač, zavření pomocných procesů) se pak přeskočí a vyskočí obecná „Neočekávaná chyba“. Čekání má limit 10 s a zrušení je jen kooperativní (mezi událostmi proudu), takže při zaseknuté síti se okno zavře s běžícím `QThread`. Dotaz na uložení navíc přichází dřív než zastavení AI. Vyvozeno čtením, nespuštěno.",
+  "dukaz": "src/skodacad/gui/assistant_panel.py:246–250, 307–313; src/skodacad/gui/main_window.py:3907–3920; src/skodacad/assistant.py:761–763; src/skodacad/gui/app.py:58–68",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "panely-K5",
+  "druh": "riziko",
+  "oblast": "Pravá karta: editor prvku, panely NDT, průvodce, audit, konstrukční návrh, dialogy a panel AI",
+  "popis": "Prohlížecí karta prvku je „jen pro čtení“ pouze příznaky widgetů; řetěz `editingFinished` → `_commit` → `changed` → `_feature_edited` → `update_feature` zůstává živý (test ho využívá programovým textem a ztrátou fokusu). `_commit` přitom není bez účinku u záznamu s výslovným `false`: nezaškrtnuté pole klíč odebere, vznikne změna a krok Zpět mimo náhled. Pokud Qt vyšle `editingFinished` i z pole jen pro čtení po Enteru (neověřeno), stačí k tomu kliknout do pole a stisknout Enter u prvku jako v ukázce promenne_zaobleni.json.",
+  "dukaz": "src/skodacad/gui/feature_editor.py:466, 486, 557, 846–847, 1064–1069; src/skodacad/gui/main_window.py:603, 2182–2196; tests/test_gui.py:3338–3365; examples/promenne_zaobleni.json:15",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "panely-K6",
+  "druh": "riziko",
+  "oblast": "Pravá karta: editor prvku, panely NDT, průvodce, audit, konstrukční návrh, dialogy a panel AI",
+  "popis": "Dvě akce plánu dráhy volají session mimo ochranu: `check_plan` čte `session.ndt_plan_state()` a `start_plan` volá `_plan_passes()` ještě před `_apply`, ačkoli obě volání umějí vyhodit `DocumentError` (tatáž volání panel jinde hlídá). Chyba pak skončí v obecné hlášce „Neočekávaná chyba“ místo české rady.",
+  "dukaz": "src/skodacad/gui/ndt_panel.py:2393, 2403 (proti 2186–2190 a 2266–2269); src/skodacad/session.py:4057–4060, 4157–4182; src/skodacad/gui/app.py:58–68",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "dokumentace-R1",
+  "druh": "rozpor",
+  "oblast": "Dokumentace, roadmapa a skutečný stav projektu",
+  "tvrzeni": "P6.19 rozložení pro tisk (formát 38) je „v PR“.",
+  "zdroj_tvrzeni": "CLAUDE.md:2135 (tabulka Plán, řádek P6); docs/roadmapa-vyvoje.md:73 u P6.19 neuvádí PR ani commit vůbec",
+  "skutecnost": "PR #144 je sloučený 16. 11. 2026 jako `06de9f5`, je to HEAD main, všech 5 kontrol prošlo a obě vydání (`nejnovejsi`, `nejnovejsi-mac`) mají cíl `06de9f5`.",
+  "dukaz": "`git log --oneline -1` = `06de9f5 P6.19 … (#144)`; `gh api repos/JendaNDT/SkodaCAD/commits/06de9f5/check-runs` = 5× success; `gh api repos/JendaNDT/SkodaCAD/releases` = cíl `06de9f5` u obou vydání",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "dokumentace-R2",
+  "druh": "rozpor",
+  "oblast": "Dokumentace, roadmapa a skutečný stav projektu",
+  "tvrzeni": "P7.78–P7.80 a P7.81–P7.82 jsou „v PR“ a ve sloupci „Co zbývá“ stojí „P7.78–P7.82“.",
+  "zdroj_tvrzeni": "CLAUDE.md:2136 (tabulka Plán, řádek P7); odstavce CLAUDE.md:210–217 u těchto dávek PR ani commit neuvádějí",
+  "skutecnost": "P7.78–P7.80 = PR #139, commit `68df322` (9. 11. 2026); P7.81–P7.82 = PR #142, commit `69c9b5f` (10. 11. 2026, spolu s P6.16). Obojí je na main, kontroly obou systémů prošly a vydání z nich vznikla.",
+  "dukaz": "`git log --oneline`: `68df322 P7.78–P7.80 … (#139)`, `69c9b5f P6.16 + P7.81–P7.82 … (#142)`; běhy „Windows aplikace“ a „macOS aplikace“ na main po obou sloučeních skončily úspěchem",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "dokumentace-R3",
+  "druh": "rozpor",
+  "oblast": "Dokumentace, roadmapa a skutečný stav projektu",
+  "tvrzeni": "„Stav k 5. 11. 2026“; P7 = „implementační dávky P7.1–P7.47; poslední hláška Ukázat jho v MT (rozpracovaná dávka)“; „P7.47 … otevírá další dávku“.",
+  "zdroj_tvrzeni": "docs/roadmapa-vyvoje.md:29, :63, :74; stejné datum má CLAUDE.md:2125",
+  "skutecnost": "P7.47 je vydané (PR #127, `33eedcf`, 6. 11.) a po něm bylo sloučeno celé nové okno P7.48–P7.82: PR #128 `ad7fb19`, #130 `0a0683e`, #131 `0a2f37b`, #132 `c85a561`, #133 `016cde7`, #134 `a52f73b`, #135 `6da18ad`, #136 `a70e9c3`, #137 `1c8163c`, #138 `7d2a236`, #139 `68df322`, #142 `69c9b5f`. Roadmapa P7.48 a vyšší nezmiňuje ani jednou; tabulka v CLAUDE.md je novější než její nadpis (řádky do 16. 11.).",
+  "dukaz": "hledání „P7.48“ až „P7.8x“ v docs/roadmapa-vyvoje.md = 0 výskytů; `git log --oneline -12`; gh api pulls #127–#142",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "dokumentace-R4",
+  "druh": "rozpor",
+  "oblast": "Dokumentace, roadmapa a skutečný stav projektu",
+  "tvrzeni": "„Nejnovější formát je 34 (načítá verze 1–34)“ a „Nejnovější formát je 33 (čtení 1–33)“.",
+  "zdroj_tvrzeni": "docs/roadmapa-vyvoje.md:78; CLAUDE.md:2299",
+  "skutecnost": "Nejnovější formát je 38, čtou se verze 1–38; díly se ukládají v nejnižší potřebné verzi 24–28 nebo 32–38.",
+  "dukaz": "src/skodacad/document.py:74–76 (`VERSION = 38`, `SUPPORTED_VERSIONS`) a :306–319; README.md:1308–1312",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "dokumentace-R5",
+  "druh": "rozpor",
+  "oblast": "Dokumentace, roadmapa a skutečný stav projektu",
+  "tvrzeni": "„`guided_loft`/v34 je zatím pouze návrh“; „Výsledky kontrol v PR“ u P6.7–P6.12; „Úplné kontroly jsou podmínkou sloučení“ u proměnného zaoblení.",
+  "zdroj_tvrzeni": "CLAUDE.md:2318–2319, :515, :523, :531, :538, :548, :2280–2282, :2300, :2309",
+  "skutecnost": "Vše je dávno sloučené a vydané: proměnné zaoblení PR #71 `b245175`, režimy stěny #73 `7f5cc2c`, přehled stěny #74 `445bd66`, průzkum vodítek #75 `773e9dd`, řízený přechod #76 `b57d30e`, tažení rukojetí #77 `a3acfa6`, krok tažení #78 `0208e77`, směr tažení #79 `b834c81`, úkos #140 `7e9a95a`.",
+  "dukaz": "src/skodacad/features.py:640 (registrace prvku guided_loft) a :924 (draft); gh api pulls #70–#80 a #140 (merged, merge_commit_sha)",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "dokumentace-R6",
+  "druh": "rozpor",
+  "oblast": "Dokumentace, roadmapa a skutečný stav projektu",
+  "tvrzeni": "„R03 atomický zápis a R12 dokumentace následně opraveny.“",
+  "zdroj_tvrzeni": "CLAUDE.md:2130; docs/roadmapa-vyvoje.md:68",
+  "skutecnost": "R03 opravené je. R12 jen zčásti: věta, kterou R12 jmenuje, v README zůstala – „Uložení novou aplikací zapisuje verzi 21; starší aplikace takový soubor neumí otevřít.“ Leží v oddílu „Formát modelu“, který se celý vkládá do systémového pokynu AI; tentýž oddíl o 270 řádků výš správně říká „verze 1–38 se stále načítají“.",
+  "dukaz": "README.md:1577–1578 proti README.md:1308–1312; src/skodacad/assistant.py:577–590; docs/p0-audit-a-overeni.md:68",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "dokumentace-R7",
+  "druh": "rozpor",
+  "oblast": "Dokumentace, roadmapa a skutečný stav projektu",
+  "tvrzeni": "R03: „`Document.save` zapisuje přímo `Path.write_text` do cíle (bez atomické výměny)“; „Zůstává otevřené: R03 (neatomický zápis)“.",
+  "zdroj_tvrzeni": "docs/p0-audit-a-overeni.md:59; docs/p1-5-overeni.md:344",
+  "skutecnost": "Zápis modelu i sestavy jde přes dočasný soubor ve stejné složce, `fsync` a `os.replace`. Registr rizik po opravě nikdo neaktualizoval.",
+  "dukaz": "src/skodacad/document.py:79–98 a :351–352; oprava v commitu `5956af6` (součást PR #47, `59cfb8c`); test tests/test_p34_step_model.py:58",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "dokumentace-R8",
+  "druh": "rozpor",
+  "oblast": "Dokumentace, roadmapa a skutečný stav projektu",
+  "tvrzeni": "„přijetí P1 a sloučení vyžadují další pokyn autora. P2 a změna formátu vyžadují vlastní schválení. Model zůstává ve verzi 22.“; „Model verze 22“.",
+  "zdroj_tvrzeni": "README.md:1898–1899 („Pro vývoj“); README.md:1921 (oddíl o konstrukčních návrzích)",
+  "skutecnost": "P1 autor přijal 25. 10. 2026 (PR #41, `fe2a087`), P2–P8 jsou sloučené a formát je 38. Historie v README končí u P1.5.",
+  "dukaz": "CLAUDE.md:2130; src/skodacad/document.py:74; gh api pulls (143 sloučených)",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "dokumentace-R9",
+  "druh": "rozpor",
+  "oblast": "Dokumentace, roadmapa a skutečný stav projektu",
+  "tvrzeni": "„Stav: jádro + první okno pro Windows“; „Nové hlavní okno (P7 – nativní prototyp): pás činností nahoře, strom dílu vlevo a jeden panel po celé výšce vpravo“; popis výběru se ukáže „dole ve stavovém řádku“.",
+  "zdroj_tvrzeni": "README.md:6, :54–65, :153, :289, :609",
+  "skutecnost": "Okno je od P7.48–P7.82 přestavěné na plovoucí karty nad 3D, hlavní lištu, paletu a stavovou pilulku; stavový řádek je skrytý a zprávy ukazuje pilulka. README slova „pilulka“, „plovoucí“ ani „paleta“ neobsahuje a žádnou dávku P7.48 a vyšší nezmiňuje (poslední je P7.47 na ř. 861).",
+  "dukaz": "src/skodacad/gui/main_window.py:2338–2363 (`bar.hide()`); src/skodacad/gui/floating.py a status_pill.py; hledání v README.md = 0 výskytů; PR #128–#139 a #142",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "dokumentace-R10",
+  "druh": "rozpor",
+  "oblast": "Dokumentace, roadmapa a skutečný stav projektu",
+  "tvrzeni": "P7.61 je „první krok dávky v draftu PR #134“.",
+  "zdroj_tvrzeni": "CLAUDE.md:196",
+  "skutecnost": "O čtyři řádky níž tentýž soubor říká, že P7.61–P7.63 jsou sloučené v PR #134 (`a52f73b`) a ověřeně vydané; platí druhé.",
+  "dukaz": "CLAUDE.md:200; `git log --oneline`: `a52f73b P7.61–P7.63 … (#134)`",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "dokumentace-R11",
+  "druh": "rozpor",
+  "oblast": "Dokumentace, roadmapa a skutečný stav projektu",
+  "tvrzeni": "P8.5: „Aktuální CI obou OS a vydání zbývají“, „aktuální Windows/PR/MAIN/vydání zůstávají samostatné“, „dosud nevydáno“.",
+  "zdroj_tvrzeni": "CLAUDE.md:98, :110–112; docs/roadmapa-vyvoje.md:387–388",
+  "skutecnost": "P8.5 je sloučené v PR #119 a vydání `e7f5e6d` ověřené. CLAUDE.md to sám říká na ř. 114–116 (protokol „má přednost před průběžnými stavy výše“), staré věty ale v textu zůstaly.",
+  "dukaz": "docs/p8-5-overeni-vydani.md; CLAUDE.md:114–116",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "dokumentace-R12",
+  "druh": "rozpor",
+  "oblast": "Dokumentace, roadmapa a skutečný stav projektu",
+  "tvrzeni": "„Zbylí kandidáti P6: proměnné zaoblení pro víc hran, přechod s kruhy.“; „další kandidáti z P6.1 zůstávají otevřené“; víc hran v jednom prvku „by byla jen změna formátu (37)“.",
+  "zdroj_tvrzeni": "CLAUDE.md:556, :2282, :566",
+  "skutecnost": "Oba kandidáty uzavřelo P6.16 jako meze s důvodem (PR #142, `69c9b5f`) a po něm přibylo rozříznutí a rozložení pro tisk (PR #143 `42e2db0`, #144 `06de9f5`). Číslo formátu 37 mezitím obsadilo rozříznutí; případný nový prvek by dnes znamenal formát 39.",
+  "dukaz": "docs/p6-16-zaobleni-vice-hran-a-kruhy.md; src/skodacad/document.py:72–74 (komentáře verzí 37 a 38, `VERSION`)",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "dokumentace-R13",
+  "druh": "rozpor",
+  "oblast": "Dokumentace, roadmapa a skutečný stav projektu",
+  "tvrzeni": "„`VYZKUM_3D_CAD.md` a `zprava-hluboky-vyzkum.md` jsou stejný text“.",
+  "zdroj_tvrzeni": "CLAUDE.md:232–233",
+  "skutecnost": "Je to tatáž zpráva ve dvou různých zněních: 967 a 1029 řádků (41 308 a 43 099 B), liší se od řádku 11 a porovnání dává 122 rozdílných řádků; delší verze má oddíly navíc.",
+  "dukaz": "`cmp docs/VYZKUM_3D_CAD.md docs/zprava-hluboky-vyzkum.md` → „differ: char 1320, line 11“; `wc -l -c` obou souborů",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "dokumentace-R14",
+  "druh": "rozpor",
+  "oblast": "Dokumentace, roadmapa a skutečný stav projektu",
+  "tvrzeni": "Poznámka u vydání pro Mac: „Zatím neověřeno na skutečném Macu.“",
+  "zdroj_tvrzeni": ".github/workflows/macos.yml:179 (text se vkládá do každého vydání `nejnovejsi-mac`, i do toho z `06de9f5`)",
+  "skutecnost": "Autor 20. 10. 2026 potvrdil funkční průchod na Macu s M4 a další místní ověření na M4 jsou zapsaná (P5.5, P8.5). Otevřená zůstává jen širší matice (Retina, trackpad, GPU).",
+  "dukaz": "docs/p0-rucni-overeni-macos-2026-10-20.md; README.md:25–29",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "dokumentace-R15",
+  "druh": "rozpor",
+  "oblast": "Dokumentace, roadmapa a skutečný stav projektu",
+  "tvrzeni": "Tabulka „Soubor | Úloha“ je mapa `src/skodacad/` a workflow jsou `windows.yml` a `macos.yml`.",
+  "zdroj_tvrzeni": "CLAUDE.md:635–721",
+  "skutecnost": "Všechny soubory z tabulky existují, ale ze 119 modulů v ní 29 chybí – například `guided_loft.py`, `variable_fillet.py`, `loft_wall.py`, `loft_inspection.py`, `ndt/coverage.py`, `ndt/volume_coverage.py`, `ndt/welds.py`, `gui/workspace.py`, `gui/window_state.py`, `gui/feature_preview.py`, `gui/command_search.py`, `gui/favorite_commands.py`, `gui/tree_filter.py`, `gui/shortcut_overview.py`, `gui/assembly_parameters.py`. Workflow je v repozitáři 11, tabulka zná 2.",
+  "dukaz": "porovnání `src/skodacad/**/*.py` (bez `__init__.py`) s 85 řádky tabulky; `ls .github/workflows`",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "dokumentace-R16",
+  "druh": "rozpor",
+  "oblast": "Dokumentace, roadmapa a skutečný stav projektu",
+  "tvrzeni": "Závěrečné seznamy: „[ ] 07 svar a cílová oblast“, „[ ] 13 RT“, „[ ] 14 společný předběžný audit“, „[ ] 15 konstrukční návrhy“; macOS „prohlížeč přes `Cocoa_Window`“.",
+  "zdroj_tvrzeni": "CLAUDE.md:2377–2404",
+  "skutecnost": "Všechny podbody etap 07, 13, 14 a 15 jsou zaškrtnuté a sloučené (PR #16, #17, #19, #27, #28, #29), nezaškrtnutý zůstal jen nadřazený bod. Prohlížeč na Macu používá `Aspect_NeutralWindow`; kapslový `Cocoa_Window` tentýž soubor na ř. 1738 zakazuje.",
+  "dukaz": "src/skodacad/gui/viewer.py:1833–1841; CLAUDE.md:1738; docs/ndt/README.md:62–64",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "dokumentace-K1",
+  "druh": "riziko",
+  "oblast": "Dokumentace, roadmapa a skutečný stav projektu",
+  "popis": "Větev main není na GitHubu chráněná a nemá povinné kontroly ani pravidla repozitáře. Pravidlo „sloučit jde jen po úspěchu úplné sady na obou systémech včetně kontroly staženého balíčku“ tedy drží jen postup, ne nastavení: PR s neúspěšnými, zrušenými nebo žádnými kontrolami jde technicky sloučit a sloučení rovnou spustí vydání.",
+  "dukaz": "`gh api repos/JendaNDT/SkodaCAD/branches/main` → `protected: false`, `required_status_checks.enforcement_level: off`; `gh api repos/JendaNDT/SkodaCAD/rulesets` → prázdný seznam; .github/workflows/windows.yml:29–31 (rušení starších běhů), :42 (přeskočené drafty), :150–160 (vydání z pushe do main)",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "dokumentace-K2",
+  "druh": "riziko",
+  "oblast": "Dokumentace, roadmapa a skutečný stav projektu",
+  "popis": "Změna jen v `README.md`, `CLAUDE.md` nebo `docs/**` nespustí „Windows aplikace“ ani „macOS aplikace“. Dokumentační PR tak nemá žádnou kontrolu a opravené README se do aplikace nedostane, dokud se nezmění kód. Přitom README a čtyři vymezení NDT jsou přibalené, README jde do pokynu AI a testy svázané s dokumenty se při změně samotného dokumentu na GitHubu nepustí.",
+  "dukaz": ".github/workflows/windows.yml:11–26 a .github/workflows/macos.yml:13–28 (filtr `paths`); packaging/skodacad.spec:23–26; tests/test_ndt_scope.py:27–30",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "dokumentace-K3",
+  "druh": "riziko",
+  "oblast": "Dokumentace, roadmapa a skutečný stav projektu",
+  "popis": "Oddíl README „Formát modelu“ (628 řádků) jde celý do systémového pokynu AI a nic nehlídá, že odpovídá kódu: jediný test ověřuje přítomnost dvou nadpisů. Zastaralá věta o „verzi 21“ přežila všechny změny formátu od verze 22 po 38; tabulka prvků dnes sedí 21/21 jen díky ruční práci při každém novém prvku.",
+  "dukaz": "src/skodacad/assistant.py:577–590; tests/test_assistant.py:278; README.md:1577–1578",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "dokumentace-K4",
+  "druh": "riziko",
+  "oblast": "Dokumentace, roadmapa a skutečný stav projektu",
+  "popis": "Stav projektu se v dokumentech rozchází s kódem z principu, ne náhodou: žije na třech místech (CLAUDE.md, roadmapa, README) a každý PR ho zapisuje před sloučením, takže po posledním sloučení zůstane o krok pozadu. `CLAUDE.md` má navíc 218 550 B, z toho 51 % pastí a přes 18 KB historie schvalování, a obsahuje protichůdné stavové věty bez označení, která platí – nová session z něj snadno převezme starý stav. Po PR #139, #142 a #144 neexistuje žádný zápis o ověření vydání.",
+  "dukaz": "`git show --stat 06de9f5` (CLAUDE.md +12 řádků, docs/roadmapa-vyvoje.md 2 řádky, stav „v PR“ zůstal); CLAUDE.md:2135–2136, :196 proti :200, :2299 proti src/skodacad/document.py:74; hledání čísel PR a commitů v souborech `.md`",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "dokumentace-K5",
+  "druh": "riziko",
+  "oblast": "Dokumentace, roadmapa a skutečný stav projektu",
+  "popis": "Vydání se nahrazuje smazáním a novým založením. Když založení selže (nahrává se ZIP o 164–188 MB), vydání ani značka neexistují a odkaz ke stažení v README vede do prázdna, dokud někdo úlohu nezopakuje. Žádné číslované vydání ani značka neexistují, takže starší sestavení nejde stáhnout – návrat k předchozí verzi znamená nové sestavení ze starého commitu.",
+  "dukaz": ".github/workflows/windows.yml:155–160 a .github/workflows/macos.yml:175–181 (`gh release delete … || true`, pak `gh release create`); `gh api …/releases` a `…/tags` vrací jen `nejnovejsi` a `nejnovejsi-mac`, obojí na `06de9f5`; README.md:13, :31",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "dokumentace-K6",
+  "druh": "riziko",
+  "oblast": "Dokumentace, roadmapa a skutečný stav projektu",
+  "popis": "Nastavení AI včetně uloženého klíče se zapisuje přímo do cílového souboru `~/SkodaCAD/nastaveni.json`, bez dočasného souboru a výměny. Přerušený zápis nechá soubor poškozený a další uložení ho tiše nahradí novým základem, takže ostatní položky souboru zmizí. Model, sestava a knihovna sond přitom bezpečný zápis mají.",
+  "dukaz": "src/skodacad/assistant.py:86–94 (`path.write_text`; při nečitelném souboru `data = {}`); pro srovnání src/skodacad/document.py:79–98 a src/skodacad/ndt/library.py:427 (zápis do dočasného souboru)",
+  "zavaznost": "nizka"
+ }
+]

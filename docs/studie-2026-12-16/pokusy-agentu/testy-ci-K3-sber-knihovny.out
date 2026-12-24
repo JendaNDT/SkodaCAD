@@ -1,0 +1,6 @@
+$ K3_REZIM=knihovny pytest -q -p no:cacheprovider -p testy_ci_k3_blok --collect-only tests
+návratový kód pytest: 2   (5.9 s)   celý výpis: /tmp/claude-0/s/881969570313/scratchpad/pokusy/testy-ci-K3-sber-knihovny.log
+   modulů s chybou sběru: 29
+    29× ImportError: libEGL.so.1: cannot open shared object file: No such file or directory
+        test_assembly_access.py, test_assembly_gui.py, test_assembly_motion_panel.py, test_assembly_parameter_navigation.py, test_assembly_parameter_preview.py, test_assembly_parameter_rename.py, test_assembly_parameter_usage.py, test_assembly_parameters.py, test_command_search.py, test_cylinder_rotation_axis.py, test_favorite_commands.py, test_guide_drag.py, test_line_rotation_axis.py, test_native_lifecycle_wait.py, test_ndt_design_gui.py, test_p84_windows.py, test_p85_icon_startup.py, test_p85_retained_presentation.py, test_p85_viewer_startup.py, test_plane_rotation_axis.py, test_reverse_rotation_axis.py, test_rotation_center_pick.py, test_rotation_drag.py, test_selection_drag.py, test_single_part_move.py, test_single_part_rotation.py, test_vertex_rotation_axis.py, test_viewer_surface.py, test_window_state.py
+   poslední řádek: 2268 tests collected, 29 errors in 1.89s

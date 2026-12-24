@@ -1,0 +1,33 @@
+styl neplatného pole v kódu: QLineEdit { border: 2px solid #c0392b; background: #fdecea; }
+pevná barva chyby v kódu: #c0392b
+
+=== vzhled light (is_dark=False) – token fg #1d1d1f, karta #f6f7f9, token err #b42318 ===
+pole parametru D „12 +* 3“ (viditelné: True), bublina: 'Parametr „D“: Výraz „12 +* 3“ má chybný zápis.'
+  podklad #fdecea  písmo #1d1d1f  kontrast 14.72 : 1   (paleta pole Text = #1d1d1f)
+pole mapy „step“ = „abc“ (viditelné: True), bublina: '„abc“ není číslo – napiš tloušťku v mm, např. 4 nebo 2,5.'
+  podklad #fdecea  písmo #1d1d1f  kontrast 14.72 : 1
+pole polohy řezu „abc“ (viditelné: True)
+  podklad #fdecea  písmo #1d1d1f  kontrast 14.72 : 1
+hláška chyby modelu: viditelná True, styl 'color: #c0392b; font-weight: bold;', text: 'Model není dokončený: prvek [obrys] Skica „Obrys příruby“ má chybu – S'
+  podklad #f6f7f9  písmo #c0392b  kontrast 5.07 : 1;  proti barvě karty #f6f7f9: 5.07 : 1
+
+=== vzhled dark (is_dark=True) – token fg #f2f2f4, karta #2c2d31, token err #ffb0a6 ===
+pole parametru D „12 +* 3“ (viditelné: True), bublina: 'Parametr „D“: Výraz „12 +* 3“ má chybný zápis.'
+  podklad #fdecea  písmo #f2f2f4  kontrast 1.02 : 1   (paleta pole Text = #f2f2f4)
+pole mapy „step“ = „abc“ (viditelné: True), bublina: '„abc“ není číslo – napiš tloušťku v mm, např. 4 nebo 2,5.'
+  podklad #fdecea  písmo #f2f2f4  kontrast 1.02 : 1
+pole polohy řezu „abc“ (viditelné: True)
+  podklad #fdecea  písmo #f2f2f4  kontrast 1.02 : 1
+hláška chyby modelu: viditelná True, styl 'color: #c0392b; font-weight: bold;', text: 'Model není dokončený: prvek [obrys] Skica „Obrys příruby“ má chybu – S'
+  podklad #2c2d31  písmo #c0392b  kontrast 2.53 : 1;  proti barvě karty #2c2d31: 2.53 : 1
+
+Souhrn (vzhled, místo, podklad, písmo, kontrast):
+  light pole parametru         #fdecea #1d1d1f 14.72 : 1
+  light pole mapy step         #fdecea #1d1d1f 14.72 : 1
+  light poloha řezu            #fdecea #1d1d1f 14.72 : 1
+  light hláška chyby modelu    #f6f7f9 #c0392b  5.07 : 1
+  dark  pole parametru         #fdecea #f2f2f4  1.02 : 1
+  dark  pole mapy step         #fdecea #f2f2f4  1.02 : 1
+  dark  poloha řezu            #fdecea #f2f2f4  1.02 : 1
+  dark  hláška chyby modelu    #2c2d31 #c0392b  2.53 : 1
+exit 0

@@ -1,0 +1,15 @@
+  [D0→D1→D2 hotovo] dokument=D2  _undo=['D0', 'D1']  _redo=[]  pole t v okně=24  Zpět povoleno=True  Znovu povoleno=False  Zastavit povoleno=False
+  po Zpět: computing=True
+  [po akci Zpět] dokument=D1  _undo=['D0']  _redo=['D2']  pole t v okně=20  Zpět povoleno=True  Znovu povoleno=True  Zastavit povoleno=True
+  zpráva okna: 'Přepočet zastaven – model je zpět v posledním spočítaném stavu (Znovu změnu vrátí).'
+  [po akci Zastavit přepočet] dokument=D2  _undo=['D0']  _redo=['D2', 'D1']  pole t v okně=24  Zpět povoleno=True  Znovu povoleno=True  Zastavit povoleno=False
+  [po dalším Zpět] dokument=D0  _undo=[]  _redo=['D2', 'D1', 'D2']  pole t v okně=18  Zpět povoleno=False  Znovu povoleno=True  Zastavit povoleno=False
+  → další Zpět vede na D0 (D1 přeskočeno)
+  [po Znovu] dokument=D2  _undo=['D0']  _redo=['D2', 'D1']  pole t v okně=24  Zpět povoleno=True  Znovu povoleno=True  Zastavit povoleno=False
+  [po 2. Znovu] dokument=D1  _undo=['D0', 'D2']  _redo=['D2']  pole t v okně=20  Zpět povoleno=True  Znovu povoleno=True  Zastavit povoleno=False
+  [po 3. Znovu] dokument=D2  _undo=['D0', 'D2', 'D1']  _redo=[]  pole t v okně=24  Zpět povoleno=True  Znovu povoleno=False  Zastavit povoleno=False
+  varování zobrazená oknem: []
+
+real	0m9.816s
+user	0m12.741s
+sys	0m0.913s

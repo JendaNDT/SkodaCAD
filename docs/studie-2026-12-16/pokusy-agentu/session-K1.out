@@ -1,0 +1,28 @@
+=== Část A: výpočet na pozadí (jako okno) ===
+sonda studie s1: beta=45.0 odrazy=1
+návrh poloh na pozadí: 16 variant za 8.4 s; chyba: ''
+ukázaná varianta: č. 7: beta=60.0 odrazy=0 směr='k cíli (180°)' úhel=180.0 pokryto=14.84 % poloha=[36.66666666666667, 16.66666666666667, 20.0]
+po Ukázat variantu: přiložená sonda beta=60.0 odrazy=0 | sonda studie beta=45.0 odrazy=1 | ndt_probe_preview beta=60.0 odrazy=0
+coverage_pending: True
+mapa z pozadí za 16.9 s; chyba: ''; ndt_coverage vrací mapu: True
+  stav okna po doběhnutí: přiložená sonda beta=60.0 odrazy=0 | ukázka trvá: True
+  mapa z pozadí: sonda v mapě [beta=45 odrazy=1], pokryto 20.70 %, nepokryto 79.30 %, nejisté 0.00 %, poloh 122 (platných 55)
+  sonda v mapě = sonda přiložená v okně: False
+  řádky sondy v mapě (device_lines): []
+  synchronně ve stejném stavu: sonda v mapě [beta=60 odrazy=0], pokryto 19.24 %, nepokryto 80.76 %, nejisté 0.00 %, poloh 122 (platných 55)
+  ruční přiložení sondy studie na totéž místo: přiložená sonda beta=45.0 odrazy=1 | ukázka: None
+  synchronně se sondou studie: sonda v mapě [beta=45 odrazy=1], pokryto 20.70 %, nepokryto 79.30 %, nejisté 0.00 %, poloh 122 (platných 55)
+  stavy míst: pozadí == sonda studie: True | pozadí == ukázaná sonda: False | liší se míst (pozadí × ukázaná): 138 z 1536
+=== Část B: klíč mapy bez sondy ukázky (synchronně) ===
+dvojice variant se stejnou polohou a směrem, ale jinou sondou: [(4, 15), (4, 13), (2, 6), (1, 7), (3, 11), (3, 10), (13, 15), (12, 14), (10, 11)]
+X: č. 15: beta=60.0 odrazy=1 směr='270°' úhel=270.0 pokryto=12.50 % poloha=[68.33333333333334, -16.666666666666664, 20.0]
+Y: č. 4: beta=45.0 odrazy=1 směr='270°' úhel=270.0 pokryto=20.31 % poloha=[68.33333333333334, -16.666666666666664, 20.0]
+Ukázat X: přiložená sonda beta=60.0 odrazy=1
+  mapa pro X: sonda v mapě [beta=60 odrazy=1], pokryto 12.70 %, nepokryto 87.30 %, nejisté 0.00 %, poloh 122 (platných 43)
+Ukázat Y: přiložená sonda beta=45.0 odrazy=1 | žádost o přiložení stejná jako u X: True
+  ndt_coverage po Ukázat Y: vrací mapu; je to táž mapa X: True
+  platná mapa: sonda v mapě [beta=60 odrazy=1], pokryto 12.70 %, nepokryto 87.30 %, nejisté 0.00 %, poloh 122 (platných 43)
+  sonda v mapě = sonda přiložená v okně: False
+  nově spočítaná mapa pro Y: sonda v mapě [beta=45 odrazy=1], pokryto 17.92 %, nepokryto 82.08 %, nejisté 0.00 %, poloh 122 (platných 43)
+  liší se míst (stará mapa × správná pro Y): 78 z 1536
+celkem 88.9 s

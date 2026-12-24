@@ -1,0 +1,50 @@
+[
+ {
+  "id": "okno-K1",
+  "druh": "riziko",
+  "oblast": "Hlavní okno: rám, plovoucí karty, lišta, paleta, strom, pilulka, hledání příkazů a stav okna",
+  "popis": "Tmavý vzhled: neplatná hodnota v poli parametru, kroku mapy nebo polohy řezu dostane pevný světlý podklad #fdecea, ale barvu písma dál určuje styl okna z tokenu `fg` (v tmavém vzhledu #f2f2f4). Text je pak na podkladu téměř neviditelný (kontrast asi 1,02 : 1, můj výpočet z hodnot barev). Pevnou barvu #c0392b má i hláška chyby modelu v levé kartě a chybné řádky seznamu kót (na tmavé kartě asi 2,5 : 1). Odporuje to pravidlu „barvy jen přes ui_theme“. Odvozeno z kódu a z pravidla Qt, že vlastní styl widgetu přebíjí jen vlastnosti, které sám nastavuje; okno jsem nespouštěl.",
+  "dukaz": "src/skodacad/gui/main_window.py:171 (použití 2271, 3574, 3727), 168, 572, 3226; src/skodacad/gui/workspace.py:296–298; src/skodacad/gui/ui_theme.py:28–37; test kontrastu hlídá jen tokeny (tests/test_ui_theme.py:79–88), testy okna jen řetězec „c0392b“ (tests/test_gui.py:675)",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "okno-K2",
+  "druh": "riziko",
+  "oblast": "Hlavní okno: rám, plovoucí karty, lišta, paleta, strom, pilulka, hledání příkazů a stav okna",
+  "popis": "Připnuté oblíbené se v paletě nezmenšují. `fit_width` kvůli jejich šířce schová tlačítka stránky až na první, ale tlačítka oblíbených (až 6 kusů po nejvýš 124 px a tlačítko „Upravit…“) zůstávají. Když se nevejdou ani pak, karta dostane jen volné místo (při 960 px s oběma bočními kartami asi 356 px) a obsah je širší než karta. Tento stav nehlídá skript responzivity (čistý dočasný profil), self-test responzivity (běží dřív, než se něco připne, a pak je připnuté jedno tlačítko) ani testy šířky palety. Odvozeno z kódu, neměřeno.",
+  "dukaz": "src/skodacad/gui/ribbon.py:189–200 a 234–243; src/skodacad/gui/favorite_commands.py:23, 111, 241–245; src/skodacad/gui/floating.py:296–303; docs/p7-64-responzivita.py:38–41; src/skodacad/gui/app.py:299, 307, 433; `fit_width` v testech jen tests/test_gui.py:3453 a tests/test_tool_cards.py:285–309",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "okno-K3",
+  "druh": "riziko",
+  "oblast": "Hlavní okno: rám, plovoucí karty, lišta, paleta, strom, pilulka, hledání příkazů a stav okna",
+  "popis": "Hlídání responzivity má mezery. Skript není v CI ani v balíčku (ruční běh pod Xvfb na Linuxu) a po každé změně velikosti volá `workspace.reset()`, který pod 1180 px skryje levou kartu – všechny rámy v 960 × 600 a 1024 × 700 tak měří bez levé karty. Nativní self-test kontroluje jen 960 × 600 a 1280 × 800 pro model a kartu NDT v 960 × 600 opět po `reset()`. Kombinaci levá karta + karta NDT 320 px v nejmenším okně a škálování 125–150 % na skutečných Windows nehlídá nic.",
+  "dukaz": "docs/p7-64-responzivita.py:141–146, 195–199, 229; src/skodacad/gui/workspace.py:377–378; src/skodacad/gui/app.py:1515–1527; grep „p7-64-responzivita“ v .github/workflows a packaging bez nálezu",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "okno-K4",
+  "druh": "riziko",
+  "oblast": "Hlavní okno: rám, plovoucí karty, lišta, paleta, strom, pilulka, hledání příkazů a stav okna",
+  "popis": "Seznamy Měření, Uložená měření a Kóty výkresu se při každé obnově vymažou a naplní znovu, přitom dva z nich se obnovují v každém `_refresh_all`. Strom prvků a seznam NDT studií řádky kvůli pádům přístupnosti macOS používají znovu podle id; tyto seznamy pravidlo nedodržují a na Macu spoléhají jen na opravnou knihovnu vázanou na Qt 6.11.3.",
+  "dukaz": "src/skodacad/gui/main_window.py:3089, 3168, 3207 (volání 2321–2322) proti 2525–2527",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "okno-K5",
+  "druh": "riziko",
+  "oblast": "Hlavní okno: rám, plovoucí karty, lišta, paleta, strom, pilulka, hledání příkazů a stav okna",
+  "popis": "`closeEvent` nejdřív zavře okna sestav (každé se zeptá na své změny) a teprve potom se ptá na neuložený díl. Když uživatel zavření u dílu zruší, díl zůstane otevřený, ale sestavy už jsou zavřené.",
+  "dukaz": "src/skodacad/gui/main_window.py:3903–3907",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "okno-K6",
+  "druh": "riziko",
+  "oblast": "Hlavní okno: rám, plovoucí karty, lišta, paleta, strom, pilulka, hledání příkazů a stav okna",
+  "popis": "Bublina textu pilulky má dva zapisovatele. `_status_message` do ní zvenku zapisuje dlouhou nápovědu `HELP_HINT` nebo celý popis výběru, ale každé `StatusPill._refresh` (po `set_state`, `set_focus`, změně šířky nebo vzhledu) ji přepíše. Po cestách bez nové zprávy (například odemčení po práci AI nebo změna šířky v úzkém okně) bublina zmizí a celý popis výběru u přiložené sondy pak není nikde vidět. Žádný test tuto bublinu nehlídá.",
+  "dukaz": "src/skodacad/gui/main_window.py:2735, 2739, 1213, 2838; src/skodacad/gui/status_pill.py:77–80, 122, 140–142; testy jen zkrácení textu (tests/test_status_pill.py:46, tests/test_tool_cards.py:356)",
+  "zavaznost": "nizka"
+ }
+]

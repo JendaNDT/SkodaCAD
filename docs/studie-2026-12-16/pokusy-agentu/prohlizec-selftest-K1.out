@@ -1,0 +1,96 @@
+
+===== varianta selftest-zapina =====
+návratový kód procesu: 0, 3.4 s
+stdout: ''
+stderr: 0 znaků, z toho mimo hlášky offscreen pluginu Qt a resource_trackeru 0 řádků: []; 'Segmentation' 0×, 'Fatal' 0×
+stav těsně před událostí: {"pred": false, "uvnitr_self_testu": true, "po": false, "navrat": 0}
+skodacad.log: nevznikl
+zpráva self-testu: (pokus K1: tělo self-testu nahrazeno)
+soubory v profilu: ['info.json', 'self-test.txt']
+pomocné procesy []: po skončení ještě běží []
+
+===== varianta pad =====
+návratový kód procesu: -11 (= signál SIGSEGV), 6.0 s
+stdout: ''
+stderr: 6679 znaků, z toho mimo hlášky offscreen pluginu Qt a resource_trackeru 0 řádků: []; 'Segmentation' 0×, 'Fatal' 0×
+stav těsně před událostí: {"varianta": "pad", "okno": "MainWindow", "model": "Plochá příruba", "prepocet_hotov": true, "objem_mm3": 311092.5, "runner": "BackgroundRebuilder", "faulthandler.is_enabled": false, "sys.excepthook": "skodacad.gui.app._install_error_handler.<locals>.handler", "3D": [false, "display"], "pomocne_procesy": [9478, 9487]}
+skodacad.log: 8 řádků, 661 znaků
+   | 2026-12-16 22:35:39,918 INFO skodacad: Start ŠkodaCAD 0.1.0, vývojová verze (git 06de9f5), Python 3.13.18, linux
+   | 2026-12-16 22:35:40,542 INFO skodacad.gui.main_window: Otevřen model /home/user/SkodaCAD/examples/priruba.json
+   | 2026-12-16 22:35:40,553 ERROR skodacad.gui.viewer: 3D prohlížeč se nepodařilo spustit (fáze display)
+   | Traceback (most recent call last):
+   |   File "/home/user/SkodaCAD/src/skodacad/gui/viewer.py", line 1826, in _initialize
+   |     display = Aspect_DisplayConnection()
+   | OCP.OCP.Aspect.Aspect_DisplayConnectionDefinitionError: Can not connect to the server ""
+   | 2026-12-16 22:35:42,348 INFO skodacad: K1: okno běží, teď přijde vyvolaná událost (pad)
+výskyty v logu: {"Segmentation fault": 0, "Fatal Python error": 0, "SIGSEGV": 0, "Neočekávaná chyba": 0, "Traceback": 1, "string_at": 0, "pád": 0}
+soubory v profilu: ['info.json', 'skodacad.log']
+pomocné procesy [9478, 9487]: po skončení ještě běží []
+
+===== varianta vyjimka =====
+návratový kód procesu: 0, 7.4 s
+stdout: ''
+stderr: 6903 znaků, z toho mimo hlášky offscreen pluginu Qt a resource_trackeru 0 řádků: []; 'Segmentation' 0×, 'Fatal' 0×
+stav těsně před událostí: {"varianta": "vyjimka", "okno": "MainWindow", "model": "Plochá příruba", "prepocet_hotov": true, "objem_mm3": 311092.5, "runner": "BackgroundRebuilder", "faulthandler.is_enabled": false, "sys.excepthook": "skodacad.gui.app._install_error_handler.<locals>.handler", "3D": [false, "display"], "pomocne_procesy": [9548, 9560], "dialog": ["QMessageBox", "Neočekávaná chyba", "RuntimeError: pokus K1: výjimka Pythonu v obsluze časovače\n\nPodrobnosti jsou v souboru:\n/tmp/claude-0/s/881969570313/scratchpad/pokusy/home/prohlizec-selftest-K1/vyjimka/skodacad.log"]}
+skodacad.log: 14 řádků, 990 znaků
+   | 2026-12-16 22:35:47,264 INFO skodacad: Start ŠkodaCAD 0.1.0, vývojová verze (git 06de9f5), Python 3.13.18, linux
+   | 2026-12-16 22:35:47,893 INFO skodacad.gui.main_window: Otevřen model /home/user/SkodaCAD/examples/priruba.json
+   | 2026-12-16 22:35:47,905 ERROR skodacad.gui.viewer: 3D prohlížeč se nepodařilo spustit (fáze display)
+   | Traceback (most recent call last):
+   |   File "/home/user/SkodaCAD/src/skodacad/gui/viewer.py", line 1826, in _initialize
+   |     display = Aspect_DisplayConnection()
+   | OCP.OCP.Aspect.Aspect_DisplayConnectionDefinitionError: Can not connect to the server ""
+   | 2026-12-16 22:35:49,747 INFO skodacad: K1: okno běží, teď přijde vyvolaná událost (vyjimka)
+   | 2026-12-16 22:35:49,748 ERROR skodacad: Neočekávaná chyba:
+   | Traceback (most recent call last):
+   |   File "/tmp/claude-0/s/881969570313/scratchpad/pokusy/prohlizec-selftest-K1.py", line 101, in step
+   |     raise RuntimeError("pokus K1: výjimka Pythonu v obsluze časovače")
+   | RuntimeError: pokus K1: výjimka Pythonu v obsluze časovače
+   | 
+výskyty v logu: {"Segmentation fault": 0, "Fatal Python error": 0, "SIGSEGV": 0, "Neočekávaná chyba": 1, "Traceback": 2, "string_at": 0, "pád": 0}
+soubory v profilu: ['info.json', 'okno.json', 'skodacad.log']
+pomocné procesy [9548, 9560]: po skončení ještě běží []
+
+===== varianta pad-faulthandler =====
+návratový kód procesu: -11 (= signál SIGSEGV), 6.2 s
+stdout: ''
+stderr: 7715 znaků, z toho mimo hlášky offscreen pluginu Qt a resource_trackeru 0 řádků: []; 'Segmentation' 0×, 'Fatal' 0×
+stav těsně před událostí: {"varianta": "pad-faulthandler", "okno": "MainWindow", "model": "Plochá příruba", "prepocet_hotov": true, "objem_mm3": 311092.5, "runner": "BackgroundRebuilder", "faulthandler.is_enabled": true, "sys.excepthook": "skodacad.gui.app._install_error_handler.<locals>.handler", "3D": [false, "display"], "pomocne_procesy": [9658, 9666]}
+skodacad.log: 34 řádků, 7104 znaků
+   | 2026-12-16 22:35:56,197 INFO skodacad: Start ŠkodaCAD 0.1.0, vývojová verze (git 06de9f5), Python 3.13.18, linux
+   | 2026-12-16 22:35:56,889 INFO skodacad.gui.main_window: Otevřen model /home/user/SkodaCAD/examples/priruba.json
+   | 2026-12-16 22:35:56,900 ERROR skodacad.gui.viewer: 3D prohlížeč se nepodařilo spustit (fáze display)
+   | Traceback (most recent call last):
+   |   File "/home/user/SkodaCAD/src/skodacad/gui/viewer.py", line 1826, in _initialize
+   |     display = Aspect_DisplayConnection()
+   | OCP.OCP.Aspect.Aspect_DisplayConnectionDefinitionError: Can not connect to the server ""
+   | 2026-12-16 22:35:58,948 INFO skodacad: K1: okno běží, teď přijde vyvolaná událost (pad-faulthandler)
+   | Fatal Python error: Segmentation fault
+   | 
+   | Thread 0x00007f32077fe6c0 (most recent call first):
+   |   File "/usr/local/lib/python3.13/threading.py", line 363 in wait
+   |   File "/usr/local/lib/python3.13/threading.py", line 660 in wait
+   |   File "/home/user/SkodaCAD/src/skodacad/worker.py", line 277 in guard_step
+   |   File "/usr/local/lib/python3.13/threading.py", line 995 in run
+   |   File "/usr/local/lib/python3.13/threading.py", line 1044 in _bootstrap_inner
+   |   File "/usr/local/lib/python3.13/threading.py", line 1015 in _bootstrap
+   | 
+   | Thread 0x00007f321681b6c0 (most recent call first):
+   |   File "/usr/local/lib/python3.13/threading.py", line 363 in wait
+   |   File "/usr/local/lib/python3.13/threading.py", line 660 in wait
+   |   File "/home/user/SkodaCAD/src/skodacad/worker.py", line 277 in guard_step
+   |   File "/usr/local/lib/python3.13/threading.py", line 995 in run
+   |   File "/usr/local/lib/python3.13/threading.py", line 1044 in _bootstrap_inner
+   |   File "/usr/local/lib/python3.13/threading.py", line 1015 in _bootstrap
+   | 
+   | Current thread 0x00007f325d25a740 (most recent call first):
+   |   File "/usr/local/lib/python3.13/ctypes/__init__.py", line 551 in string_at
+   |   File "/tmp/claude-0/s/881969570313/scratchpad/pokusy/prohlizec-selftest-K1.py", line 98 in step
+   |   File "/home/user/SkodaCAD/src/skodacad/gui/app.py", line 106 in main
+   |   File "/tmp/claude-0/s/881969570313/scratchpad/pokusy/prohlizec-selftest-K1.py", line 105 in child
+   |   File "/tmp/claude-0/s/881969570313/scratchpad/pokusy/prohlizec-selftest-K1.py", line 173 in <module>
+   | 
+   | Extension modules: shiboken6.Shiboken, PySide6.QtCore, PySide6.QtGui, PySide6.QtWidgets, numpy._core._multiarray_umath, numpy.linalg._umath_linalg, _cyutility, scipy._cyutility, scipy._lib._ccallback_c, scipy.linalg._fblas, scipy.
+výskyty v logu: {"Segmentation fault": 1, "Fatal Python error": 1, "SIGSEGV": 0, "Neočekávaná chyba": 0, "Traceback": 1, "string_at": 1, "pád": 0}
+soubory v profilu: ['info.json', 'skodacad.log']
+pomocné procesy [9658, 9666]: po skončení ještě běží []

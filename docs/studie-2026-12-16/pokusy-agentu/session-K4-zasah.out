@@ -1,0 +1,20 @@
+=== E1: řez zapnout -> vypnout -> 2 úpravy t -> řez zapnout ===
+  pokus 1: t 30 -> 31 -> 32; id dílu S0==S2: False (S0==S1: False); objem řezu po zapnutí 96000, správně 96000, řez S0 měl 90000 -> správně
+  pokus 2: t 35 -> 36 -> 37; id dílu S0==S2: False (S0==S1: False); objem řezu po zapnutí 111000, správně 111000, řez S0 měl 105000 -> správně
+  pokus 3: t 40 -> 41 -> 42; id dílu S0==S2: True (S0==S1: False); objem řezu po zapnutí 120000, správně 126000, řez S0 měl 120000 -> ZASTARALÝ ŘEZ
+  pokus 4: t 45 -> 46 -> 47; id dílu S0==S2: True (S0==S1: False); objem řezu po zapnutí 135000, správně 141000, řez S0 měl 135000 -> ZASTARALÝ ŘEZ
+  pokus 5: t 50 -> 51 -> 52; id dílu S0==S2: True (S0==S1: False); objem řezu po zapnutí 150000, správně 156000, řez S0 měl 150000 -> ZASTARALÝ ŘEZ
+  pokus 6: t 55 -> 56 -> 57; id dílu S0==S2: True (S0==S1: False); objem řezu po zapnutí 165000, správně 171000, řez S0 měl 165000 -> ZASTARALÝ ŘEZ
+  pokus 7: t 60 -> 61 -> 62; id dílu S0==S2: True (S0==S1: False); objem řezu po zapnutí 180000, správně 186000, řez S0 měl 180000 -> ZASTARALÝ ŘEZ
+  pokus 8: t 65 -> 66 -> 67; id dílu S0==S2: True (S0==S1: False); objem řezu po zapnutí 195000, správně 201000, řez S0 měl 195000 -> ZASTARALÝ ŘEZ
+  E1: zastaralý řez 6× z 8
+=== E2: řez zapnutý -> t = 0 (model bez tělesa) -> oprava na jinou hodnotu ===
+  pokus 1: t 80 -> 0 -> 83; stavy prvků při t=0: ['ok', 'error'], těleso: žádné, řez při t=0: žádný; id dílu S0==S2: True; objem řezu 240000, správně 249000, řez S0 měl 240000 -> ZASTARALÝ ŘEZ
+  pokus 2: t 85 -> 0 -> 88; stavy prvků při t=0: ['ok', 'error'], těleso: žádné, řez při t=0: žádný; id dílu S0==S2: True; objem řezu 255000, správně 264000, řez S0 měl 255000 -> ZASTARALÝ ŘEZ
+  pokus 3: t 90 -> 0 -> 93; stavy prvků při t=0: ['ok', 'error'], těleso: žádné, řez při t=0: žádný; id dílu S0==S2: True; objem řezu 270000, správně 279000, řez S0 měl 270000 -> ZASTARALÝ ŘEZ
+  pokus 4: t 95 -> 0 -> 98; stavy prvků při t=0: ['ok', 'error'], těleso: žádné, řez při t=0: žádný; id dílu S0==S2: True; objem řezu 285000, správně 294000, řez S0 měl 285000 -> ZASTARALÝ ŘEZ
+  pokus 5: t 100 -> 0 -> 103; stavy prvků při t=0: ['ok', 'error'], těleso: žádné, řez při t=0: žádný; id dílu S0==S2: True; objem řezu 300000, správně 309000, řez S0 měl 300000 -> ZASTARALÝ ŘEZ
+  pokus 6: t 105 -> 0 -> 108; stavy prvků při t=0: ['ok', 'error'], těleso: žádné, řez při t=0: žádný; id dílu S0==S2: True; objem řezu 315000, správně 324000, řez S0 měl 315000 -> ZASTARALÝ ŘEZ
+  pokus 7: t 110 -> 0 -> 113; stavy prvků při t=0: ['ok', 'error'], těleso: žádné, řez při t=0: žádný; id dílu S0==S2: True; objem řezu 330000, správně 339000, řez S0 měl 330000 -> ZASTARALÝ ŘEZ
+  pokus 8: t 115 -> 0 -> 118; stavy prvků při t=0: ['ok', 'error'], těleso: žádné, řez při t=0: žádný; id dílu S0==S2: True; objem řezu 345000, správně 354000, řez S0 měl 345000 -> ZASTARALÝ ŘEZ
+  E2: zastaralý řez 8× z 8

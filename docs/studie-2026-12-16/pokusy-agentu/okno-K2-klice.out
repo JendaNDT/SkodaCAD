@@ -1,0 +1,124 @@
+počet příkazů v katalogu: 122
+  3  ikona  workspace.actions.ndt                                   NDT
+  3  ikona  workspace.actions.section                               Řez
+  4  ikona  window.add_feature_actions.hole                         Díra
+  4  ikona  window.add_feature_actions.pattern                      Pole
+  4  ikona  window.new_action                                       Nový
+  4  ikona  window.undo_action                                      Zpět
+  5         ndt.duplicate_action                                    Kopie
+  5  ikona  window.add_feature_actions.rib                          Žebro
+  5  ikona  window.add_feature_actions.sketch                       Skica
+  5  ikona  window.redo_action                                      Znovu
+  5  ikona  window.view_actions.top                                 Shora
+  5         workspace.appearance_actions.dark                       Tmavý
+  6         ndt.probe_action                                        Sonda…
+  6  ikona  window.add_feature_actions.revolve                      Rotace
+  6  ikona  window.add_feature_actions.sweep                        Tažení
+  6  ikona  window.save_action                                      Uložit
+  6  ikona  window.view_actions.back                                Zezadu
+  6  ikona  window.view_actions.right                               Zprava
+  6  ikona  workspace.actions.measure                               Měření
+  6         workspace.appearance_actions.light                      Světlý
+  7         ndt.verify_action                                       Ověřit…
+  7  ikona  window.add_feature_actions.boss                         Sloupek
+  7  ikona  window.add_feature_actions.chamfer                      Sražení
+  7  ikona  window.add_feature_actions.loft                         Přechod
+  7  ikona  window.view_actions.bottom                              Zespodu
+  7  ikona  window.view_actions.front                               Zepředu
+  8  ikona  window.add_feature_actions.extrude                      Vysunutí
+  8  ikona  window.add_feature_actions.fillet                       Zaoblení
+  8  ikona  window.fit_action                                       Celý díl
+  8  ikona  window.open_action                                      Otevřít…
+  9  ikona  window.add_feature_actions.mirror                       Zrcadlení
+  9  ikona  window.add_feature_actions.shell                        Skořepina
+  9  ikona  window.view_actions.iso                                 Izometrie
+  9  ikona  workspace.actions.audit                                 NDT audit
+ 10         ndt.clear_coverage_action                               Skrýt mapu
+ 10  ikona  window.rebuild_action                                   Přepočítat
+ 11         ndt.access_export_action                                Export CSV…
+ 11         ndt.export_coverage_action                              Export CSV…
+ 11         ndt.mt_export_action                                    Export CSV…
+ 11         ndt.plan_export_action                                  Export CSV…
+ 11         ndt.pt_export_action                                    Export CSV…
+ 11         ndt.scan_action                                         Projet čáru
+ 11  ikona  window.assistant_action                                 AI asistent
+ 11  ikona  window.section_action                                   Řez modelem
+ 11  ikona  workspace.actions.assistant                             AI asistent
+ 12         window.delete_feature_action                            Smazat prvek
+ 12  ikona  window.save_as_action                                   Uložit jako…
+ 12  ikona  workspace.actions.editor                                Úprava prvku
+ 12  ikona  workspace.model_action                                  Strom modelu
+ 13         assistant.settings_action                               Nastavení AI…
+ 13         ndt.delete_action                                       Smazat studii
+ 13         ndt.mt_settings_action                                  Nastavení MT…
+ 13         ndt.pt_settings_action                                  Nastavení PT…
+ 13         ndt.remove_probe_action                                 Odebrat sondu
+ 13  ikona  window.edit_feature_action                              Upravit prvek
+ 13         window.move_down_action                                 Posunout dolů
+ 13  ikona  window.new_assembly_action                              Nová sestava…
+ 13  ikona  workspace.actions.map                                   Mapa tloušťky
+ 13         workspace.appearance_actions.system                     Podle systému
+ 14         export.stl                                              STL – 3D tisk…
+ 14         ndt.plan_zones_action                                   Zakázané zóny…
+ 14  ikona  window.add_feature_actions.guided_loft                  Řízený přechod
+ 14         window.controls_action                                  Ovládání myší…
+ 14  ikona  window.drawing_preview_action                           Náhled výkresu
+ 15         ndt.access_apply_action                                 Použít variantu
+ 15         ndt.access_show_action                                  Ukázat variantu
+ 15         window.move_up_action                                   Posunout nahoru
+ 16         ndt.access_action                                       Navrhnout polohy
+ 16         ndt.coverage_action                                     Spočítat pokrytí
+ 16         ndt.mt_action                                           Spočítat mapu MT
+ 16         ndt.mt_place_yoke_action                                Přiložit jho sem
+ 16         ndt.plan_action                                         Naplánovat dráhu
+ 16         ndt.pt_action                                           Spočítat mapu PT
+ 16  ikona  window.add_parameter_action                             Přidat parametr…
+ 16         window.delete_parameter_action                          Smazat parametr…
+ 16  ikona  window.import_action                                    Importovat STEP…
+ 16  ikona  window.ndt_action                                       Panel NDT studií
+ 16  ikona  window.view_actions.iso_back                            Izometrie zezadu
+ 17         ndt.plan_check_action                                   Ověřit a spočítat
+ 17  ikona  window.add_feature_actions.standard                     Normalizovaný díl
+ 17         window.stop_action                                      Zastavit přepočet
+ 17  ikona  workspace.actions.design                                Konstrukční návrh
+ 17         workspace.reset_action                                  Obnovit rozložení
+ 18         ndt.drag_probe_action                                   Jezdit sondou myší
+ 18         ndt.place_action                                        Přiložit sondu sem
+ 18  ikona  window.add_feature_actions.split                        Rozříznutí rovinou
+ 18         window.clear_selection_action                           Zrušit výběr ve 3D
+ 18         window.design_action                                    Konstrukční návrh…
+ 18         window.flip_section_action                              Otočit stranu řezu
+ 18         window.shortcuts_action                                 Klávesové zkratky…
+ 19         window.restore_step_action                              Obnovit zdroj STEP…
+ 19         window.selection_actions.draft                          Úkos vybraných stěn
+ 19  ikona  window.thickness_map_action                             Mapa tloušťky stěny
+ 19         workspace.collapse_action                               Sbalit pás nástrojů
+ 20  ikona  window.audit_action                                     Předběžný NDT audit…
+ 20         window.selection_actions.chamfer                        Srazit vybrané hrany
+ 21         window.selection_actions.fillet                         Zaoblit vybrané hrany
+ 21         window.selection_actions.hole                           Díra na vybrané ploše
+ 21         window.tree_filter_action                               Filtrovat strom prvků
+ 22  ikona  window.ndt_method_actions.mt                            Metoda nové studie: MT
+ 22  ikona  window.ndt_method_actions.pt                            Metoda nové studie: PT
+ 22  ikona  window.ndt_method_actions.rt                            Metoda nové studie: RT
+ 22  ikona  window.ndt_method_actions.ut                            Metoda nové studie: UT
+ 22         window.selection_actions.sketch                         Skica na vybrané ploše
+ 23  ikona  window.drawing_export_action                            Export výkresu PDF/DXF…
+ 23         window.export_section_action                            Export řezu do DXF/SVG…
+ 23         window.save_measurement_action                          Uložit měření do modelu
+ 24  ikona  ndt.new_action                                          Nová NDT studie z výběru
+ 24         window.export_map_action                                Export bodů mapy do CSV…
+ 24         window.param_filter_action                              Filtrovat parametry dílu
+ 24  ikona  window.profile_sketch_action                            Skica – nakreslit obrys…
+ 24         window.saved_filter_action                              Filtrovat uložená měření
+ 25         ndt.confirm_action                                      Potvrdit pro aktuální díl
+ 25         window.selection_actions.move_face                      Posunout vybranou plochu…
+ 27         export.3mf                                              3MF – 3D tisk (modernější)…
+ 29         export.step                                             STEP – pro jiné CAD programy…
+ 29         window.selection_actions.face_diameter                  Změnit průměr vybrané plochy…
+ 31         window.add_to_feature_action                            Přidat výběr do vybraného prvku
+ 31         window.selection_actions.variable_fillet                Proměnné zaoblení vybrané hrany
+ 33         window.section_face_action                              Řez rovnoběžně s vybranou plochou
+ 34         window.selection_actions.shell                          Skořepina – otevřít vybrané plochy
+ 38         window.replace_in_feature_action                        Nahradit hrany vybraného prvku výběrem
+exit 0

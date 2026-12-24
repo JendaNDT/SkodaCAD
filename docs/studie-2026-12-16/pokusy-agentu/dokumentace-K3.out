@@ -1,0 +1,34 @@
+== 1) Oddíl README v systémovém pokynu AI ==
+   README.md řádky 1222–1849 = 628 řádků oddílu „Formát modelu“ (38204 znaků)
+   celý oddíl (bez okrajových prázdných řádků) je v pokynu: True
+   pokyn má 52048 znaků; oddíl README z něj tvoří 73 %
+
+== 2) Zastaralá věta o verzi 21 ==
+   README.md:1577: Starší soubory verze 1–20 se načtou beze změny. Uložení novou aplikací zapisuje verzi 21;
+   věta je v pokynu AI: True
+   kód: document.VERSION = 38, SUPPORTED_VERSIONS = 1–38
+   soubor verze 21 načtený a znovu uložený dnešní aplikací má verzi: 24
+   týž díl s rozříznutím a rozložením pro tisk se uloží ve verzi: 38
+   protichůdné věty o rozsahu verzí v témže oddílu (obě jdou do pokynu):
+     – Starší soubory verze 1–20 se načtou beze změny.
+     – verze 1–38 se stále načítají
+   git log -S 'zapisuje verzi 21' -- README.md (místní mělká historie, 54 commitů): 4782b47 2026-11-02 P7.18: atomický hromadný posun dílů a podsestav (#95)
+   nejstarší místně dostupný commit 4782b47: VERSION = 34, věta v README: True
+
+== 3) Co hlídá jediný test ==
+   README z repozitáře: PROŠEL
+   kopie README s nesmyslným oddílem: do pokynu jde 7 řádků, začíná: 'NESMYSL: soubor má vždy verzi 999, prvky se jmenují `telepor'
+   kopie README, oddíl formátu nahrazen nesmyslem (zůstaly jen dva nadpisy): PROŠEL
+   v pokynu AI je pak věta o verzi 999: True | tabulka prvků z README chybí: True
+   kopie README bez řádků split/rib/boss v tabulce a s „verzí 7“: PROŠEL
+   KONTROLA: kopie README bez nadpisu „### Výběr hran“: SELHAL (AssertionError)
+
+== 4) Tabulka prvků v README proti kódu ==
+   prvků v kódu (FEATURE_TYPES): 21; typů v tabulce README: 21 na 21 řádcích
+   v kódu, ale ne v tabulce: nic
+   v tabulce, ale ne v kódu: nic
+   místa v tests/*.py, která zmiňují README:
+      tests/test_assistant.py:278:    assert "## Formát modelu" in prompt and "### Výběr hran" in prompt  # z README
+      tests/test_ndt_scope.py:75:    sources = [*sorted((ROOT / "src").rglob("*.py")), ROOT / "README.md"]
+      tests/test_ui_theme.py:52:    """Tabulka Design Tokens z README návrhu → {token: (světlý, tmavý)}."""
+      tests/test_ui_theme.py:53:    text = (DESIGN / "README.md").read_text("utf-8")

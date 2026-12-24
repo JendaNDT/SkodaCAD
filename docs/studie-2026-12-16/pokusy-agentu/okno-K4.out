@@ -1,0 +1,51 @@
+Výchozí stav seznamů:
+  Strom prvků     4 řádků: ['✓  Skica „Obrys bloku“', '✓  Vysunutí „Blok“', '✓  Skica „Obrys kapsy“', '✓  Vysunutí „Kapsa“']
+  NDT studie      3 řádků: ['UT dna kapsy', 'PT dna a stěn kapsy', 'MT dna kapsy']
+  Měření          2 řádků: ['Tloušťka stěny: 40.00 mm', 'Obsah plochy: 8 400 mm²']
+  Uložená měření  1 řádků: ['Stěna kapsy X: 40.00 mm']
+  Kóty výkresu    1 řádků: ['d1 — Celkový rozměr X: 120.00 mm']
+
+A) _refresh_all() – obnova okna beze změny modelu
+  Strom prvků     před 4 / po 4 řádků; staré objekty žijí 4/4; tytéž objekty v seznamu 4/4; signály modelu: reset 0×, vloženo 0, odebráno 0  → ŘÁDKY ZŮSTALY
+  NDT studie      před 3 / po 3 řádků; staré objekty žijí 3/3; tytéž objekty v seznamu 3/3; signály modelu: reset 0×, vloženo 0, odebráno 0  → ŘÁDKY ZŮSTALY
+  Měření          před 2 / po 2 řádků; staré objekty žijí 2/2; tytéž objekty v seznamu 2/2; signály modelu: reset 0×, vloženo 0, odebráno 0  → ŘÁDKY ZŮSTALY
+  Uložená měření  před 1 / po 1 řádků; staré objekty žijí 0/1; tytéž objekty v seznamu 0/1; signály modelu: reset 1×, vloženo 1, odebráno 0  → SMAZÁNO A NAPLNĚNO ZNOVU
+  Kóty výkresu    před 1 / po 1 řádků; staré objekty žijí 0/1; tytéž objekty v seznamu 0/1; signály modelu: reset 1×, vloženo 1, odebráno 0  → SMAZÁNO A NAPLNĚNO ZNOVU
+
+B) změna parametru H 40 → 41 v poli levé karty (Enter)
+  Strom prvků     před 4 / po 4 řádků; staré objekty žijí 4/4; tytéž objekty v seznamu 4/4; signály modelu: reset 0×, vloženo 0, odebráno 0  → ŘÁDKY ZŮSTALY
+  NDT studie      před 3 / po 3 řádků; staré objekty žijí 3/3; tytéž objekty v seznamu 3/3; signály modelu: reset 0×, vloženo 0, odebráno 0  → ŘÁDKY ZŮSTALY
+  Měření          před 2 / po 0 řádků; staré objekty žijí 0/2; tytéž objekty v seznamu 0/0; signály modelu: reset 1×, vloženo 0, odebráno 0  → SMAZÁNO A NAPLNĚNO ZNOVU
+  Uložená měření  před 1 / po 1 řádků; staré objekty žijí 0/1; tytéž objekty v seznamu 0/1; signály modelu: reset 1×, vloženo 1, odebráno 0  → SMAZÁNO A NAPLNĚNO ZNOVU
+  Kóty výkresu    před 1 / po 1 řádků; staré objekty žijí 0/1; tytéž objekty v seznamu 0/1; signály modelu: reset 1×, vloženo 1, odebráno 0  → SMAZÁNO A NAPLNĚNO ZNOVU
+     parametr H v modelu: 41 | Zpět k dispozici: True
+
+C) Zpět (akce okna)
+  Strom prvků     před 4 / po 4 řádků; staré objekty žijí 4/4; tytéž objekty v seznamu 4/4; signály modelu: reset 0×, vloženo 0, odebráno 0  → ŘÁDKY ZŮSTALY
+  NDT studie      před 3 / po 3 řádků; staré objekty žijí 3/3; tytéž objekty v seznamu 3/3; signály modelu: reset 0×, vloženo 0, odebráno 0  → ŘÁDKY ZŮSTALY
+  Měření          před 0 / po 0 řádků; staré objekty žijí 0/0; tytéž objekty v seznamu 0/0; signály modelu: reset 1×, vloženo 0, odebráno 0  → prázdný
+  Uložená měření  před 1 / po 1 řádků; staré objekty žijí 0/1; tytéž objekty v seznamu 0/1; signály modelu: reset 1×, vloženo 1, odebráno 0  → SMAZÁNO A NAPLNĚNO ZNOVU
+  Kóty výkresu    před 1 / po 1 řádků; staré objekty žijí 0/1; tytéž objekty v seznamu 0/1; signály modelu: reset 1×, vloženo 1, odebráno 0  → SMAZÁNO A NAPLNĚNO ZNOVU
+     parametr H v modelu: 40
+
+D) výběr jiné plochy ve 3D (hlášení prohlížeče)
+  Strom prvků     před 4 / po 4 řádků; staré objekty žijí 4/4; tytéž objekty v seznamu 4/4; signály modelu: reset 0×, vloženo 0, odebráno 0  → ŘÁDKY ZŮSTALY
+  NDT studie      před 3 / po 3 řádků; staré objekty žijí 3/3; tytéž objekty v seznamu 3/3; signály modelu: reset 0×, vloženo 0, odebráno 0  → ŘÁDKY ZŮSTALY
+  Měření          před 0 / po 2 řádků; staré objekty žijí 0/0; tytéž objekty v seznamu 0/2; signály modelu: reset 1×, vloženo 2, odebráno 0  → změna
+  Uložená měření  před 1 / po 1 řádků; staré objekty žijí 1/1; tytéž objekty v seznamu 1/1; signály modelu: reset 0×, vloženo 0, odebráno 0  → ŘÁDKY ZŮSTALY
+  Kóty výkresu    před 1 / po 1 řádků; staré objekty žijí 1/1; tytéž objekty v seznamu 1/1; signály modelu: reset 0×, vloženo 0, odebráno 0  → ŘÁDKY ZŮSTALY
+
+E) klik na jiný řádek stromu prvků
+  Strom prvků     před 4 / po 4 řádků; staré objekty žijí 4/4; tytéž objekty v seznamu 4/4; signály modelu: reset 0×, vloženo 0, odebráno 0  → ŘÁDKY ZŮSTALY
+  NDT studie      před 3 / po 3 řádků; staré objekty žijí 3/3; tytéž objekty v seznamu 3/3; signály modelu: reset 0×, vloženo 0, odebráno 0  → ŘÁDKY ZŮSTALY
+  Měření          před 2 / po 2 řádků; staré objekty žijí 0/2; tytéž objekty v seznamu 0/2; signály modelu: reset 1×, vloženo 2, odebráno 0  → SMAZÁNO A NAPLNĚNO ZNOVU
+  Uložená měření  před 1 / po 1 řádků; staré objekty žijí 1/1; tytéž objekty v seznamu 1/1; signály modelu: reset 0×, vloženo 0, odebráno 0  → ŘÁDKY ZŮSTALY
+  Kóty výkresu    před 1 / po 1 řádků; staré objekty žijí 1/1; tytéž objekty v seznamu 1/1; signály modelu: reset 0×, vloženo 0, odebráno 0  → ŘÁDKY ZŮSTALY
+
+F) přepnutí karty na Měření (bez změny modelu)
+  Strom prvků     před 4 / po 4 řádků; staré objekty žijí 4/4; tytéž objekty v seznamu 4/4; signály modelu: reset 0×, vloženo 0, odebráno 0  → ŘÁDKY ZŮSTALY
+  NDT studie      před 3 / po 3 řádků; staré objekty žijí 3/3; tytéž objekty v seznamu 3/3; signály modelu: reset 0×, vloženo 0, odebráno 0  → ŘÁDKY ZŮSTALY
+  Měření          před 2 / po 2 řádků; staré objekty žijí 2/2; tytéž objekty v seznamu 2/2; signály modelu: reset 0×, vloženo 0, odebráno 0  → ŘÁDKY ZŮSTALY
+  Uložená měření  před 1 / po 1 řádků; staré objekty žijí 1/1; tytéž objekty v seznamu 1/1; signály modelu: reset 0×, vloženo 0, odebráno 0  → ŘÁDKY ZŮSTALY
+  Kóty výkresu    před 1 / po 1 řádků; staré objekty žijí 1/1; tytéž objekty v seznamu 1/1; signály modelu: reset 0×, vloženo 0, odebráno 0  → ŘÁDKY ZŮSTALY
+exit 0

@@ -1,0 +1,24 @@
+=== 1) částečné selhání uprostřed set_parameters (rozhovor přes offline_client) ===
+PŘED: D = 165 | t = 18 | objem = 311092.5 | kroků Zpět: 0
+odpověď AI: Změna se nepovedla, model zůstal beze změny.
+události: [('tool', 'Nastavuji parametry: D = 200, t = tloustka_desky * 2'), ('result', '✕ Změna se nepřijala, model je beze změny: Parametr „t“: Ve výrazu „tloustka_desky * 2“ je neznámý parametr „tloustka_desky“.')]
+výsledek nástroje pro Claude: 'Změna se nepřijala, model je beze změny: Parametr „t“: Ve výrazu „tloustka_desky * 2“ je neznámý parametr „tloustka_desky“.'
+   is_error: True | obsahuje souhrn přepočtu: False
+PO:   D = 200 | t = 18 | objem = 491474.9 | přepočet ok: True | dirty: True | kroků Zpět: 1
+ZMĚNĚNÉ PARAMETRY navzdory „model je beze změny“: {'D': (165, 200)}
+assistant.seen má D = 200 | seen == aktuální model: True
+další dotaz – poslední zpráva uživatele: 'jaký je teď průměr D?'
+   obsahuje <model>: False
+   kde všude Claude v historii viděl D: "D": 165 → True | "D": 200 jako stav modelu → False
+PO ZPĚT: D = 165 | t = 18
+
+=== 2) pořadí v objektu rozhoduje ===
+nové parametry, a před b: is_error=True | Změna se nepřijala, model je beze změny: Parametr „a“: Ve výrazu „b + 1“ je neznámý parametr „b“. | parametry po: {}
+nové parametry, b před a: is_error=False | Parametry nastaveny. | parametry po: {'b': 5, 'a': 'b + 1'}
+prohození závislosti (x=10, y=x+1), x před y: is_error=True | Změna se nepřijala, model je beze změny: Parametry se odkazují samy na sebe v kruhu: x → y → x. | parametry po: {'x': 10, 'y': 'x + 1'}
+prohození závislosti (x=10, y=x+1), y před x: is_error=False | Parametry nastaveny. | parametry po: {'x': 'y + 1', 'y': 3}
+
+=== 3) neplatný název nového parametru jako druhý ===
+is_error: True | changed: False
+text pro Claude: 'Změna se nepřijala, model je beze změny: „2x“ nejde použít jako název parametru – použij písmena, číslice a _, na začátku písmeno (např. D, tloustka, roztec_der).'
+D po: 180 (před 165) | parametr 2x v modelu: False

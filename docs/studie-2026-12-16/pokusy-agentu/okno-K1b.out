@@ -1,0 +1,10 @@
+kóta v pořádku: d1 — Celkový rozměr X: 165.00 mm
+kóta po chybě modelu: d1 — ✕ Celkový rozměr X: Model není dokončený: prvek [sraz_obvod] Sražení „Sražení obvodu“ má chybu – Sražení 
+barva řádku nastavená oknem (ForegroundRole): #c0392b | delegát seznamu: QStyledItemDelegate
+vzhled light: seznam kót viditelný True, řádek ForegroundRole #c0392b; token err #b42318
+  vykresleno: podklad #ffffff  písmo #c0392b  kontrast 5.44 : 1
+  vybraný řádek: podklad #0a64d8  písmo #ffffff  kontrast 5.49 : 1
+vzhled dark: seznam kót viditelný True, řádek ForegroundRole #c0392b; token err #ffb0a6
+  vykresleno: podklad #3a3a3d  písmo #c0392b  kontrast 2.08 : 1
+  vybraný řádek: podklad #0a6ad8  písmo #ffffff  kontrast 5.16 : 1
+exit 0

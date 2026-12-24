@@ -1,0 +1,14 @@
+=== 1) Co zůstane po open() ===
+  deska 10: objem dílu 60000, objem řezu 30000; klíč mezipaměti řezu = (id dílu, rovina): True
+  po open(deska 20): nastavení řezu přežilo: True; mezipaměť řezu přežila: True; její klíč drží id starého dílu: True
+  starý díl je uvolněný (weakref mrtvý): True; nový díl má stejné id jako starý: False
+  session.section pro desku 20: objem řezu 60000 (správně 60000) → správně
+  po new_document(): nastavení řezu přežilo: True; mezipaměť řezu přežila: True
+=== 2) Skutečný zásah mezipaměti řezu při střídavém otevírání ===
+  stejná stavba, t 10 / 20 (synchronně): 200 otevření za 9.2 s → nový díl dostal id z klíče mezipaměti 0×, zastaralý řez vrácen 0×
+  různá stavba: deska 10 / příruba (synchronně): 100 otevření za 15.0 s → nový díl dostal id z klíče mezipaměti 0×, zastaralý řez vrácen 0×
+  stejná stavba, t 10 / 20 (s pomocným procesem jako okno): 60 otevření za 2.4 s → stejné id 0×, zastaralý řez vrácen 0×
+=== 3) Náhled objemového cíle NDT (klíč id(dílu), cíl, rovina) ===
+  parametry ukázky: {'A': 300, 'B': 100, 't': 12, 'c': 20, 'h': 2, 'k': 6, 'p': 1}
+  objem náhledu cíle podle souboru (čerstvě spočítaný): {'svar-b.json': None, 'svar-a.json': 14613.844}
+  80 otevření: stejné id 0×, zastaralý náhled cíle vrácen 0×

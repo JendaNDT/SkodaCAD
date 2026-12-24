@@ -1,0 +1,15 @@
+
+=== B) Upravit úsek plánu dráhy – OK s předvyplněným textem ===
+plán sestaven: úseků 3, edited=False, stav=ok; panel: „<span style="color: #1b7f3b;"><b>Plán platí.</b></span>“
+úsek 3 průchodu 1: uloženo start=(30.0, 40.0, 20.0) end=(30.0, -40.0, 20.0) (nejvíc desetinných míst: 1)
+  „Upravit úsek“ povoleno: True
+  dialog předvyplnil: „30; 40; 20 → 30; -40; 20“ → OK beze změny
+  po OK: start=(30.0, 40.0, 20.0) end=(30.0, -40.0, 20.0); souřadnice shodné=True
+  plán: edited False → True; záznam plánu shodný=False; nových kroků Zpět=1; neuloženo=True; stav=ok
+  panel: „<span style="color: #1b7f3b;"><b>Plán platí (ručně upravený).</b></span>“
+zadáno ručně „30,12345; 40; 20 → 30,12345; -40; 20“ → uloženo start=(30.12345, 40.0, 20.0) end=(30.12345, -40.0, 20.0)
+  znovu otevřeno, dialog předvyplnil „30,123; 40; 20 → 30,123; -40; 20“ → OK beze změny
+  po OK: start=(30.123, 40.0, 20.0) end=(30.123, -40.0, 20.0); souřadnice shodné=False; nových kroků Zpět=1
+hlášky oken: []
+
+chyby slotů: []

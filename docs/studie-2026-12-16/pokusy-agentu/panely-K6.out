@@ -1,0 +1,114 @@
+Neočekávaná chyba:
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/881969570313/scratchpad/pokusy/panely-K6.py", line 48, in <lambda>
+    helper.triggered.connect(lambda checked=False: method())  # uživatel to udělat nemůže
+                                                   ~~~~~~^^
+  File "/home/user/SkodaCAD/src/skodacad/gui/ndt_panel.py", line 2393, in start_plan
+    passes = self._plan_passes()
+  File "/home/user/SkodaCAD/src/skodacad/gui/ndt_panel.py", line 2175, in _plan_passes
+    return self.window.session.ndt_plan_passes(self.current_id(), source, rank)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/SkodaCAD/src/skodacad/session.py", line 4160, in ndt_plan_passes
+    raise DocumentError("Nejdřív přilož sondu studie na kontaktní plochu, nebo "
+                        "vyber variantu návrhu poloh.")
+skodacad.document.DocumentError: Nejdřív přilož sondu studie na kontaktní plochu, nebo vyber variantu návrhu poloh.
+
+[bez přiložené sondy, zdroj = přiložená sonda]
+  akce „Naplánovat dráhu“ povolená: False; odhad v panelu: „Nejdřív přilož sondu studie na kontaktní plochu, nebo vyber variantu návrhu poloh.“
+  po stisku akce: nic (žádná hláška)
+  přímé volání metody: ['critical: Neočekávaná chyba | DocumentError: Nejdřív přilož sondu studie na kontaktní plochu, nebo vyber variantu návrhu poloh.\n\nPodrobnosti jsou v souboru:\n/tmp/claude-0']
+Neočekávaná chyba:
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/881969570313/scratchpad/pokusy/panely-K6.py", line 48, in <lambda>
+    helper.triggered.connect(lambda checked=False: method())  # uživatel to udělat nemůže
+                                                   ~~~~~~^^
+  File "/home/user/SkodaCAD/src/skodacad/gui/ndt_panel.py", line 2393, in start_plan
+    passes = self._plan_passes()
+  File "/home/user/SkodaCAD/src/skodacad/gui/ndt_panel.py", line 2175, in _plan_passes
+    return self.window.session.ndt_plan_passes(self.current_id(), source, rank)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/SkodaCAD/src/skodacad/session.py", line 4172, in ndt_plan_passes
+    raise DocumentError("Nejdřív spusť návrh poloh sondy pro tuto studii.")
+skodacad.document.DocumentError: Nejdřív spusť návrh poloh sondy pro tuto studii.
+
+[sonda přiložená, zdroj = vybraná varianta návrhu poloh (návrh neproběhl)]
+  akce „Naplánovat dráhu“ povolená: False; odhad v panelu: „Nejdřív spusť návrh poloh sondy pro tuto studii.“
+  po stisku akce: nic (žádná hláška)
+  přímé volání metody: ['critical: Neočekávaná chyba | DocumentError: Nejdřív spusť návrh poloh sondy pro tuto studii.\n\nPodrobnosti jsou v souboru:\n/tmp/claude-0/s/881969570313/scratchpad/pokusy/']
+Neočekávaná chyba:
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/881969570313/scratchpad/pokusy/panely-K6.py", line 48, in <lambda>
+    helper.triggered.connect(lambda checked=False: method())  # uživatel to udělat nemůže
+                                                   ~~~~~~^^
+  File "/home/user/SkodaCAD/src/skodacad/gui/ndt_panel.py", line 2393, in start_plan
+    passes = self._plan_passes()
+  File "/home/user/SkodaCAD/src/skodacad/gui/ndt_panel.py", line 2175, in _plan_passes
+    return self.window.session.ndt_plan_passes(self.current_id(), source, rank)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/SkodaCAD/src/skodacad/session.py", line 4172, in ndt_plan_passes
+    raise DocumentError("Nejdřív spusť návrh poloh sondy pro tuto studii.")
+skodacad.document.DocumentError: Nejdřív spusť návrh poloh sondy pro tuto studii.
+
+[sonda přiložená, zdroj = kombinace návrhu poloh (návrh neproběhl)]
+  akce „Naplánovat dráhu“ povolená: False; odhad v panelu: „Nejdřív spusť návrh poloh sondy pro tuto studii.“
+  po stisku akce: nic (žádná hláška)
+  přímé volání metody: ['critical: Neočekávaná chyba | DocumentError: Nejdřív spusť návrh poloh sondy pro tuto studii.\n\nPodrobnosti jsou v souboru:\n/tmp/claude-0/s/881969570313/scratchpad/pokusy/']
+[sonda přiložená, zdroj = přiložená sonda] akce povolená: True → spouštím
+  plán sestaven: 3 úseků; stav ok; hlášky: []
+[platný plán] „Ověřit a spočítat“ povolená: True
+  po stisku: stav ok; hlášky: []
+[po změně parametru A 200 → 201 a potvrzení studie] stav plánu: stale; „Ověřit a spočítat“ povolená: True
+  po stisku: stav ok; hlášky: []
+Neočekávaná chyba:
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/881969570313/scratchpad/pokusy/panely-K6.py", line 48, in <lambda>
+    helper.triggered.connect(lambda checked=False: method())  # uživatel to udělat nemůže
+                                                   ~~~~~~^^
+  File "/home/user/SkodaCAD/src/skodacad/gui/ndt_panel.py", line 2403, in check_plan
+    confirm = session.ndt_plan_state(study_id)[0] == "stale"
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/home/user/SkodaCAD/src/skodacad/session.py", line 4105, in ndt_plan_state
+    plan = self.ndt_plan(study_id)
+  File "/home/user/SkodaCAD/src/skodacad/session.py", line 4054, in ndt_plan
+    data = self.ndt_study(study_id).get("plan")
+           ~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/home/user/SkodaCAD/src/skodacad/session.py", line 1814, in ndt_study
+    return copy.deepcopy(_studies(self._require())[self._study_index(study_id)])
+                                                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/home/user/SkodaCAD/src/skodacad/session.py", line 4639, in _study_index
+    raise DocumentError(f"NDT studie „{study_id}“ v modelu není.")
+skodacad.document.DocumentError: NDT studie „None“ v modelu není.
+
+[žádná vybraná studie]
+  akce „Ověřit a spočítat“ povolená: False; odhad v panelu: „Plán dráhy potřebuje platnou UT studii a přiloženou sondu na rovinné ploše (nebo návrh pol“
+  po stisku akce: nic (žádná hláška)
+  přímé volání metody: ['critical: Neočekávaná chyba | DocumentError: NDT studie „None“ v modelu není.\n\nPodrobnosti jsou v souboru:\n/tmp/claude-0/s/881969570313/scratchpad/pokusy/home/panely/K6/s']
+Model nejde otevřít: NDT studie „s1“: Plán dráhy, průchod 1, úsek 1: „start“ musí být tři čísla [x, y, z] v mm.
+[soubor s poškozeným plánem] otevřen: False; hlášky: ['warning: Model nejde otevřít | NDT studie „s1“: Plán dráhy, průchod 1, úsek 1: „start“ musí být tři čísla [x, y, z] v mm.']
+  otevřený model je dál: zebro.json
+Neočekávaná chyba:
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/881969570313/scratchpad/pokusy/panely-K6.py", line 136, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/claude-0/s/881969570313/scratchpad/pokusy/panely-K6.py", line 125, in main
+    panel.refresh()
+    ~~~~~~~~~~~~~^^
+  File "/home/user/SkodaCAD/src/skodacad/gui/ndt_panel.py", line 1102, in refresh
+    self._show_plan()
+    ~~~~~~~~~~~~~~~^^
+  File "/home/user/SkodaCAD/src/skodacad/gui/ndt_panel.py", line 2296, in _show_plan
+    self._show_plan_segments(record, result)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/user/SkodaCAD/src/skodacad/gui/ndt_panel.py", line 2328, in _show_plan_segments
+    length = sum((a - b) ** 2 for a, b in zip(segment["end"], segment["start"],
+             ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                              strict=True)) ** 0.5
+                                              ^^^^^^^^^^^^^
+  File "/home/user/SkodaCAD/src/skodacad/gui/ndt_panel.py", line 2328, in <genexpr>
+    length = sum((a - b) ** 2 for a, b in zip(segment["end"], segment["start"],
+                                          ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                              strict=True)) ** 0.5
+                                              ^^^^^^^^^^^^
+ValueError: zip() argument 2 is shorter than argument 1
+

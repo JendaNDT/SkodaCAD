@@ -1,0 +1,64 @@
+=== 1) pole a zrcadlení nad importem STEP (jádro: Document -> rebuild) ===
+REPEATABLE_FEATURES: ('extrude', 'revolve', 'sweep', 'loft', 'guided_loft', 'standard', 'hole', 'rib', 'boss', 'pattern', 'mirror')
+step_import v REPEATABLE_FEATURES: False
+jen import: ok=True | stavy: [('step1', 'ok')]
+     [step1] ok: Počet těles: 0 → 1.
+     objem 24000.000 mm³ | těles 1 | platné True | X 0.00…40.00, Y 0.00…30.00, Z 0.00…20.00
+verze uloženého modelu: 24
+import + pole 3 ks po 100 mm v X: ok=True | stavy: [('step1', 'ok'), ('pole', 'ok')]
+     [step1] ok: Počet těles: 0 → 1.
+     [pole] ok: Počet těles: 1 → 3.
+     objem 72000.000 mm³ | těles 3 | platné True | X 0.00…240.00, Y 0.00…30.00, Z 0.00…20.00
+import + pole dokola 4 ks: ok=True | stavy: [('step1', 'ok'), ('pole', 'ok')]
+     [step1] ok: Počet těles: 0 → 1.
+     [pole] ok: Počet těles: 1 → 4.
+     objem 96000.000 mm³ | těles 4 | platné True | X -140.00…40.00, Y -90.00…90.00, Z 0.00…20.00
+import + zrcadlení prvku podle YZ −30: ok=True | stavy: [('step1', 'ok'), ('zrcadlo', 'ok')]
+     [step1] ok: Počet těles: 0 → 1.
+     [zrcadlo] ok: Počet těles: 1 → 2.
+     objem 48000.000 mm³ | těles 2 | platné True | X -100.00…40.00, Y 0.00…30.00, Z 0.00…20.00
+
+=== 2) ModelSession a AI nástroj add_feature ===
+před: objem 24000.0
+AI add_feature: is_error: False | Prvek přidán s id „pole_importu“.
+   Přepočet: v pořádku
+   Prvky:
+     ✓ [step_import1] Import STEP „Importovaný díl“ – Počet těles: 0 → 1.
+     ✓ [pole_importu] Pole „Pole 1“ – v řadě, 2 ks – Počet těles: 1 → 2.
+   Díl: objem 48000.0 mm³, hmotnost 0.3768 kg (ocel), povrch 10400.0 mm², těles 2
+   Obalový kvádr: X 0.00…40.00, Y 0.00…110.00, Z 0.00…20.00 mm
+po AI kroku: ok=True | stavy: [('step_import1', 'ok'), ('pole_importu', 'ok')]
+     [step_import1] ok: Počet těles: 0 → 1.
+     [pole_importu] ok: Počet těles: 1 → 2.
+     objem 48000.000 mm³ | těles 2 | platné True | X 0.00…40.00, Y 0.00…110.00, Z 0.00…20.00
+po Zpět: prvky ['step_import1']
+výchozí nové pole z okna (schema.new_feature) – features: []
+session.add_feature('pattern') s výchozími hodnotami: ok=False | stavy: [('step_import1', 'ok'), ('pattern1', 'error')]
+     [step_import1] ok: Počet těles: 0 → 1.
+     [pattern1] error: Pole: vyber prvky, které se mají opakovat (např. díru nebo výřez) – „features“: ["dira1"].
+     objem 24000.000 mm³ | těles 1 | platné True | X 0.00…40.00, Y 0.00…30.00, Z 0.00…20.00
+
+=== 3) hláška u prvku, který opakovat nejde ===
+stav pole: error
+hláška: Pole: prvek „dno_zaobleni“ sám nepřidává ani neubírá materiál (skica, zaoblení, sražení, skořepina, přímá úprava plochy). Opakovat jde vysunutí, rotace, díry, pole a zrcadlení – zaoblení dej do stromu až za tento prvek.
+   hláška jmenuje „vysunutí“: True
+   hláška jmenuje „rotace“: True
+   hláška jmenuje „díry“: True
+   hláška jmenuje „pole“: True
+   hláška jmenuje „zrcadlení“: True
+   hláška jmenuje „tažení“: False
+   hláška jmenuje „přechod“: False
+   hláška jmenuje „normalizovan“: False
+   hláška jmenuje „žebr“: False
+   hláška jmenuje „sloupk“: False
+   hláška jmenuje „STEP“: False
+
+=== 4) co dalšího jde opakovat (pole 2 ks; přírůstek objemu) ===
+tažení (koleno.json) [koleno]: pole ok – Počet těles: 1 → 2. | objem 122007.29 → 244014.59 (× 2.0000) | těles 1 → 2 | platné True
+přechod (vysypka.json) [vysypka]: pole ok – Počet těles: 1 → 2. | objem 908807.48 → 1817614.96 (× 2.0000) | těles 1 → 2 | platné True
+řízený přechod (rizeny_prechod.json) [rizeny]: pole ok – Počet těles: 1 → 2. | objem 77760.00 → 155520.00 (× 2.0000) | těles 1 → 2 | platné True
+sloupek (blok 60 × 30 × 10 + sloupek Ø8 × 15) [sloupek]: pole ok – Počet těles: 1 → 1. | objem 18753.98 → 19507.96 (× 1.0402) | těles 1 → 1 | platné True
+   přírůstek polem 753.982 mm³, vzorec π·4²·15 = 753.982 mm³
+žebro (zebro_krabicka.json, pole „zebra“ 3 ks je už v ukázce): pole ok | objem 25487.50 → 28337.50 (přírůstek 2850.00)
+normalizovaný díl (kvádr + imbus M6 × 20) [sroub]: pole ok – Počet těles: 1 → 1. | objem 96406.29 → 96812.57 (× 1.0042) | těles 1 → 1 | platné True
+   hlava jednoho šroubu nad kvádrem 406.29 mm³, přírůstek polem 406.29 mm³

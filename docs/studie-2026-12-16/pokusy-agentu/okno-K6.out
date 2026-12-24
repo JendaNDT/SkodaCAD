@@ -1,0 +1,43 @@
+A) Díl bez výběru (examples/deska.json), okno 1440 × 900
+  po otevření                                                stav „✓ Spočítáno“ | text „Menší okno: strom otevřeš tlačítkem Model nebo F9.“ | bublina: PRÁZDNÁ
+  po _refresh_actions() (obnova dostupnosti příkazů)         stav „✓ Spočítáno“ | text „Menší okno: strom otevřeš tlačítkem Model nebo F9.“ | bublina: PRÁZDNÁ
+  po vymazání zprávy (statusBar.clearMessage)                stav „✓ Spočítáno“ | text „F1: zkratky a ovládání myší“ | bublina: nápověda k myši (HELP_HINT)
+  po zamčení a odemčení okna (set_assistant_busy)            stav „✓ Spočítáno“ | text „F1: zkratky a ovládání myší“ | bublina: PRÁZDNÁ
+  … a po následném after_assistant_change()                  stav „✓ Spočítáno“ | text „F1: zkratky a ovládání myší“ | bublina: nápověda k myši (HELP_HINT)
+  po skutečné odpovědi AI (offline, okno bylo zamčené: True) stav „✓ Spočítáno“ | text „F1: zkratky a ovládání myší“ | bublina: nápověda k myši (HELP_HINT)
+  po přepnutí vzhledu na tmavý                               stav „✓ Spočítáno“ | text „F1: zkratky a ovládání myší“ | bublina: PRÁZDNÁ
+  po přepnutí vzhledu zpět na světlý                         stav „✓ Spočítáno“ | text „F1: zkratky a ovládání myší“ | bublina: PRÁZDNÁ
+  po vymazání zprávy                                         stav „✓ Spočítáno“ | text „F1: zkratky a ovládání myší“ | bublina: PRÁZDNÁ
+  po zúžení okna na 960 × 600                                stav „✓ Spočítáno“ | text „F1: zkratky a ovládání myší“ | bublina: PRÁZDNÁ
+  po F9 (levá karta) v okně 960 × 600                        stav „✓ Spočítáno“ | text „F1: zkratky a ovládání myší“ | bublina: PRÁZDNÁ
+  po dalším F9                                               stav „✓ Spočítáno“ | text „F1: zkratky a ovládání myší“ | bublina: PRÁZDNÁ
+  po návratu na 1440 × 900                                   stav „✓ Spočítáno“ | text „F1: zkratky a ovládání myší“ | bublina: PRÁZDNÁ
+  po kliknutí na prvek ve stromu                             stav „✓ Spočítáno“ | text „Vybráno: Deska“ | bublina: nápověda k myši (HELP_HINT)
+
+B) UT sonda přiložená na desku (examples/ndt/deska.json), okno 1440 × 900
+  po výběru horní plochy (před přiložením)                   stav „✓ Spočítáno“ | text „Plocha – rovinná, obsah 20 000.00 mm², normála (0.00, 0.00, 1.00)  ·  pravým tlačítkem sk…“ | bublina: plný popis výběru
+  hned po place_probe(), před zpracováním událostí:          bublina: plný popis výběru
+     plný popis výběru: „Plocha – rovinná, obsah 20 000.00 mm², normála (0.00, 0.00, 1.00)  ·  pravým tlačítkem skica nebo díra na ploše, Ctrl+klik přidá další“
+     stavový řádek okna: vidět=False, nese zprávu=True
+  po zpracování událostí                                     stav „● Přiloženo“ | text „Paprsek s 1 odrazem · horní plocha“ | bublina: plný popis výběru
+  po _refresh_actions()                                      stav „● Přiloženo“ | text „Paprsek s 1 odrazem · horní plocha“ | bublina: PRÁZDNÁ
+  po novém kliknutí na tutéž plochu                          stav „● Přiloženo“ | text „Paprsek s 1 odrazem · horní plocha“ | bublina: plný popis výběru
+  po skutečné odpovědi AI (offline, zamčeno: True)           stav „● Přiloženo“ | text „Paprsek s 1 odrazem · horní plocha“ | bublina: plný popis výběru
+  po novém kliknutí na tutéž plochu                          stav „● Přiloženo“ | text „Paprsek s 1 odrazem · horní plocha“ | bublina: plný popis výběru
+  po přepnutí vzhledu na tmavý                               stav „● Přiloženo“ | text „Paprsek s 1 odrazem · horní plocha“ | bublina: PRÁZDNÁ
+  světlý vzhled + nové kliknutí na plochu                    stav „● Přiloženo“ | text „Paprsek s 1 odrazem · horní plocha“ | bublina: PRÁZDNÁ
+  po zúžení okna na 960 × 600                                stav „● Přiloženo“ | text „Paprsek s 1 odrazem · horní ploc…“ | bublina: jen zpráva pilulky (zkrácená „…“)
+  po návratu na 1440 × 900                                   stav „● Přiloženo“ | text „Paprsek s 1 odrazem · horní plocha“ | bublina: PRÁZDNÁ
+
+C) Totéž rovnou v malém okně 960 × 600 (levá karta + karta NDT)
+  po výběru horní plochy (před přiložením)                   stav „✓ Spočítáno“ | text „Plocha – rovinná, obsah 20 000…“ | bublina: plný popis výběru
+  hned po place_probe(), před zpracováním událostí:          bublina: plný popis výběru
+  po zpracování událostí (rozmístění karet)                  stav „● Přiloženo“ | text „Paprsek s 1 odrazem · horní ploc…“ | bublina: jen zpráva pilulky (zkrácená „…“)
+     bublina doslova: „Paprsek s 1 odrazem · horní plocha“
+     plný popis výběru: „Plocha – rovinná, obsah 20 000.00 mm², normála (0.00, 0.00, 1.00)  ·  pravým tlačítkem skica nebo díra na ploše, Ctrl+klik přidá další“
+     stavový řádek okna vidět: False
+
+D) Malé okno 960 × 600 jen s kartou NDT (výchozí rozložení malého okna)
+  hned po place_probe(), před zpracováním událostí:          bublina: plný popis výběru
+  po zpracování událostí (rozmístění karet)                  stav „● Přiloženo“ | text „Paprsek s 1 odrazem · horní ploc…“ | bublina: jen zpráva pilulky (zkrácená „…“)
+exit 0

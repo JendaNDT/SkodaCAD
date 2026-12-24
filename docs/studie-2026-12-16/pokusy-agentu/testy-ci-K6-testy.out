@@ -1,0 +1,3 @@
+načtený modul, má staré jméno, má nové jméno: /tmp/claude-0/s/881969570313/scratchpad/pokusy/testy-ci-K6-src/skodacad/worker.py False True 
+$ PYTHONPATH=<kopie> pytest -q tests/test_p82_profile.py tests/test_background.py::test_result_survives_transfer_between_processes
+návratový kód: 0 | 5 passed in 1.00s

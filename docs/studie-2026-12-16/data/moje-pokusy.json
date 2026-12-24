@@ -1,0 +1,61 @@
+{
+ "jadro-K2": {
+  "vysledek": "reprodukovano",
+  "vystup": "round(18.26, 1), sqrt(1, 2), sqrt(), min(), max(1) -> syrová TypeError; v okně dialog „Neočekávaná chyba – TypeError…“, skodacad build vypíše traceback (exit 1), ModelSession.open/set_parameter vyhodí TypeError; model zůstane beze změny. U hodnoty prvku stav „Neočekávaná chyba jádra (TypeError…)“."
+ },
+ "jadro-K6": {
+  "vysledek": "reprodukovano",
+  "vystup": "python -m skodacad.cli ai … -> NameError: name '_ai' is not defined (exit 1); příkaz skodacad ai funguje (bez klíče česká chyba, exit 2)."
+ },
+ "prvky-K3": {
+  "vysledek": "reprodukovano",
+  "vystup": "díra s diameter 0 nebo výrazem '5 - 5': stav ok, objem stejný jako bez průměru (24339.353) = použita tabulková hodnota; diameter -3 -> česká chyba."
+ },
+ "ndt-metody-K1": {
+  "vysledek": "reprodukovano",
+  "vystup": "deska 60×40×20 s thickness_map limit 5: zprava.html obsahuje „Celý díl má stěnu aspoň 5.00 mm – vyhovuje.“ (1×); s mezí 21 mm 0×; CSV a výpis CLI slovo neobsahují."
+ },
+ "ndt-metody-R1": {
+  "vysledek": "reprodukovano",
+  "vystup": "viz ndt-metody-K1"
+ },
+ "prvky-otevreny-lem": {
+  "vysledek": "nereprodukovano",
+  "vystup": "sloupek s vrškem přesně v rovině řezu: lem se podél něj nevytvořil (rozdíl objemu přesně 1250 mm³ = sloupek), 2 platná tělesa."
+ },
+ "prvky-otevreny-zavit": {
+  "vysledek": "neprukazne",
+  "vystup": "10 přepočtů dílu se 2 vymodelovanými závity M8 v jednom procesu: 5.43 -> 6.32 s (+16 %) při souběžné zátěži stroje; přeměřit v klidu."
+ },
+ "pytest-baseline": {
+  "id": "pytest-baseline",
+  "vysledek": "ok",
+  "vystup": "celá sada pytest -q: 3302 sebráno, 3300 passed, 2 skipped (oba jen macOS: tests/test_p85_memory_reader.py), 0 chyb, 1950 s (32:30) na zatíženém stroji; shodné s PR #144 (3300 + 2)."
+ },
+ "ndt-metody-R6-doplnek": {
+  "id": "ndt-metody-R6-doplnek",
+  "vysledek": "reprodukovano",
+  "vystup": "PlanOptions.for_plan(plan, row_step_mm=plan.row_step_mm/2) -> TypeError: PlanOptions() got multiple values for keyword argument 'row_step_mm' (plan.py:417-421 předává row_step_mm sama, design.py:1046 ji předává znovu). Důsledek (čtením): ověření polovičním krokem u UT návrhu s uloženým plánem vždy skončí 'Pořadí se nepodařilo ověřit polovičním krokem.' Testy mají u UT verify=False."
+ },
+ "prvky-zavit-drazka": {
+  "id": "prvky-zavit-drazka",
+  "vysledek": "reprodukovano (mechanismus i zpomalení)",
+  "vystup": "Uložený tvar drážky závitu v paměti (lru_cache threads.thread_groove) roste s každým přepočtem: 1 765 332 -> 2 118 354 -> ... +353 020 bajtů na přepočet (2x M8 skrz 20 mm), lineárně, 19 kol v řadě; s vymazáním paměti před přepočtem zůstává 1 765 332. Objem dílu stále 46272.3067 mm3. Pomocný proces okna se mezi přepočty znovu používá (worker.py:463-467, MAX_IDLE=2). PÁROVÉ MĚŘENÍ (zavit_par.py, 25 kol, čas procesoru, stejný proces: stará opakovaně použitá drážka × čerstvá): poměr stará/čerstvá v kolech 1–5 = 0,97; v posledních 5 kolech = 1,20 (kolo 25: 1,39); stará drážka 1. kolo 11,65 s, 25. kolo 17,69 s CPU; čerstvá průměr 12,94 s; uložená drážka narostla z 1,77 MB na 10,24 MB; objem dílu ve všech kolech 46272,3067 mm3 (správný). Závěr: přepočet dílu s vymodelovaným závitem se v dlouhém sezení postupně zpomaluje (zhruba o 1 % na přepočet) a roste paměť; výsledek geometrie je správný. Neprovedeno: delší běh se sledováním paměti procesu (zavit_starnuti.py je připravený, nespuštěný)."
+ },
+ "prohlizec-alt-kolecko": {
+  "vysledek": "reprodukovano (Linux/X11)",
+  "vystup": "Skutečné události X (XTest) do skutečného OccViewer pod Xvfb: kolečko bez Alt -> Qt doručí angleDelta (0,120), přiblížení funguje; Alt+kolečko -> Qt doručí AltModifier a angleDelta (120,0) (přehozeno na vodorovné), signál probe_rotated se nevyšle a nepřiblíží se nic; kolečko se zapnutým 'Jezdit sondou myší' bez Alt -> probe_rotated [15]; s Alt i v tomto režimu nic. viewer._wheel čte jen angleDelta().y() (viewer.py:2213, 2218). README:697,704 a docs/ndt/10-navrh-etapa-05.md:37 slibují Alt+kolečko. Windows: neověřeno zde; Qt Forum hlásí stejné přehození na Windows 10 (forum.qt.io/post/622669), Qt xcb/wayland to dělá úmyslně (bugs.kde.org 526317). Žádný test _wheel nevolá."
+ },
+ "selftest-doba-github": {
+  "vysledek": "ok",
+  "vystup": "Self-test staženého balíčku na 06de9f5: Windows 94 s (limit kroku 5 min), macOS 211 s (limit 8 min); Testy: Windows 23:11, macOS 15:44 (limit 35 min)."
+ },
+ "selftest-nahled-parametru": {
+  "vysledek": "reprodukovano (jen pod zátěží)",
+  "vystup": "Self-test okna v cloudu: běh č. 1 VÝSLEDEK: CHYBA (jediné ✕ „Náhled parametrů sestavy“, gui/app.py:4583 – pevné čekání QTest.qWait(150) před kontrolou dialog.viewer.ready), běh č. 2 OK (130 ✓, 0 ✕, 162 s). Samostatný pokus (nahled_harness.py) při zatížení 4 jader: původní kód 3/3 CHYBA, trpělivé čekání do 5 s 3/3 OK. Stejný vzor pevného čekání je i na app.py:3216 (pod zátěží nezkoušeno). Robustní vzor existuje na app.py:1035–1038 (smyčka s QDeadlineTimer)."
+ },
+ "zakladni-kontroly": {
+  "vysledek": "ok",
+  "vystup": "ruff check src tests: All checks passed. skodacad build examples/priruba.json --set D=200: 6 prvků ✓, 491 475 mm3 (ruční výpočet 491 474,9), 3,858 kg. skodacad build examples/krabicka_pro_tisk.json: 5 ✓, 2 tělesa, 32 281 mm3. Snímek okna out/okno.png v pořádku (behy/okno.png). GitHub pro 06de9f5: Windows aplikace, macOS aplikace i P8.5 rozpočty úspěšné; vydání nejnovejsi a nejnovejsi-mac míří na 06de9f5; větev main není chráněná (žádné povinné kontroly); žádné otevřené PR."
+ }
+}

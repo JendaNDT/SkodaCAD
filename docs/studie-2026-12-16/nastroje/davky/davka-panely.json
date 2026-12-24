@@ -1,0 +1,100 @@
+[
+ {
+  "id": "panely-R1",
+  "druh": "rozpor",
+  "oblast": "Pravá karta: editor prvku, panely NDT, průvodce, audit, konstrukční návrh, dialogy a panel AI",
+  "tvrzeni": "Krok průvodce se odvodí jen při výběru studie voláním `Wizard.update(key=…)`.",
+  "zdroj_tvrzeni": "CLAUDE.md:856 (Známé pasti – vzhled okna, P7.55)",
+  "skutecnost": "Třída `Wizard` metodu `update` nemá; stavy kroků nastavuje `set_states(states, key)`. Tentýž soubor to o 15 řádků níž říká sám (CLAUDE.md:871: metoda průvodce je `set_states`, ne `update`).",
+  "dukaz": "src/skodacad/gui/ndt_wizard.py:269; volání src/skodacad/gui/ndt_panel.py:1227, 1248, 1262, 1300; CLAUDE.md:871",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "panely-R2",
+  "druh": "rozpor",
+  "oblast": "Pravá karta: editor prvku, panely NDT, průvodce, audit, konstrukční návrh, dialogy a panel AI",
+  "tvrzeni": "P7.78–P7.80 a P7.81–P7.82 jsou „v PR“, rozložení pro tisk P6.19 je „v PR“ a P7.61 je „první krok dávky v draftu PR #134“; tabulka plánu nese „Stav k 5. 11. 2026“.",
+  "zdroj_tvrzeni": "CLAUDE.md:2136, 2135, 196, 2125",
+  "skutecnost": "Vše je sloučené v main: P7.78–P7.80 commit 68df322 (PR #139), P7.81–P7.82 spolu s P6.16 commit 69c9b5f (PR #142), P6.19 commit 06de9f5 (PR #144, současný HEAD), P7.61–P7.63 commit a52f73b (PR #134 – to o čtyři řádky níž říká i CLAUDE.md:200). Tabulka přitom popisuje práci až do 16. 11. Zda jsou vydání i ověřená, z repozitáře nepoznám.",
+  "dukaz": "git log --oneline -12 (06de9f5, 69c9b5f, 68df322, a52f73b); CLAUDE.md:200",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "panely-R3",
+  "druh": "rozpor",
+  "oblast": "Pravá karta: editor prvku, panely NDT, průvodce, audit, konstrukční návrh, dialogy a panel AI",
+  "tvrzeni": "Čísla v dialozích PT, MT a zón jsou text, „aby se nezaokrouhlila – nezměněné OK vrátí totéž nastavení“.",
+  "zdroj_tvrzeni": "docstringy src/skodacad/gui/pt_dialog.py:4–5, src/skodacad/gui/mt_dialog.py:4–5, src/skodacad/gui/zone_dialog.py:6–7; CLAUDE.md:699–700",
+  "skutecnost": "Pole se předvyplňují formátem `:g`, tedy na 6 platných číslic (1234.567 → „1234,57“, 0.1234567 → „0,123457“; ověřeno krátkým výpisem). Hodnota s více číslicemi (ruční úprava JSON, AI, příkazová řádka) se při OK beze změny zaokrouhlí, strážce rovnosti v session ji vyhodnotí jako změnu a vznikne krok Zpět. Bezztrátově (`repr`) formátuje jen dialog RT; cíl svaru používá `.10g`.",
+  "dukaz": "src/skodacad/gui/pt_dialog.py:40–41; src/skodacad/gui/mt_dialog.py:57–58; src/skodacad/gui/zone_dialog.py:33–34; src/skodacad/gui/rt_dialog.py:54–59; src/skodacad/gui/target_dialog.py:66–68; src/skodacad/session.py:2482",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "panely-R4",
+  "druh": "rozpor",
+  "oblast": "Pravá karta: editor prvku, panely NDT, průvodce, audit, konstrukční návrh, dialogy a panel AI",
+  "tvrzeni": "Dialog *Sonda…*: nezměněné OK vrátí totožný záznam (bez kroku Zpět).",
+  "zdroj_tvrzeni": "docstring src/skodacad/gui/probe_dialog.py:7–8; CLAUDE.md:703",
+  "skutecnost": "Platí jen pro neověřenou studii s uloženou sondou a hodnotami na 2 desetinná místa (frekvence a měnič na 1). Pole jsou `QDoubleSpinBox`, takže např. 2,25 MHz nejde zadat ani zachovat; studie bez klíče `device` (každá nová) dostane při OK zapsanou výchozí sondu; a `set_ndt_device` jde vždy přes `_edit_study(setup=True)`, které smaže `verified` – u ověřené studie tak OK beze změny zruší ověření a přidá krok Zpět. Vyvozeno čtením kódu, nespuštěno.",
+  "dukaz": "src/skodacad/gui/probe_dialog.py:98–103, 189–197; src/skodacad/gui/ndt_panel.py:2698–2700; src/skodacad/session.py:2031–2040, 4641–4653; src/skodacad/ndt/study.py:403–410, 431–436",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "panely-R5",
+  "druh": "rozpor",
+  "oblast": "Pravá karta: editor prvku, panely NDT, průvodce, audit, konstrukční návrh, dialogy a panel AI",
+  "tvrzeni": "`gui/viewer.py` je jediné místo GUI, které sahá na OCCT, a GUI nesmí modelovat přes build123d/OCCT – jen přes `ModelSession`.",
+  "zdroj_tvrzeni": "CLAUDE.md:719 (tabulka architektury) a pravidlo 8 (CLAUDE.md:743)",
+  "skutecnost": "Mimo viewer.py importuje build123d nebo OCP ještě `gui/app.py` (16 importů, všechny uvnitř `_run_self_test` a funkcí `_self_test_*` – zkušební scény, ne práce uživatele) a `gui/drawing_preview.py` (`GeomType`, jen čtení hran při kreslení náhledu výkresu). Žádný ze 14 modulů pravé karty je neimportuje a není v nich žádné přímé volání OCCT; pravidlo ale obchází `gui/design_panel.py`, který volá `rebuild()` jádra přímo a skládá si dočasnou `ModelSession` – přepočet varianty tak běží mimo session okna.",
+  "dukaz": "grep importů build123d/OCP v src/skodacad/gui: app.py:163, 164, 220, 1615, 1699, 1736, 2826, 2891, 2977, 2978, 3092, 3188, 3311, 3615, 3808, 3951; drawing_preview.py:4, 65–68; design_panel.py:49, 497, 530–531",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "panely-K1",
+  "druh": "riziko",
+  "oblast": "Pravá karta: editor prvku, panely NDT, průvodce, audit, konstrukční návrh, dialogy a panel AI",
+  "popis": "Náhled varianty konstrukčního návrhu přepočítává díl synchronně v hlavním vlákně a mimo `ModelSession`: `DesignPanel.preview()` je napojený na změnu výběru v tabulce a volá `rebuild()` jádra; `export()` to přes výběr řádků udělá pro každou variantu. U pomalého dílu okno stojí bez ukazatele a bez možnosti zastavit. Kresba mapy si skládá dočasnou `ModelSession()` a volá její soukromou `_rt_volume_drawing`; `start()` navíc volá `ndt_design_estimate` (plný přepočet kopie dílu) bez kurzoru čekání.",
+  "dukaz": "src/skodacad/gui/design_panel.py:49, 322, 455, 496–497, 530–541, 598–610; src/skodacad/session.py:3638–3643; src/skodacad/ndt/design.py:788–806",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "panely-K2",
+  "druh": "riziko",
+  "oblast": "Pravá karta: editor prvku, panely NDT, průvodce, audit, konstrukční návrh, dialogy a panel AI",
+  "popis": "OK beze změny v dialogu *Sonda…* a v editoru cílového objemu není u ověřené studie bez účinku: zápis jde vždy přes `_edit_study(setup=True)`, které smaže `verified`, takže zmizí odborné ověření, vznikne krok Zpět a model je neuložený. Strážce rovnosti mají jen PT/MT/RT, zóny a materiál UT. Vyvozeno čtením kódu, nespuštěno; stávající testy identity běží na neověřené studii.",
+  "dukaz": "src/skodacad/session.py:2040, 1896, 4650–4651 (proti 2482); src/skodacad/gui/ndt_panel.py:2698–2700, 1478–1480 (proti 2504, 2670); tests/test_gui.py:523, 2067",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "panely-K3",
+  "druh": "riziko",
+  "oblast": "Pravá karta: editor prvku, panely NDT, průvodce, audit, konstrukční návrh, dialogy a panel AI",
+  "popis": "Dialogy s čísly jako text nejsou jednotné a některé hodnotu tiše změní: PT, MT a zóny předvyplňují `:g` (6 platných číslic); úprava úseku plánu předvyplní body na 3 desetinná místa a OK u dosud neupraveného plánu vždy zapíše a označí ho jako ručně upravený; `DesignDialog` převede uložený rozsah `from/to/step` na výčet `values` (jiný JSON → krok Zpět a zahozené výsledky návrhu) a rozsah, který jádro přijme (např. 40:105:20), při OK odmítne.",
+  "dukaz": "src/skodacad/gui/pt_dialog.py:41; src/skodacad/gui/mt_dialog.py:58; src/skodacad/gui/zone_dialog.py:34; src/skodacad/gui/ndt_panel.py:2452–2464, 2779–2780; src/skodacad/gui/design_panel.py:79–82, 133–135, 233; src/skodacad/ndt/design.py:135, 150–151; src/skodacad/session.py:3634–3636, 4382",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "panely-K4",
+  "druh": "riziko",
+  "oblast": "Pravá karta: editor prvku, panely NDT, průvodce, audit, konstrukční návrh, dialogy a panel AI",
+  "popis": "Zavření okna během práce AI má slabá místa. `shutdown()` po `QApplication.processEvents()` sahá na `self._worker`, který mezitím mohl `_finished` (doručený signál `done`) nastavit na `None` → `AttributeError` uprostřed `closeEvent`; zbytek úklidu (časovač, zavření pomocných procesů) se pak přeskočí a vyskočí obecná „Neočekávaná chyba“. Čekání má limit 10 s a zrušení je jen kooperativní (mezi událostmi proudu), takže při zaseknuté síti se okno zavře s běžícím `QThread`. Dotaz na uložení navíc přichází dřív než zastavení AI. Vyvozeno čtením, nespuštěno.",
+  "dukaz": "src/skodacad/gui/assistant_panel.py:246–250, 307–313; src/skodacad/gui/main_window.py:3907–3920; src/skodacad/assistant.py:761–763; src/skodacad/gui/app.py:58–68",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "panely-K5",
+  "druh": "riziko",
+  "oblast": "Pravá karta: editor prvku, panely NDT, průvodce, audit, konstrukční návrh, dialogy a panel AI",
+  "popis": "Prohlížecí karta prvku je „jen pro čtení“ pouze příznaky widgetů; řetěz `editingFinished` → `_commit` → `changed` → `_feature_edited` → `update_feature` zůstává živý (test ho využívá programovým textem a ztrátou fokusu). `_commit` přitom není bez účinku u záznamu s výslovným `false`: nezaškrtnuté pole klíč odebere, vznikne změna a krok Zpět mimo náhled. Pokud Qt vyšle `editingFinished` i z pole jen pro čtení po Enteru (neověřeno), stačí k tomu kliknout do pole a stisknout Enter u prvku jako v ukázce promenne_zaobleni.json.",
+  "dukaz": "src/skodacad/gui/feature_editor.py:466, 486, 557, 846–847, 1064–1069; src/skodacad/gui/main_window.py:603, 2182–2196; tests/test_gui.py:3338–3365; examples/promenne_zaobleni.json:15",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "panely-K6",
+  "druh": "riziko",
+  "oblast": "Pravá karta: editor prvku, panely NDT, průvodce, audit, konstrukční návrh, dialogy a panel AI",
+  "popis": "Dvě akce plánu dráhy volají session mimo ochranu: `check_plan` čte `session.ndt_plan_state()` a `start_plan` volá `_plan_passes()` ještě před `_apply`, ačkoli obě volání umějí vyhodit `DocumentError` (tatáž volání panel jinde hlídá). Chyba pak skončí v obecné hlášce „Neočekávaná chyba“ místo české rady.",
+  "dukaz": "src/skodacad/gui/ndt_panel.py:2393, 2403 (proti 2186–2190 a 2266–2269); src/skodacad/session.py:4057–4060, 4157–4182; src/skodacad/gui/app.py:58–68",
+  "zavaznost": "nizka"
+ }
+]

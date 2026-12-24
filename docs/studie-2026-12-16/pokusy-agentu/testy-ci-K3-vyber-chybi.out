@@ -1,0 +1,6 @@
+$ K3_REZIM=chybi pytest -q -p no:cacheprovider -p testy_ci_k3_blok tests/test_expressions.py tests/test_command_search.py tests/test_assembly_gui.py tests/test_window_state.py tests/test_ndt_wizard.py
+návratový kód pytest: 2   (3.5 s)   celý výpis: /tmp/claude-0/s/881969570313/scratchpad/pokusy/testy-ci-K3-vyber-chybi.log
+   ERROR tests/test_command_search.py
+   !!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+   poslední řádek: 3 skipped, 1 error in 0.21s
+   spuštěné a úspěšné testy: 0

@@ -1,0 +1,51 @@
+=== 1) Document.from_dict -> rebuild ===
+kontrola (positions = [[0, 0]]): [('obrys', 'ok'), ('kvadr', 'ok'), ('dira', 'ok')]
+díra, positions = 5: from_dict přijal, rebuild VYHODIL TypeError: object of type 'int' has no len()
+     zásobník: features.py:1345 (describe) <- rebuild.py:115 (rebuild)
+normalizovaný díl, positions = 5: from_dict přijal, rebuild VYHODIL TypeError: object of type 'int' has no len()
+     zásobník: features.py:1379 (describe) <- rebuild.py:115 (rebuild)
+tažení, section = seznam: from_dict přijal, rebuild VYHODIL TypeError: unhashable type: 'list'
+     zásobník: features.py:1370 (describe) <- rebuild.py:115 (rebuild)
+
+=== 2) synchronní ModelSession ===
+PŘED: ok: True | objem: 47681.91 | prvky: ['obrys', 'kvadr', 'dira'] | kroků Zpět: 1
+replace_document VYHODIL TypeError: object of type 'int' has no len() | features.py:1345 (describe)
+PO:   dokument přijat (positions v modelu): 5 | dokument == původní: False | kroků Zpět: 2 | dirty: True
+PO:   result patří dokumentu: False | stavy ve výsledku: [('obrys', 'ok'), ('kvadr', 'ok'), ('dira', 'ok')]
+PO:   model_problem: Model nemá aktuálně spočítané těleso. Náhled patří předchozímu stavu. Přepočítej model znovu nebo vrať změnu pomocí Zpět.
+další session.rebuild() VYHODIL TypeError: object of type 'int' has no len()
+PO ZPĚT: ok: True | dokument == původní: True
+--- AI nástroje (ModelTools.run, bez sítě) ---
+update_feature: VYHODIL TypeError: object of type 'int' has no len() (nástroj nevrátil odpověď pro Claude) | dokument změněn: True
+replace_model: VYHODIL TypeError: object of type 'int' has no len() (nástroj nevrátil odpověď pro Claude) | dokument změněn: True
+add_feature: VYHODIL TypeError: object of type 'int' has no len() (nástroj nevrátil odpověď pro Claude) | dokument změněn: True
+po pokusech: ok: True | dokument == původní: True
+
+=== 3) příkazová řádka: skodacad build ===
+cli.main VYHODIL TypeError: object of type 'int' has no len() | features.py:1345 (describe)
+stdout: ''
+stderr: ''
+vznikla složka exportů: False
+--- otevření téhož souboru v ModelSession (bez pomocného procesu) ---
+session.open VYHODIL TypeError: object of type 'int' has no len() | features.py:1345 (describe)
+po otevření: dokument nastaven: True | result: None | cesta: jadro-K4-dira.json
+model_problem: Model zatím není spočítaný – nejdřív jej přepočítej.
+
+=== 4) kontrola: describe obalený jen v paměti tohoto pokusu ===
+díra, positions = 5: [('obrys', 'ok'), ('kvadr', 'ok'), ('dira', 'error')]
+     chyba prvku: Díra potřebuje aspoň jednu polohu v „positions“, např. [[0, 0]].
+normalizovaný díl, positions = 5: [('obrys', 'ok'), ('kvadr', 'ok'), ('sroub', 'error')]
+     chyba prvku: Normalizovaný díl potřebuje aspoň jednu polohu v „positions“, např. [[0, 0]].
+tažení, section = seznam: [('obrys', 'ok'), ('kvadr', 'ok'), ('tyc', 'error')]
+     chyba prvku: ocelový profil – tyč: velikost „['IPE 100']“ v tabulce není (jsou: IPE 80, IPE 100, IPE 120, IPE 140, IPE 160, IPE 180, IPE 200, IPE 220 …).
+
+=== 5) přepočet na pozadí (pomocný proces, jako v okně) ===
+PŘED: ok: True | failure: ''
+dokončeno: True za 0.0 s | failure: "Neočekávaná chyba přepočtu (TypeError: object of type 'int' has no len())."
+stavy ve výsledku (patří předchozímu modelu?): [('obrys', 'ok'), ('kvadr', 'ok'), ('dira', 'ok')] | result patří dokumentu: False
+model_problem: Model nemá aktuálně spočítané těleso. Náhled patří předchozímu stavu. Přepočítej model znovu nebo vrať změnu pomocí Zpět.
+
+=== 6) celý rozhovor s AI (offline_client, žádná síť) ===
+assistant.ask VYHODIL TypeError: object of type 'int' has no len() | features.py:1345 (describe)
+poslední zpráva historie: role assistant | bloky: ['text', 'tool_use'] | následuje tool_result: False
+model po pokusu: prvky ['obrys', 'kvadr', 'dira', 'dira2'] | positions nové díry: 5 | dokument == původní: False

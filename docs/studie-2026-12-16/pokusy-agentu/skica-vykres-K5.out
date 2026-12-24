@@ -1,0 +1,46 @@
+=== Část 1: kóta bodu od čáry smrsklé do bodu (jádro) ===
+1a kontrola – kóta A–h před smrsknutím: prošlo -> [{'type': 'distance', 'point': 'A', 'segment': 'h', 'value': 6.7}]
+1b řešič po vazbách vodorovně + svisle na čáře h: ok=True, zbývá určit 8, zpráva=''
+   body čáry h: P=[20.0, 13.0]  Q=[20.0, 13.0]
+1c kóta A–h po smrsknutí (constraints_for): VÝJIMKA ZeroDivisionError: float division by zero  [profile_edit.py:375 measure]
+1d kóta h–A (obrácené pořadí výběru): VÝJIMKA ZeroDivisionError: float division by zero  [profile_edit.py:375 measure]
+1e kontrola – délka smrsklé čáry h: prošlo -> [{'type': 'length', 'segment': 'h', 'value': 0}]
+=== Část 2: odkaz zapsaný jako seznam (ručně upravený soubor) ===
+2a kontrola – správný obrys přes solve_profile: prošlo -> ProfileSolution(points={'A': (0.0, 0.0), 'B': (40.0, 0.0), 'C': (40.0, 30.0), 'D': (0.0, 30.0)}, dof=5, message='', failed=[], radii={}, warning='')
+   ok=True, zpráva=''
+2b vazba vodorovně: "segment": ["s1"] -> solve_profile: VÝJIMKA TypeError: unhashable type: 'list'  [solver.py:232 <genexpr>]
+   načtení souboru: přijato; přepočet ok=False; stavy: [('s', 'error', "Neočekávaná chyba jádra (TypeError: unhashable type: 'list')."), ('e', 'skipped', 'přeskočeno kvůli chybě v předchozím prvku')]
+2c čára s1: "start": ["A"] -> solve_profile: VÝJIMKA TypeError: unhashable type: 'list'  [solver.py:153 _segments]
+   načtení souboru: přijato; přepočet ok=False; stavy: [('s', 'error', "Neočekávaná chyba jádra (TypeError: unhashable type: 'list')."), ('e', 'skipped', 'přeskočeno kvůli chybě v předchozím prvku')]
+2d vazba bod na bodě: "point": {"bod": "A"} -> solve_profile: VÝJIMKA TypeError: unhashable type: 'dict'  [solver.py:232 <genexpr>]
+   načtení souboru: přijato; přepočet ok=False; stavy: [('s', 'error', "Neočekávaná chyba jádra (TypeError: unhashable type: 'dict')."), ('e', 'skipped', 'přeskočeno kvůli chybě v předchozím prvku')]
+2e vazba vodorovně: "points": [["A"], "B"] -> solve_profile: VÝJIMKA TypeError: unhashable type: 'list'  [solver.py:232 <genexpr>]
+   načtení souboru: přijato; přepočet ok=False; stavy: [('s', 'error', "Neočekávaná chyba jádra (TypeError: unhashable type: 'list')."), ('e', 'skipped', 'přeskočeno kvůli chybě v předchozím prvku')]
+2f kontrola – odkaz na neexistující čáru (text) -> solve_profile: prošlo -> ProfileSolution(points={}, dof=-1, message='vazba 2 (vodorovně neni): „neni“ není úsečka obrysu.', failed=[1], radii={}, warning='')
+   ok=False, zpráva='vazba 2 (vodorovně neni): „neni“ není úsečka obrysu.'
+   načtení souboru: přijato; přepočet ok=False; stavy: [('s', 'error', 'Obrys: vazba 2 (vodorovně neni): „neni“ není úsečka obrysu.'), ('e', 'skipped', 'přeskočeno kvůli chybě v předchozím prvku')]
+=== Část 3: okno skicáře (offscreen) ===
+This plugin does not support propagateSizeHints()
+3a po otevření: Zbývá určit 10 rozměrů – přidej vazby nebo kóty (modrý obrys jde ještě posunout tažením bodu).
+3b kontrola – Kóta… pro A + h před smrsknutím: dotaz na hodnotu ['6.7'], vazeb 2, okna []
+3c po vazbách vodorovně + svisle na čáře h: Zbývá určit 8 rozměrů – přidej vazby nebo kóty (modrý obrys jde ještě posunout tažením bodu).  Čára h má nulovou délku – vazby ji smrskly do bodu (třeba vodorovně i svisle zároveň). Vrať to tlačítkem Zpět.
+   body čáry h: P=[20.0, 13.0]  Q=[20.0, 13.0]
+Neočekávaná chyba:
+Traceback (most recent call last):
+  File "/home/user/SkodaCAD/src/skodacad/gui/sketcher.py", line 446, in <lambda>
+    action.triggered.connect(lambda _checked=False: slot())  # bez „checked“ (viz CLAUDE.md)
+                                                    ~~~~^^
+  File "/home/user/SkodaCAD/src/skodacad/gui/sketcher.py", line 680, in add_dimension
+    [constraint] = edit.constraints_for(self.profile, "dimension", self.selection)
+                   ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/SkodaCAD/src/skodacad/profile_edit.py", line 333, in constraints_for
+    constraint["value"] = measure(profile, constraint)
+                          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/SkodaCAD/src/skodacad/profile_edit.py", line 375, in measure
+    value = abs((bx - ax) * (ay - py) - (ax - px) * (by - ay)) / math.dist((ax, ay), (bx, by))
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ZeroDivisionError: float division by zero
+
+3d tlačítko Kóta… pro bod A + smrsklou čáru h: dotaz na hodnotu []; vazeb před/po 3/3
+   zobrazená okna: [('critical', 'Neočekávaná chyba', 'ZeroDivisionError: float division by zero\n\nPodrobnosti jsou v souboru:\n/tmp/claude-0/s/881969570313/scratchpad/pokusy/home/skodacad-K5.log')]
+   stav skicáře: Zbývá určit 8 rozměrů – přidej vazby nebo kóty (modrý obrys jde ještě posunout tažením bodu).  Čára h má nulovou délku – vazby ji smrskly do bodu (třeba vodorovně i svisle zároveň). Vrať to tlačítkem 

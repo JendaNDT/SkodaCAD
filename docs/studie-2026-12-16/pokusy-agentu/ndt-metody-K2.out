@@ -1,0 +1,61 @@
+díl: True studie: [('s1', 'ok')]
+celý běh: 27.2 s
+--- 1) dokončený běh
+failure: ''
+complete: True
+indexy variant v result.variants: [0, 1, 2]
+verify u variant: [('Původní', True), ('V1', True), ('V2', True)]
+zdvojené indexy: žádné
+řádky tabulky (ranked): [('Původní', 'přístupné 100,00 %, omezené 0,00 %'), ('V1', 'přístupné 100,00 %, omezené 0,00 %'), ('V2', 'přístupné 100,00 %, omezené 0,00 %')]
+souhrn, část Varianty:
+    Původní (A = 60): prošla; dobrý stav 100,00 % 2400 mm², omezeně 0,00 %, oblast 2400 mm², ověřeno polovičním krokem přístupné 100,00 %, omezené 0,00 %,
+    V1 (A: 60 → 70): prošla (informativní – bez zadaných podmínek); dobrý stav 100,00 % 2800 mm², omezeně 0,00 %, proti původnímu 0,00 p. b., oblast 2800 
+    V2 (A: 60 → 80): prošla (informativní – bez zadaných podmínek); dobrý stav 100,00 % 3200 mm², omezeně 0,00 %, proti původnímu 0,00 p. b., oblast 3200 
+CSV řádky variant: ['Původní', 'V1', 'V2']
+
+čekání na 1. zprávu ověření: True, zpráv design_variant: 4, progress: 'varianta 2 z 3 – ověření V1 polovičním krokem', 9.5 s
+cancel(): True
+--- 2a) zastaveno po 1. zprávě ověření
+failure: 'Výpočet konstrukčních návrhů byl zastaven.'
+complete: False
+indexy variant v result.variants: [0, 1, 2, 0]
+verify u variant: [('Původní', False), ('V1', False), ('V2', False), ('Původní', True)]
+zdvojené indexy: {0: 2}
+řádky tabulky (ranked): [('Původní', '-'), ('V1', '-'), ('V2', '-')]
+souhrn, část Varianty:
+    Původní (A = 60): prošla; dobrý stav 100,00 % 2400 mm², omezeně 0,00 %, oblast 2400 mm², objem 24000 mm³ (0,0 %)
+    V1 (A: 60 → 70): prošla (informativní – bez zadaných podmínek); dobrý stav 100,00 % 2800 mm², omezeně 0,00 %, proti původnímu 0,00 p. b., oblast 2800 
+    V2 (A: 60 → 80): prošla (informativní – bez zadaných podmínek); dobrý stav 100,00 % 3200 mm², omezeně 0,00 %, proti původnímu 0,00 p. b., oblast 3200 
+CSV řádky variant: ['Původní', 'V1', 'V2']
+
+čekání na 2. zprávu ověření: True, zpráv design_variant: 5, progress: 'varianta 3 z 3 – ověření V2 polovičním krokem', 17.6 s
+cancel(): True
+--- 2b) zastaveno po 2. zprávě ověření
+failure: 'Výpočet konstrukčních návrhů byl zastaven.'
+complete: False
+indexy variant v result.variants: [0, 1, 2, 0, 1]
+verify u variant: [('Původní', False), ('V1', False), ('V2', False), ('Původní', True), ('V1', True)]
+zdvojené indexy: {0: 2, 1: 2}
+řádky tabulky (ranked): [('Původní', '-'), ('V1', '-'), ('V1', 'přístupné 100,00 %, omezené 0,00 %'), ('V2', '-')]
+souhrn, část Varianty:
+    Původní (A = 60): prošla; dobrý stav 100,00 % 2400 mm², omezeně 0,00 %, oblast 2400 mm², objem 24000 mm³ (0,0 %)
+    V1 (A: 60 → 70): prošla (informativní – bez zadaných podmínek); dobrý stav 100,00 % 2800 mm², omezeně 0,00 %, proti původnímu 0,00 p. b., oblast 2800 
+    V1 (A: 60 → 70): prošla (informativní – bez zadaných podmínek); dobrý stav 100,00 % 2800 mm², omezeně 0,00 %, proti původnímu 0,00 p. b., oblast 2800 
+    V2 (A: 60 → 80): prošla (informativní – bez zadaných podmínek); dobrý stav 100,00 % 3200 mm², omezeně 0,00 %, proti původnímu 0,00 p. b., oblast 3200 
+CSV řádky variant: ['Původní', 'V1', 'V1', 'V2']
+
+čekání na 2. zprávu ověření: True, 18.7 s
+ukončuji vlastní pomocný proces pid 18381
+--- 3) pád pomocného procesu po 2. zprávě ověření
+failure: 'Pomocný proces přepočtu spadl (kód -9). Zkus poslední změnu vrátit tlačítkem Zpět.'
+complete: False
+indexy variant v result.variants: [0, 1, 2, 0, 1]
+verify u variant: [('Původní', False), ('V1', False), ('V2', False), ('Původní', True), ('V1', True)]
+zdvojené indexy: {0: 2, 1: 2}
+řádky tabulky (ranked): [('Původní', '-'), ('V1', '-'), ('V1', 'přístupné 100,00 %, omezené 0,00 %'), ('V2', '-')]
+souhrn, část Varianty:
+    Původní (A = 60): prošla; dobrý stav 100,00 % 2400 mm², omezeně 0,00 %, oblast 2400 mm², objem 24000 mm³ (0,0 %)
+    V1 (A: 60 → 70): prošla (informativní – bez zadaných podmínek); dobrý stav 100,00 % 2800 mm², omezeně 0,00 %, proti původnímu 0,00 p. b., oblast 2800 
+    V1 (A: 60 → 70): prošla (informativní – bez zadaných podmínek); dobrý stav 100,00 % 2800 mm², omezeně 0,00 %, proti původnímu 0,00 p. b., oblast 2800 
+    V2 (A: 60 → 80): prošla (informativní – bez zadaných podmínek); dobrý stav 100,00 % 3200 mm², omezeně 0,00 %, proti původnímu 0,00 p. b., oblast 3200 
+CSV řádky variant: ['Původní', 'V1', 'V1', 'V2']

@@ -1,0 +1,23 @@
+SIZES ve skriptu: ((960, 600), (1024, 700), (1280, 800), (1440, 900), (1920, 1080)) → pro pokus: ((960, 600),) | varianta: beze změny
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+✓ (960, 600) 2a-model 
+✓ (960, 600) 3a-nahled-prvku 
+✓ (960, 600) 3b-mereni 
+✓ (960, 600) 3c-rez 
+! (960, 600) 2c-ndt-pruvodce ndt_dock: posuvník (obsah 712 px, karta 500 px)
+! (960, 600) 3d-ndt-pokryti ndt_dock: posuvník (obsah 845 px, karta 500 px)
+✓ (960, 600) 2d-skicar 
+volání Workspace.reset() – (šířka, výška okna, levá karta skrytá):
+   (960, 600, True) × 4
+   (1280, 764, False) × 1
+VELIKOST 960x600
+  2a-model          levá karta NE   volno pro 3D  642 px  karty: command_palette, editor_dock, status_pill_card, view_switcher_card
+  3a-nahled-prvku   levá karta NE   volno pro 3D  642 px  karty: command_palette, editor_dock, status_pill_card, view_switcher_card
+  3b-mereni         levá karta NE   volno pro 3D  642 px  karty: command_palette, measure_dock, status_pill_card, view_switcher_card
+  3c-rez            levá karta NE   volno pro 3D  642 px  karty: command_palette, section_dock, status_pill_card, view_switcher_card
+  2c-ndt-pruvodce   levá karta NE   volno pro 3D  626 px  karty: command_palette, ndt_dock, status_pill_card, view_switcher_card
+      ! ndt_dock: posuvník (obsah 712 px, karta 500 px)
+  3d-ndt-pokryti    levá karta NE   volno pro 3D  626 px  karty: command_palette, ndt_dock, status_pill_card, view_switcher_card
+      ! ndt_dock: posuvník (obsah 845 px, karta 500 px)
+  2d-skicar         levá karta NE   volno pro 3D  642 px  karty: editor_dock, sketch_palette_card, sketch_view_card, status_pill_card
+exit 0

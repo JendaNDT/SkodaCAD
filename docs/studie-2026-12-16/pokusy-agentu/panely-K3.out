@@ -1,0 +1,33 @@
+
+=== A) čísla předvyplněná na 6 platných číslic (PT, MT, zóny) ===
+PtDialog: uloženo tool_mm=5.159375 → pole „5,15937“ → settings().tool_mm=5.15937; shodné=False
+MtDialog: uloženo spacing_mm=100.0625 → pole „100,062“ → settings().spacing_mm=100.062; shodné=False
+ZoneDialog: uloženo [12.3456789, -5.0, 40.0] / [1234.5678, 5.0, 45.0] → zones()=[12.3457, -5, 40] / [1234.57, 5, 45]; shodné=False
+KONTROLA běžná hodnota 12.5: True | zóna s běžnými čísly: True
+OKNO Nastavení PT… (studie s2), jen OK: dialog=[('PtDialog', True)]; hodnota 5.159375 → 5.15937; nových kroků Zpět=1; neuloženo=True
+OKNO Nastavení MT… (studie s3), jen OK: dialog=[('MtDialog', True)]; hodnota 100.0625 → 100.062; nových kroků Zpět=1; neuloženo=True
+OKNO Zakázané zóny… (studie s1), jen OK: dialog=[('ZoneDialog', True)]; hodnota 1234.5678 → 1234.57; nových kroků Zpět=1; neuloženo=True
+hlášky oken: []
+
+=== B) Upravit úsek plánu dráhy – OK s předvyplněným textem ===
+plán sestaven: úseků 3, edited=False, stav=ok; panel: „<span style="color: #1b7f3b;"><b>Plán platí.</b></span>“
+úsek 3 průchodu 1: uloženo start=(30.0, 40.0, 20.0) end=(30.0, -40.0, 20.0) (nejvíc desetinných míst: 1)
+  „Upravit úsek“ povoleno: True
+  dialog předvyplnil: „30; 40; 20 → 30; -40; 20“ → OK beze změny
+  po OK: start=(30.0, 40.0, 20.0) end=(30.0, -40.0, 20.0); souřadnice shodné=True
+  plán: edited False → True; záznam plánu shodný=False; nových kroků Zpět=1; neuloženo=True; stav=ok
+  panel: „<span style="color: #1b7f3b;"><b>Plán platí (ručně upravený).</b></span>“
+hlášky oken: []
+
+=== C) Zadání konstrukčního návrhu – rozsah from/to/step ===
+uložené zadání (jádro přijalo rozsah): [{'name': 'B', 'from': 100, 'to': 120, 'step': 10}] → hodnoty [100.0, 110.0, 120.0]
+výsledky návrhu spočítané: 3 variant; v tabulce 3 řádků; neuloženo=False
+dialog předvyplnil pole hodnot: „100:120:10“; design().to_dict()['parameters']=[{'name': 'B', 'values': [100.0, 110.0, 120.0]}]; shodné s uloženým=False
+OKNO Zadat návrh…, jen OK: dialog=[('DesignDialog', True)]; uložené parametry teď [{'name': 'B', 'values': [100.0, 110.0, 120.0]}]; nových kroků Zpět=1; neuloženo=True; výsledky návrhu zahozeny=True; řádků tabulky 0
+jádro: Design.from_dict(100:125:10) → hodnoty [100.0, 110.0, 120.0]
+OKNO Zadat návrh… nad uloženým 100:125:10, jen OK: dialog=[('DesignDialog', False)] (False = OK odmítnuto, dialog zůstal otevřený); nových kroků Zpět=0
+  pole hodnot: „100:125:10“
+  dialog po OK přijat: False
+hlášky oken: ['warning: Neplatné zadání | Konec rozsahu musí odpovídat kroku, nejvýš 24 intervalů.', 'warning: Neplatné zadání | Konec rozsahu musí odpovídat kroku, nejvýš 24 intervalů.']
+
+chyby slotů: []

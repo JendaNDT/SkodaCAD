@@ -1,0 +1,12 @@
+A0 otevření: 4.15 s, volání rebuild: 1, ok=True, objem=12662.38 mm3, mapa zapnutá=False
+   uložené měření: [('m1', 'Tloušťka desky: 8.00 mm')]
+A1 popisové pole (jen výkres): 2.18 s | plných přepočtů jádra: 1 | otisk geometrie stejný: True | nový výsledek: True | nové těleso: True | objem 12662.38 -> 12662.38
+A2 stejné popisové pole znovu (žádná změna): 0.00 s | plných přepočtů jádra: 0 | otisk geometrie stejný: True | nový výsledek: False | nové těleso: False | objem 12662.38 -> 12662.38
+A3 nová kóta celkového rozměru X: 2.07 s | plných přepočtů jádra: 1 | otisk geometrie stejný: True | nový výsledek: True | nové těleso: True | objem 12662.38 -> 12662.38
+A4 posun kóty d1 (umístění): 2.46 s | plných přepočtů jádra: 1 | otisk geometrie stejný: True | nový výsledek: True | nové těleso: True | objem 12662.38 -> 12662.38
+A5 odchylky kóty d1: 2.32 s | plných přepočtů jádra: 1 | otisk geometrie stejný: True | nový výsledek: True | nové těleso: True | objem 12662.38 -> 12662.38
+A6 list A3 a měřítko 2:1: 2.06 s | plných přepočtů jádra: 1 | otisk geometrie stejný: True | nový výsledek: True | nové těleso: True | objem 12662.38 -> 12662.38
+A7 přejmenování uloženého měření: 2.14 s | plných přepočtů jádra: 1 | otisk geometrie stejný: True | nový výsledek: True | nové těleso: True | objem 12662.38 -> 12662.38
+A8 mez mapy tloušťky 4 mm (mapa vypnutá): 2.62 s | plných přepočtů jádra: 1 | otisk geometrie stejný: True | nový výsledek: True | nové těleso: True | objem 12662.38 -> 12662.38
+A9 kontrola – změna geometrie (deska 8 -> 9 mm): 4.65 s | plných přepočtů jádra: 1 | otisk geometrie stejný: False | nový výsledek: True | nové těleso: True | objem 12662.38 -> 14245.18
+   celkem volání jádra rebuild: 9; doby: 4.15, 2.18, 2.06, 2.46, 2.32, 2.06, 2.14, 2.62, 4.65 s

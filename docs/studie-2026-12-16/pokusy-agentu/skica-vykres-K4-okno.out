@@ -1,0 +1,16 @@
+model otevřen a přepočítán za 6.32 s; ok=True
+kóta d1 přidána, přepočet 3.79 s
+seznam kót v klidu: ['d1 — Celkový rozměr X: 40.00 mm']
+Náhled výkresu nelze vytvořit: Pohled má příliš mnoho hran pro bezpečné zpracování.
+kontrola – náhled v klidu: otevřen 0x, okna s chybou: [('warning', 'Náhled výkresu nelze vytvořit', 'Pohled má příliš mnoho hran pro bezpečné zpracování.')]
+POPISOVÉ POLE uloženo za 0.189 s; session.computing=True; popisové pole v modelu: {'number': 'V-001', 'revision': '', 'author': 'Autor', 'date': ''}
+   seznam kót hned po uložení: ['d1 — ⏳ Celkový rozměr X']
+   stavový řádek: 'Levé tlačítko: otáčení  ·  Prostřední/pravé nebo Shift+levé: posun  ·  Kolečko: zoom  ·  Klik: výběr plochy/hrany (Ctrl+klik: další)  ·  Pravý klik: co s výběrem  ·  Dvojklik: celý díl  ·  F1: všechny zkratky'
+Náhled výkresu nelze vytvořit: Model se ještě přepočítává – náhled výkresu půjde, až bude hotovo (nebo přepočet zastav).
+   NÁHLED hned poté: otevřen 0x; okna: [('warning', 'Náhled výkresu nelze vytvořit', 'Model se ještě přepočítává – náhled výkresu půjde, až bude hotovo (nebo přepočet zastav).')]
+Výkres nelze vyvézt: Model se ještě přepočítává – export výkresu půjde, až bude hotovo (nebo přepočet zastav).
+   EXPORT hned poté: okna: [('warning', 'Výkres nelze vyvézt', 'Model se ještě přepočítává – export výkresu půjde, až bude hotovo (nebo přepočet zastav).')]
+   přepočet po změně popisového pole trval ještě 3.27 s (celkem 3.46 s od uložení); otisk geometrie stejný: True
+   seznam kót po doběhnutí: ['d1 — Celkový rozměr X: 40.00 mm']
+Náhled výkresu nelze vytvořit: Pohled má příliš mnoho hran pro bezpečné zpracování.
+   náhled po doběhnutí: otevřen 0x; okna: [('warning', 'Náhled výkresu nelze vytvořit', 'Pohled má příliš mnoho hran pro bezpečné zpracování.')]

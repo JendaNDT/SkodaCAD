@@ -1,0 +1,250 @@
+{
+ "jadro-K1": {
+  "id": "jadro-K1",
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "jadro-K1.py: (A) ukázka examples/trubka.json (3 uložená měření, mez mapy tloušťky 4 mm, popis) + materiál hliník + založený výkres; AI přes offline_client (bez sítě) zavolala replace_model jen s name/parameters/features (L = 350). (B) nový díl s importem STEP (tests/fixtures/step/01-jedno-teleso.step); AI vrátila v replace_model přesně ten model, který dostala, jen s jiným názvem dílu. Kontrola: AI vrátí model celý; srovnání s NDT ukázkou ndt/deska.json.",
+  "vystup": "A) PŘED: měření ['m1','m2','m3'], mapa {'limit': 4}, materiál hlinik, popis 484 znaků -> PO: měření [], mapa None, materiál ocel, popis '' (výkres A3 zůstal, u ndt/deska.json zůstaly 2 studie). Uživatel i Claude dostanou jen „Model nahrazen.“, o měřeních ani mapě ani slovo.\nB) AI dostane prvek step_import bez klíče „data“; po náhradě: „✕ [step_import1] Import STEP … CHYBA: Údaje vloženého STEP jsou neúplné nebo neplatné.“, díl None.\nPo Zpět se v obou případech vše vrátilo (měření, mapa, materiál; objem 24000 mm³). Když AI vrátila model celý, nic se neztratilo.",
+  "dopad": "Když AI při „složení modelu znovu“ neuvede měření, nastavení mapy tloušťky, popis nebo materiál, potichu zmizí (hmotnost se pak počítá pro ocel). U dílu z importu STEP náhrada modelu díl rozbije vždy, protože AI vložená data nemá. Zachrání to jen Zpět.",
+  "skript": "/tmp/claude-0/s/881969570313/scratchpad/pokusy/jadro-K1.py"
+ },
+ "jadro-K3": {
+  "id": "jadro-K3",
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "jadro-K3.py: příruba (examples/priruba.json), AI přes offline_client (bez sítě) zavolala set_parameters {\"D\": 200, \"t\": \"tloustka_desky * 2\"} (druhý výraz odkazuje na neexistující parametr), pak další dotaz. Navíc dvojice na sebe odkazujících parametrů v obou pořadích a neplatný název „2x“ jako druhý v pořadí.",
+  "vystup": "Nástroj odpověděl chybou „Změna se nepřijala, model je beze změny: Parametr „t“: Ve výrazu „tloustka_desky * 2“ je neznámý parametr „tloustka_desky“.“ (bez souhrnu přepočtu), ale v modelu je D = 200 (před 165), objem 311092.5 -> 491474.9 mm³, dirty True.\nassistant.seen má D = 200; další dotaz odešel jen jako text 'jaký je teď průměr D?' bez <model> (Claude v historii viděl jen D 165).\nPořadí: {\"a\": \"b + 1\", \"b\": 5} selže, {\"b\": 5, \"a\": \"b + 1\"} projde; {\"x\": \"y + 1\", \"y\": 3} selže (kruh), obráceně projde. {\"D\": 180, \"2x\": 5} -> chyba, ale D zůstalo 180.",
+  "dopad": "AI dostane zprávu, že se nic nezměnilo, přitom díl už má jiný rozměr a AI se to nedozví ani v dalším dotazu – může uživateli tvrdit nepravdu nebo počítat se starými čísly. Celý tah AI jde vrátit jedním Zpět (ověřeno: D zpět na 165).",
+  "skript": "/tmp/claude-0/s/881969570313/scratchpad/pokusy/jadro-K3.py"
+ },
+ "jadro-K4": {
+  "id": "jadro-K4",
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "jadro-K4.py: kvádr 60 × 40 × 20 + díra s \"positions\": 5 (dále normalizovaný díl s positions 5 a tažení se \"section\": [\"IPE 100\"]) přes Document.from_dict -> rebuild; totéž přes synchronní ModelSession (replace_document, open), AI nástroje a celý rozhovor přes offline_client, skodacad build nad souborem ve scratchpadu a přepočet v pomocném procesu. Kontrola: describe obalený jen v paměti pokusu.",
+  "vystup": "from_dict recept přijal, rebuild vyhodil „TypeError: object of type 'int' has no len()“ (features.py:1345 describe <- rebuild.py:115); u tažení „TypeError: unhashable type: 'list'“ (features.py:1370).\nModelSession.replace_document vyhodil TypeError, dokument je přitom přijatý (positions 5, kroků Zpět 1 -> 2, dirty True, výsledek patří starému modelu), další rebuild() padá znovu; Zpět pomohlo. skodacad build, session.open i assistant.ask: nezachycený TypeError (historie rozhovoru končí voláním nástroje bez odpovědi).\nPomocný proces: failure „Neočekávaná chyba přepočtu (TypeError: …)“. S obaleným describe: jen prvek ✕ „Díra potřebuje aspoň jednu polohu v „positions“, např. [[0, 0]].“",
+  "dopad": "Jeden špatně zapsaný prvek (z ručně psaného souboru nebo od AI) shodí přepočet celého dílu anglickou chybou Pythonu místo české chyby u toho jednoho prvku; příkazová řádka skončí výpisem chyby a rozhovor s AI se přeruší se špatným prvkem v modelu. S pomocným procesem (jako v okně) se nepovede celý přepočet a zůstane starý náhled, dokud uživatel nedá Zpět.",
+  "skript": "/tmp/claude-0/s/881969570313/scratchpad/pokusy/jadro-K4.py"
+ },
+ "jadro-K5": {
+  "id": "jadro-K5",
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "jadro-K5.py: import STEP (kvádr 40 × 30 × 20 z tests/fixtures/step/01-jedno-teleso.step) + pole / zrcadlení s \"features\": [\"step1\"] přes Document -> rebuild; totéž přes ModelSession a AI nástroj add_feature (bez sítě); pole nad zaoblením kvůli textu hlášky; pole 2 ks nad tažením, přechodem, řízeným přechodem, normalizovaným dílem, žebrem a sloupkem.",
+  "vystup": "„step_import v REPEATABLE_FEATURES: False“, přesto pole 3 ks: ok, 72000 mm³, těles 1 -> 3, platné; dokola 4 ks: 96000 mm³; zrcadlení prvku: 48000 mm³, 2 tělesa; AI add_feature: „Přepočet: v pořádku“, 48000 mm³. Výchozí nové pole ze schématu import nenabídne (features: []).\nHláška u zaoblení: „… Opakovat jde vysunutí, rotace, díry, pole a zrcadlení – zaoblení dej do stromu až za tento prvek.“\nPole přitom prošlo i u tažení, přechodu a řízeného přechodu (objem × 2,0000, těles 1 -> 2), sloupku (+753,982 mm³ = π·4²·15), šroubu M6 (+406,29 mm³ = jedna hlava) a žebra (ukázka zebro_krabicka, +2850 mm³).",
+  "dopad": "Seznam opakovatelných prvků platí jen pro nabídku v okně; ručně psaný nebo AI recept může zmnožit či zrcadlit i importovaný díl a jádro to přijme jako platný model s více tělesy. Chybová hláška navíc zamlčuje šest druhů prvků, které opakovat jdou, takže uživatele (i AI) mate.",
+  "skript": "/tmp/claude-0/s/881969570313/scratchpad/pokusy/jadro-K5.py"
+ },
+ "prvky-K1": {
+  "id": "prvky-K1",
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "/tmp/claude-0/s/881969570313/scratchpad/pokusy/prvky-K1.py: přepočet modelu s vloženým STEP (tests/fixtures/step/01-jedno-teleso.step) ve vlákně; režimy kontrola (bez zásahu), rozbaleni (v hlavním procesu smazána třída StepFacts, takže příjem odpovědi skončí AttributeError) a pamet (příjem po skutečném přijetí vyhodí MemoryError). Doplňky: /tmp/claude-0/s/881969570313/scratchpad/pokusy/prvky-K1-cli.py (skodacad build pod timeout 30), /tmp/claude-0/s/881969570313/scratchpad/pokusy/prvky-K1-pamet-skutecna.py (skutečný strop paměti procesu, STEP 3,8 MiB) a /tmp/claude-0/s/881969570313/scratchpad/pokusy/prvky-K1-okno.py (dialog importu v okně offscreen).",
+  "vystup": "kontrola: přepočet skončil za 2.5 s: ok=True, objem 24000 mm³\nrozbaleni: PŘEPOČET PO 20.0 s STÁLE BĚŽÍ; vlákno „step-result“ skončilo výjimkou AttributeError: Can't get attribute 'StepFacts'…; výsledek zveřejněn (_done)=False, pomocný proces běží=False (exitcode=0), vlákno dohledu žije=False; task.poll() teď vrací: None\npamet: PŘEPOČET PO 75.0 s STÁLE BĚŽÍ; do časového limitu úlohy zbývá -15.0 s\nskodacad build: po 30 s vnější návratový kód 124, žádná chybová hláška programu (bez zásahu návratový kód 0)\nskutečný strop paměti: 1. pokus čistá chyba „Neočekávaná chyba jádra (MemoryError: std::bad_alloc).“ za 5.6 s; 2. pokus MemoryError ve vlákně step-result a PŘEPOČET PO 40.0 s STÁLE BĚŽÍ\nokno: dialog „Kontroluji STEP…“ po 69.8 s stále otevřený, vrátil se až po Zrušit, model beze změny",
+  "dopad": "Zaseknutí je skutečné, ale jen po vzácné chybě při převzetí výsledku (musel jsem ji vyvolat uměle nebo vynuceným nedostatkem paměti; při běžném importu se neprojevilo). Když nastane, příkaz skodacad build a přepočet bez pomocného procesu visí navždy bez hlášky i po 60s limitu; v okně jen kontrola souboru sama neskončí a pomůže Zrušit.",
+  "skript": "/tmp/claude-0/s/881969570313/scratchpad/pokusy/prvky-K1.py"
+ },
+ "prvky-K2": {
+  "id": "prvky-K2",
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "/tmp/claude-0/s/881969570313/scratchpad/pokusy/prvky-K2.py s počítadlem úloh převodu, čísel pomocných procesů a volání programu ps; režimy sync (ModelSession bez pomocného procesu, STEP 15 kB), velky (7,76 MiB), pozadi (BackgroundRebuilder, 3,81 a 15,35 MiB), okno (hlavní okno offscreen, import 1,90 MiB) a bez-ps (PATH bez programu ps). Velké soubory STEP jsem vyrobil do scratchpadu skriptem /tmp/claude-0/s/881969570313/scratchpad/pokusy/prvky-K2-gen_step.py (ozubený hranol); časy měřily /tmp/claude-0/s/881969570313/scratchpad/pokusy/prvky-K2-zmer_step.py a /tmp/claude-0/s/881969570313/scratchpad/pokusy/prvky-K2-profil.py.",
+  "vystup": "15 kB bez pomocného procesu: import + přidání parametru + 3 změny parametru = „celkem úloh StepTask 5, různých pomocných procesů 5“, každá 2.2–2.5 s, 20–22 volání ps (≈ 9 za sekundu); nezměněný dokument přepočítaný 2× = 2 nové převody\n7,76 MiB: import 27.1 s, přidání parametru 27.5 s, změna parametru 27.3 s (pokaždé nový proces, 200–205 volání ps)\nokno 1,90 MiB: „převodů téhož souboru při jednom importu: 2“; přidání parametru = další převod\nna pozadí 3,81 MiB: A=1/2/3 → 5.68 / 5.55 / 5.10 s, z toho převod STEP ≈ 3.99 / 4.08 / 3.69 s\n15,35 MiB: „Kontrola STEP překročila časový limit.“ po 62.5 s; na pozadí „Převod STEP překročil časový limit.“ po 60.32 s\nbez ps: bez pomocného procesu a v dialogu okna vždy „Nelze ověřit využití paměti kontroly STEP.“; na pozadí u 1,90 MiB 2 ze 2 chyba, u 15 kB jen 2 z 12",
+  "dopad": "Každá změna modelu s vloženým STEP zopakuje celý převod (2 s u malého, desítky sekund u několikamegabajtového souboru) a platný soubor pod 16 MiB může skončit na 60s limitu už při importu. Upřesnění: limit až při pozdější změně parametru jsem přímo neukázal, časy jsou z mých umělých souborů (většinu bere převod v jádře OCCT, skutečné soubory mohou být rychlejší) a bez ps na pozadí malý soubor většinou projde.",
+  "skript": "/tmp/claude-0/s/881969570313/scratchpad/pokusy/prvky-K2.py"
+ },
+ "prvky-K4": {
+  "id": "prvky-K4",
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "/tmp/claude-0/s/881969570313/scratchpad/pokusy/prvky-K4.py: dokumenty jen v paměti přes Document.from_dict a rebuild – (1) každý novější prvek ve verzi o 1 nižší, než kdy vznikl, (2) vadný záznam jen s id a type ve verzi 38, (2b) nesmyslné hodnoty polí, (3) ukázka examples/prime_upravy.json přepsaná v kopii ve scratchpadu na verzi 22 a 1, načtená přes Document.load i ModelSession.open.",
+  "vystup": "move_face verze 22: načteno bez chyby; verze 1: načteno bez chyby (face_diameter stejně)\nstep_import verze 23: ODMÍTNUTO při načtení: Import STEP vyžaduje formát modelu verze 24.\nvariable_fillet verze 31: ODMÍTNUTO při načtení: Proměnné zaoblení vyžaduje formát modelu verze 32.\nvadný záznam ve verzi 38: move_face, face_diameter, step_import, variable_fillet „načteno bez chyby; až přepočet“: Chybí povinná hodnota „distance“. / „diameter“. / Údaje vloženého STEP jsou neúplné nebo neplatné. / Chybí povinná hodnota „radius_start“.; guided_loft, draft, rib, boss ODMÍTNUTO při načtení (prázdný split se načte, má výchozí hodnoty)\nprime_upravy jako verze 22 i 1: Document.load bez chyby, varování Pythonu: 0; přepočet ok=True, objem 37922.478 mm³ (shodný s verzí 23: True); uložení by zapsalo verzi 24",
+  "dopad": "Jde jen o nejednotnost, ne o ztrátu dat: vadný záznam přímé úpravy, importu STEP nebo proměnného zaoblení se ohlásí česky až jako chyba prvku při přepočtu, kdežto novější prvky soubor odmítnou hned při otevření. Soubor s nižším číslem verze a přímou úpravou plochy se otevře bez upozornění a spočítá se stejně.",
+  "skript": "/tmp/claude-0/s/881969570313/scratchpad/pokusy/prvky-K4.py"
+ },
+ "prvky-K5": {
+  "id": "prvky-K5",
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "/tmp/claude-0/s/881969570313/scratchpad/pokusy/prvky-K5.py: těch šest testů (tests/test_rib.py 2×, tests/test_boss.py 1×, tests/test_split.py 3×) přes pytest s absolutní cestou, jednou s pracovní složkou v kořeni repozitáře, jednou ve scratchpadu; kontrolně tests/test_draft.py::test_example_box_with_draft_matches_the_formula (ukázka načtená absolutní cestou) z jiné složky. Navíc jeden test spuštěný přímo ze složky tests/.",
+  "vystup": "A (cwd=/home/user/SkodaCAD): 6 passed in 0.85s\nB (cwd mimo repozitář): 6 failed in 0.05s – skodacad.document.DocumentError: Soubor examples/zebro_krabicka.json neexistuje. (stejně sloupky_krabicka, rozriznuta_krabicka, krabicka_pro_tisk)\nC (kontrola, test_draft z jiné složky): 1 passed in 0.22s\nze složky tests/: test_boss.py::test_example_box_with_four_posts_matches_formula – 1 failed, stejná chyba",
+  "dopad": "Na výpočty to vliv nemá a kontroly na GitHubu běží z kořene, kde testy procházejí. Při spuštění odjinud (ze složky tests/ nebo z vývojového prostředí s jinou pracovní složkou) těchto šest testů falešně selže, i když je program v pořádku.",
+  "skript": "/tmp/claude-0/s/881969570313/scratchpad/pokusy/prvky-K5.py"
+ },
+ "ndt-metody-K2": {
+  "id": "ndt-metody-K2",
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "Skript ndt-metody-K2.py (asi 75 s): malý kvádr 60 × 40 × 10 s PT studií na horní ploše, konstrukční návrh se dvěma variantami parametru A (70, 80), ověření polovičním krokem zapnuté, skutečný pomocný proces (BackgroundRebuilder). 1) nechal jsem výpočet doběhnout, 2) zastavil ho (cancel) po 1. a po 2. zprávě ověření, 3) ukončil svůj vlastní pomocný proces po 2. zprávě ověření.",
+  "vystup": "Dokončený běh: complete True, indexy variant [0, 1, 2], řádky Původní, V1, V2 (bez zdvojení).\nZastaveno po 2. zprávě ověření: failure 'Výpočet konstrukčních návrhů byl zastaven.', complete False, indexy [0, 1, 2, 0, 1], řádky tabulky [('Původní','-'), ('V1','-'), ('V1','přístupné 100,00 %, omezené 0,00 %'), ('V2','-')], CSV řádky ['Původní','V1','V1','V2'].\nPád pomocného procesu: failure 'Pomocný proces přepočtu spadl (kód -9). …', stejné indexy [0, 1, 2, 0, 1] a CSV ['Původní','V1','V1','V2'].\nZastaveno po 1. zprávě ověření: indexy [0, 1, 2, 0]; v tabulce zdvojení vidět není (druhá kopie původního dílu se skryje, její údaj o ověření se ztratí).",
+  "dopad": "Když uživatel výpočet návrhu zastaví (nebo pomocný proces spadne) ve chvíli, kdy už běží ověřování polovičním krokem, ukáže neúplný výsledek v tabulce, souhrnu i CSV tutéž variantu dvakrát – jednou bez ověření a jednou s ním. Dokončený výpočet je v pořádku a čísla sama špatně nejsou, jen je v přehledu řádek navíc.",
+  "skript": "/tmp/claude-0/s/881969570313/scratchpad/pokusy/ndt-metody-K2.py"
+ },
+ "ndt-metody-K3": {
+  "id": "ndt-metody-K3",
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "Skript ndt-metody-K3.py (38 s): ocelová deska 200 × 150 × 20 s MT a PT studií na horní ploše (hrubý krok 50 mm), skutečný výpočet mapy MT (64 míst, 1244 poloh jha) a PT, audit, export zprávy (zprava.html + CSV studií) do scratchpadu a dialogy Nastavení MT / PT v režimu offscreen.",
+  "vystup": "MT – souhrn, hlavička CSV, zpráva auditu (HTML) i studie-s1-mt.csv, všude stejně: „Prohlídka: aspoň 30° k povrchu (šikmo aspoň 5°), oko do 600 mm, volný prostor pro oko Ø 50 mm (kontrola prohlídky PT).“ -> zdroj ASME/BINDT: NE, označení „zvoleno pro výpočet“: NE.\nPT: „Prohlídka: aspoň 30° k povrchu (šikmo aspoň 5°), oko do 600 mm (ASME BPVC V čl. 9 a BINDT CP25, příloha A); volný prostor pro oko Ø 50 mm (zvoleno pro výpočet, ne z normy).“ – šikmých 5° stojí před závorkou zdroje.\nDialog MT: 30° a 600 mm „kontrola prohlídky PT (ASME BPVC V čl. 9 a BINDT CP25)“, šikmých 5° „zvoleno pro výpočet, ne z normy (zrcátko, šikmo)“, oko 50 „zvoleno pro výpočet, ne z normy; 0 = oko jako bod“. Dialog PT značí 5° stejně jako zvolené.",
+  "dopad": "Ve výstupech MT (souhrn, CSV, zpráva auditu) není u mezí prohlídky poznat, co je z normy a co jen zvolená hodnota, přestože to vymezení MT žádá a dialog nastavení to ukazuje; výstup PT navíc řadí zvolených 5° pod zdroj ASME/BINDT. Spočítaná čísla to neovlivňuje, jde o dohledatelnost původu hodnot ve zprávě.",
+  "skript": "/tmp/claude-0/s/881969570313/scratchpad/pokusy/ndt-metody-K3.py"
+ },
+ "ndt-metody-K4": {
+  "id": "ndt-metody-K4",
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "Skript ndt-metody-K4.py (6 s): deska 100 × 60 × 10 s otvorem, dvě RT studie (plochy a objem hranolu), skutečný výpočet auditu. Porovnal jsem PNG náhledu z panelu (ModelSession.ndt_rt_preview) s PNG ze zprávy auditu (AuditResult.rt_previews) – dnes a po zdvojnásobení session.PREVIEW_REACH jen v paměti mého procesu (soubory repozitáře beze změny).",
+  "vystup": "session.PREVIEW_REACH = {'faces': 0.45, 'volume': 0.75}; čísla natvrdo v AuditResult.rt_previews: ['0.45', '0.75'] | odkaz na PREVIEW_REACH v audit.py: False\nDnes: PNG z panelu == PNG ze zprávy auditu: True (plochy i objem).\nPo změně PREVIEW_REACH (jen v paměti): panel se změnil v 2016 z 153600 bodů (1.3 %) u ploch a v 29480 z 153600 bodů (19.2 %) u objemu; obrázek zprávy auditu se změnil: False; panel == zpráva auditu: False.",
+  "dopad": "Dnes jsou oba náhledy bod po bodu stejné, uživatel žádnou chybu nevidí. Potvrzené je ale skryté riziko: kdo příště upraví dosah náhledu jen na jednom ze dvou míst, dostane v panelu jiný obrázek prozařované tloušťky než ve zprávě auditu, a to potichu, bez jakékoli chyby.",
+  "skript": "/tmp/claude-0/s/881969570313/scratchpad/pokusy/ndt-metody-K4.py"
+ },
+ "ndt-metody-K5": {
+  "id": "ndt-metody-K5",
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "Skript ndt-metody-K5.py (47 s), ukázky jen pro čtení: tupy_svar_objem.json (RT objem svaru), otvor.json (RT plochy), zebro.json (UT s plánem dráhy sestaveným jen v paměti). A) spočítal jsem skutečná volání privátních jmen, B) přejmenování jsem napodobil jen v paměti procesu (jméno odebrané z modulu), C) čistý podproces bez thickness_map._Surface.",
+  "vystup": "A) dnes: RT objem svaru – volání volume_coverage._sample_volume: 1 (RT plochy: 0); návrh s UT plánem – volání ModelSession._run_plan z návrhu: 1.\nB) po napodobeném přejmenování: import skodacad.ndt.rt OK, RT plochy OK; RT objem svaru: „DocumentError: Mapu RT nejde spočítat: cannot import name '_sample_volume' from 'skodacad.ndt.volume_coverage'“; návrh s UT plánem: stav varianty 'failed', důvod „cílová studie: výpočet skončil chybou (AttributeError: 'ModelSession' object has no attribute '_run_plan')“; tentýž návrh s volbou „jen ověřit plán“: 'passed'.\nC) bez _Surface: „import skodacad.ndt.pt: ImportError: cannot import name '_Surface'“ – tahle závislost spadne hned při startu.",
+  "dopad": "Dnes vše funguje. Riziko se potvrdilo: přejmenování _sample_volume nebo _run_plan by se projevilo až za běhu a jen v jedné větvi (RT objem svaru, návrh s UT plánem) – uživatel by viděl hlášku s anglickým vnitřkem nebo variantu „nelze vyhodnotit“ bez pádu. Podle čtení obě větve procházejí existující testy (nespouštěl jsem je), takže by to nejspíš zachytila kontrola před sloučením.",
+  "skript": "/tmp/claude-0/s/881969570313/scratchpad/pokusy/ndt-metody-K5.py"
+ },
+ "ndt-metody-K6": {
+  "id": "ndt-metody-K6",
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "Skript ndt-metody-K6.py (3 s): malý kvádr s klíčem pt / mt / rt / ndt.design a číslem verze 1 až 23 -> Document.from_dict; pro srovnání klíče, které verzi hlídají (step_import, drawing); načtení všech 12 ukázek examples/ndt (jen čtení); uložení otvor.json do scratchpadu.",
+  "vystup": "klíč pt (formát 19), mt (20), rt (21) i ndt.design (22): přijato u verzí 1–23 (23 z 23), odmítnuto u: žádné; hodnota po načtení zachována beze změny. Obsah se přitom kontroluje (pt s tool_mm = -5: ODMÍTNUTO, klíč rt u PT studie: ODMÍTNUTO).\nSrovnání: step_import ve verzi 23: „Import STEP vyžaduje formát modelu verze 24.“, drawing ve verzi 24: „Uložený výkres vyžaduje formát modelu verze 25.“\nUkázky: otvor.json (verze 13) a cilove_objemy/tupy_svar_objem.json (verze 16) nesou klíč rt (formát 21), obě se načtou; ostatních 10 ukázek odpovídá.\nUložení: otvor.json 13 -> 24, klíč rt zůstal; model verze 1 (i bez NDT) -> to_dict() zapíše verzi 24.",
+  "dopad": "Čísla verzí 19–22 jsou jen popis v dokumentaci: aplikace načte nastavení PT/MT/RT i zadání návrhu ze souboru s jakýmkoli nižším číslem a dvě dodané ukázky mají číslo nižší, než odpovídá jejich obsahu. Uživateli dnes nic nehrozí, protože každé uložení zapíše nejméně verzi 24; jde o nesoulad mezi dokumentací a kódem.",
+  "skript": "/tmp/claude-0/s/881969570313/scratchpad/pokusy/ndt-metody-K6.py"
+ },
+ "session-K1": {
+  "id": "session-K1",
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "ModelSession s pomocným procesem (BackgroundRebuilder) nad examples/ndt/zebro.json (šablona): návrh poloh na pozadí -> show_ndt_access_variant (varianta beta 60°, 0 odrazů; sonda studie má 45°, 1 odraz) -> start_ndt_coverage se stejnými volbami, jaké posílá panel NDT -> wait. Srovnání se synchronním výpočtem ve stejném stavu a se sondou studie na stejném místě. Část B synchronně: mapa pro variantu X, pak Ukázat variantu Y na stejné poloze a směru s jinou sondou.",
+  "vystup": "A: po Ukázat variantu 'přiložená sonda beta=60.0 odrazy=0'; mapa z pozadí: 'sonda v mapě [beta=45 odrazy=1], pokryto 20.70 %', ndt_coverage ji vrací jako platnou, 'sonda v mapě = sonda přiložená v okně: False'. Synchronně ve stejném stavu: '[beta=60 odrazy=0], pokryto 19.24 %'; liší se 138 z 1536 míst; mapa z pozadí je místo od místa shodná s výpočtem pro sondu studie.\nB: po Ukázat Y (beta=45, 1 odraz) 'ndt_coverage ... vrací mapu; je to táž mapa X: True' (mapa pro beta=60, 12.70 %); správná mapa pro Y má 17.92 %, liší se 78 z 1536 míst.",
+  "dopad": "Po Ukázat variantu okno u sondy 60° bez odrazu ukáže mapu pokrytí spočítanou pro uloženou sondu studie (45°, 1 odraz) a vydává ji za platnou; při přepnutí na jinou variantu ve stejné poloze zůstane viset stará mapa. Cestu přes přehrávání plánu (show_ndt_plan_position) jsem nezkoušel.",
+  "skript": "/tmp/claude-0/s/881969570313/scratchpad/pokusy/session-K1.py"
+ },
+ "session-K2": {
+  "id": "session-K2",
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "ModelSession s pomocným procesem nad examples/priruba.json: t 18 -> 20 -> 24 (stavy D0, D1, D2), pak undo() a hned cancel(); dál další Zpět, Znovu a nová úprava. Totéž skutečnými akcemi Zpět a Zastavit přepočet v offscreen hlavním okně (/tmp/claude-0/s/881969570313/scratchpad/pokusy/session-K2-okno.py).",
+  "vystup": "po Zpět (přepočet běží): dokument=D1 _undo=['D0'] _redo=['D2']\npo Zastavit (cancel vrátil True): dokument=D2 _undo=['D0'] _redo=['D2', 'D1']\ndalší Zpět: dokument=D0 (D1 PŘESKOČENO); místo toho nová úprava t=30: stavy dosažitelné přes Zpět/Znovu ['D0', 'D2', 'D3'] -> D1 v historii NENÍ.\nV okně stejně: zpráva 'Přepočet zastaven – model je zpět v posledním spočítaném stavu (Znovu změnu vrátí).', další Zpět -> pole t = 18.",
+  "dopad": "Když uživatel zastaví přepočet, který běží po kroku Zpět, historie se přehází: další Zpět přeskočí mezistav a po nové úpravě ten stav z historie zmizí úplně. Podmínka: Zastavit musí přijít dřív, než přepočet po Zpět doběhne.",
+  "skript": "/tmp/claude-0/s/881969570313/scratchpad/pokusy/session-K2.py"
+ },
+ "session-K3": {
+  "id": "session-K3",
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "Synchronní ModelSession s počítadlem volání rebuild (jen měření): examples/ndt/otvor.json se spočítanou mapou RT, pokrytím UT, auditem a přiloženou sondou -> set_info (název, popis), popisové pole výkresu, přejmenování a poznámka jiné studie; examples/ndt/sterbina.json (mapa PT s1) -> přejmenování studie s2; examples/ndt/deska.json (mapa MT s2) -> poznámka studie s1; cena přejmenování u examples/kryt.json a bloku s vymodelovaným závitem M5.",
+  "vystup": "Každá z úprav: 'přepočtů dílu +1; nový objekt výsledku: True; otisk geometrie stejný: True; objem stejný: True'.\nPo přejmenování dílu: 'ndt_rt_map=None, ndt_coverage=None, ndt_audit=None'; export mapy RT -> 'DocumentError: Nejdřív spočítej mapu RT.'\nPo přejmenování jiné studie 'ndt_pt_map=None', po poznámce jiné studie 'ndt_mt_map=None' (mapa MT se předtím počítala 13.9 s).\nPřejmenování dílu se závitem M5: přepočet 3.29 s; kryt.json 0.62 s.",
+  "dopad": "Změna názvu, popisu, popisového pole výkresu nebo poznámky studie zahodí spočítané mapy RT/PT/MT, pokrytí UT i audit (musí se počítat znovu) a u složitějšího dílu trvá sekundy, i když se geometrie vůbec nemění. Přiložení sondy se obnoví samo, stav studií zůstává ok.",
+  "skript": "/tmp/claude-0/s/881969570313/scratchpad/pokusy/session-K3.py"
+ },
+ "session-K4": {
+  "id": "session-K4",
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "1) /tmp/claude-0/s/881969570313/scratchpad/pokusy/session-K4.py: stav po open()/new_document() a 360 střídavých otevření dvou modelů se zapnutým řezem (+80 s náhledem cíle). 2) ModelSession s pomocným procesem (jako okno), jen veřejné metody, deska 100x60xt: řez zapnout -> vypnout -> 2 úpravy t -> zapnout; řez zapnutý -> t=0 -> oprava; náhled objemového cíle (/tmp/claude-0/s/881969570313/scratchpad/pokusy/session-K4-cil.py). 3) Offscreen hlavní okno, akce řezu a pole t, náhradní prohlížeč bez odkazů na Part (/tmp/claude-0/s/881969570313/scratchpad/pokusy/session-K4-okno.py a /tmp/claude-0/s/881969570313/scratchpad/pokusy/session-K4-okno2.py).",
+  "vystup": "Po open(): 'nastavení řezu přežilo: True; mezipaměť řezu přežila: True; její klíč drží id starého dílu: True', starý díl uvolněný; 360 otevření: shoda adresy 0×, zastaralý řez 0×.\nS pomocným procesem (adresy dílu se střídají ob jednu úpravu): zapnout->vypnout->2 úpravy->zapnout: zastaralý řez 6× z 8 ('objem řezu po zapnutí 120000, správně 126000'); řez zapnutý, t 80->0->83: 8× z 8 ('objem řezu 240000, správně 249000'); náhled cíle 8× z 16 ('objem 2600.0, čerstvě spočítaný 2700.0').\nOffscreen okno: tytéž dva postupy 0× z 12; při 1165 úpravách shoda adresy 2× a pokaždé 'okno ukázalo 1872000, správně 1878000 -> ZASTARALÝ ŘEZ'.",
+  "dopad": "Řez a náhled objemového cíle mohou po úpravě ukázat tvar staršího stavu dílu. Na úrovni ModelSession s pomocným procesem to nastává běžně, v okně (offscreen, náhradní prohlížeč) jen vzácně; po otevření jiného modelu se zásah ve 360 pokusech neprojevil, i když mezipaměti opravdu nikdo nemaže. Kresby objemového pokrytí, RT a plánu jsem nezkoušel.",
+  "skript": "/tmp/claude-0/s/881969570313/scratchpad/pokusy/session-K4-zasah.py"
+ },
+ "session-K5": {
+  "id": "session-K5",
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "Synchronní ModelSession nad examples/ndt/navrh_kapsa.json (studie s1–s3, zadání konstrukčního návrhu míří na s3): remove_ndt_study('s3') při třech studiích; pak odebrání s1, s2 a nakonec s3 jako poslední studie; jedno Zpět; kontrola s výslovným set_ndt_design(None).",
+  "vystup": "Tři studie: remove_ndt_study('s3') -> 'DocumentError: Cílová studie „s3“ v modelu není.' (studie i zadání beze změny, žádný krok Zpět).\ns3 jako poslední studie: 'PŘIJATO bez chyby (výsledek ok=True)'; 'ndt je None: True; studie: []; design: None'; ndt_design_settings() -> None; 'ndt' v to_dict(): False.\nPo jednom Zpět: studie ['s3'] a zadání návrhu jsou zpět.",
+  "dopad": "Smazání poslední NDT studie bez varování smaže i zadání konstrukčního návrhu (parametry variant, podmínky). Tatáž studie mezi více studiemi smazat nejde a hláška přitom návrh vůbec nezmiňuje. Zadání vrátí jen krok Zpět.",
+  "skript": "/tmp/claude-0/s/881969570313/scratchpad/pokusy/session-K5.py"
+ },
+ "session-K6": {
+  "id": "session-K6",
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "ModelSession s pomocným procesem nad examples/priruba.json: záložní pomocný proces vlastního runneru jsem ukončil (napodobení jeho pádu) a zavolal set_parameter('t', '20'); totéž polem parametru v offscreen hlavním okně se zapojeným zachytávačem chyb aplikace. Část B: uměle vložená závada – můj vlastní pomocný proces vrací odpověď, kterou nejde zabalit (pickle).",
+  "vystup": "set_parameter -> 'builtins.BrokenPipeError: [Errno 32] Broken pipe (je DocumentError: False, je OSError: True)'; po výjimce: 'dokument t=20, kroků Zpět 1, dirty=True, computing=False, těleso spočítané pro t=18'; model_problem 'Model nemá aktuálně spočítané těleso...', export odmítnut; další úprava už projde.\nOkno: 'critical | Neočekávaná chyba | BrokenPipeError: [Errno 32] Broken pipe', pole t = '20'.\nČást B: proces spadl na 'AttributeError: Can't get local object ...' a sezení hlásí jen 'Pomocný proces přepočtu spadl (kód 1). Zkus poslední změnu vrátit tlačítkem Zpět.'",
+  "dopad": "Když záložní proces mezitím skončí, úprava se zapíše do modelu i historie, přepočet se nespustí a uživatel uvidí „Neočekávaná chyba: BrokenPipeError“; model je aspoň označen jako nespočítaný a další úprava ho dopočítá. Obě závady jsem musel navodit uměle (ukončením vlastního procesu, podvrženou odpovědí) – přirozený vstup, který je vyvolá, neznám.",
+  "skript": "/tmp/claude-0/s/881969570313/scratchpad/pokusy/session-K6.py"
+ },
+ "skica-vykres-K1": {
+  "id": "skica-vykres-K1",
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "Deska 60 x 40 x 10 s ostrou V-drážkou zespodu, mapa tloušťky s mezí 5 mm a krokem 2 mm: rebuild(with_map=True), ThicknessMap.summary(), ModelSession.compute_ndt_audit() + HTML zpráva, příkaz python -m skodacad.cli build (výstup do scratchpadu). Panel v okně (offscreen) zvlášť skriptem /tmp/claude-0/s/881969570313/scratchpad/pokusy/skica-vykres-K1-okno.py.",
+  "vystup": "Bodů 11940, nezměřených 1664 = 1016,7 mm2 = 14,03 % povrchu. Souhrn mapy: \"Nejtenčí místo: 10.00 mm ...\" a \"Celý díl má stěnu aspoň 5.00 mm – vyhovuje.\" - o nezměřených bodech ani slovo. Stejná věta vyšla v panelu okna, v CLI (návratový kód 0) i v HTML auditu (<li>Celý díl má stěnu aspoň 5.00 mm – vyhovuje.</li>), kde je zároveň \"Tloušťku nejde změřit 14,03 %; problémových míst 1\". V nezměřených bodech nad drážkou je skutečný materiál 1,14 / 2,37 / 3,75 mm, tedy pod mezí 5 mm.",
+  "dopad": "Uživatel dostane větu \"vyhovuje\", i když 14 % povrchu nešlo změřit a právě tam je stěna tenčí než mez. Zpráva auditu si navíc protiřečí a obsahuje slovo \"vyhovuje\", které v ní být nemá.",
+  "skript": "/tmp/claude-0/s/881969570313/scratchpad/pokusy/skica-vykres-K1.py"
+ },
+ "skica-vykres-K2": {
+  "id": "skica-vykres-K2",
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "Deska 40 x 30 x 10 s kruhovým výřezem Ø10, který protíná okraj (build123d pak vrací Face.radius = None); kontrola se stejnou dírou celou uvnitř. Přes ModelSession: měření výběru, uložení měření, kóta průměru na výkres, export DXF. Totéž klikáním v okně (offscreen, skutečný handler neočekávaných chyb) skriptem /tmp/claude-0/s/881969570313/scratchpad/pokusy/skica-vykres-K2-okno.py.",
+  "vystup": "Klik na válec: 0 řádků v panelu Měření a žádná hláška (kontrola: \"Průměr: 10.00 mm\").\nUložení měření válec + horní plocha: okno \"Neočekávaná chyba\" - \"TypeError: type NoneType doesn't define __round__ method\", uloženo 0 měření (kontrola: uloženo m1).\nKóta průměru se přijme jako d1, ale v seznamu je \"d1 — ✕ Průměr otvoru: unsupported operand type(s) for *: 'NoneType' and 'int'\"; export DXF: \"Výkres nelze vyvést: Kóta d1: unsupported operand type(s) ...\" (kontrola: \"Ø10\", DXF 21006 bajtů).",
+  "dopad": "U díry nebo výřezu přes okraj dílu se průměr tiše nezměří, uložení měření skončí obecnou \"Neočekávanou chybou\" a výkres ukáže anglický text výjimky místo české rady. Model se přitom nepoškodí.",
+  "skript": "/tmp/claude-0/s/881969570313/scratchpad/pokusy/skica-vykres-K2.py"
+ },
+ "skica-vykres-K3": {
+  "id": "skica-vykres-K3",
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "Okno offscreen se skutečným pomocným procesem přepočtu, kopie ukázky examples/cep.json (a varianta se 2 příčnými dírami): akce \"Náhled výkresu\" a \"Export výkresu\" do PDF. Během nich časovač Qt po 20 ms, záznam vlákna výpočtu pohledů a pokus o zastavení naplánovaný na 0,2 s. Navíc jeden existující test tests/test_drawing_export.py::test_pdf_is_a_vector_page_and_has_physical_size.",
+  "vystup": "cep.json: náhled trval 5,64 s, časovač během něj tikl 0x (v klidu 24x za 0,5 s), pohledy front/top/right se počítaly v hlavním vlákně, akce Zastavit zakázaná; pokus o zastavení se provedl až po 5,64 s a session.cancel() vrátil False. Export PDF: 6,57 s zamrzlé okno, pak \"PDF zatím nepodporuje zakřivený B-spline – export byl zastaven.\"\nSe 2 příčnými dírami: náhled 28,02 s a export 26,27 s, pokaždé 0 tiků.\nTest PDF jádra: 1 passed.",
+  "dopad": "U dílu s průniky válců okno při náhledu a exportu výkresu na 6 až 28 s úplně zamrzne a nejde to zastavit. Že náhled nemá test a self-test balíčku výkres neexportuje, jsem ověřil jen hledáním v kódu; zabalenou aplikaci pro Windows a macOS tady zkusit nejde.",
+  "skript": "/tmp/claude-0/s/881969570313/scratchpad/pokusy/skica-vykres-K3-okno.py"
+ },
+ "skica-vykres-K4": {
+  "id": "skica-vykres-K4",
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "Deska 40 x 40 x 8 s vymodelovaným závitem M5 a jedním uloženým měřením. Část A: ModelSession bez pomocného procesu s počítadlem skutečných volání jádra rebuild. Část B: ModelSession se skutečným pomocným procesem. V okně (offscreen) úprava popisového pole a hned náhled a export, i na kopii ukázky deska_workflow.json: /tmp/claude-0/s/881969570313/scratchpad/pokusy/skica-vykres-K4-okno.py.",
+  "vystup": "A: popisové pole, nová kóta, posun kóty, odchylky, list A3, přejmenování měření i mez mapy při vypnuté mapě = pokaždé 1 plný přepočet za 2,06 až 2,62 s, otisk geometrie stejný, nové těleso, objem 12662,38 beze změny (stejná hodnota znovu = 0 přepočtů).\nB: po změně jen popisového pole computing=True a \"Model se ještě přepočítává – vyhodnocení kót půjde, až bude hotovo (nebo přepočet zastav).\"; stejně odmítnuto přidání kóty a uložení měření; přepočet 2,37 s.\nOkno: seznam \"d1 — ⏳ Celkový rozměr X\", náhled i export odmítnuty hláškou \"Model se ještě přepočítává – náhled výkresu půjde, až bude hotovo...\"; čekání 3,5 s u závitové desky, 0,16 s u malé desky.",
+  "dopad": "Každá drobná úprava výkresu, měření nebo nastavení mapy znovu počítá celý díl, i když se geometrie nezměnila. U pomalého dílu se po každé takové úpravě čeká sekundy a náhled, export i nová kóta jsou mezitím odmítnuté; u běžných rychlých dílů jde o zlomek sekundy. Další posun kóty se během čekání přijme, jen přepočet začne znovu.",
+  "skript": "/tmp/claude-0/s/881969570313/scratchpad/pokusy/skica-vykres-K4.py"
+ },
+ "skica-vykres-K5": {
+  "id": "skica-vykres-K5",
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "Část 1: obrys s pomocnou čárou, vazby vodorovně + svisle přes skutečný řešič (čára se smrskne do bodu), pak kóta bodu od té čáry přes profile_edit.constraints_for. Část 2: odkaz vazby nebo čáry zapsaný jako seznam či objekt -> ModelSession.solve_profile, Document.from_dict a rebuild. Část 3: totéž tlačítkem Kóta v okně skicáře (offscreen). Hlavní okno s ručně upraveným souborem: /tmp/claude-0/s/881969570313/scratchpad/pokusy/skica-vykres-K5-okno.py.",
+  "vystup": "Kóta bodu od smrsklé čáry: \"ZeroDivisionError: float division by zero\" (profile_edit.py:375); před smrsknutím vyšla 6.7. Skicář sám hlásí \"Čára h má nulovou délku...\", po stisku Kóta vyskočí \"Neočekávaná chyba - ZeroDivisionError: float division by zero\".\nsolve_profile s \"segment\": [\"s1\"]: \"TypeError: unhashable type: 'list'\" (solver.py:232, u čáry :153; s objektem 'dict'). Soubor se načte, přepočet dá u skici \"Neočekávaná chyba jádra (TypeError: unhashable type: 'list').\"; skicář nad ním se neotevře a ukáže \"Neočekávaná chyba - TypeError: unhashable type: 'list'\".\nKontrola: textový odkaz na neexistující čáru dá českou hlášku.",
+  "dopad": "Ve skicáři stačí dát čáře vazby vodorovně i svisle a pak ji okótovat k bodu - místo rady přijde obecná \"Neočekávaná chyba\". Překlep v ručně upraveném souboru dá nesrozumitelný anglický text a skicu pak nejde ve skicáři otevřít a opravit. Program nespadne a model se nepoškodí.",
+  "skript": "/tmp/claude-0/s/881969570313/scratchpad/pokusy/skica-vykres-K5.py"
+ },
+ "skica-vykres-K6": {
+  "id": "skica-vykres-K6",
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "ModelSession bez pomocného procesu: řez kolmo na X v x=30 na desce, pak open jiného modelu (examples/cep.json jen čtení, kostka 20 mm) a Nový díl; dále 30x opakované otevření dvojic malých modelů a porovnání session.section se správně spočítaným řezem. Okno offscreen se skutečným pomocným procesem (15x tři dvojice, řez zapnutý tlačítkem): /tmp/claude-0/s/881969570313/scratchpad/pokusy/skica-vykres-K6-okno.py. Náhradnímu prohlížeči z testů jsem po každém kroku vyprázdnil seznam dílů, protože skutečný prohlížeč si díl nedrží.",
+  "vystup": "Po open(cep.json) zůstalo SectionSettings(axis='X', position=30.0, ...) a čep je hned rozříznutý (21506,8 z 24339,4 mm3). Kostka: hned po otevření \"Rovina řezu díl míjí – nic se neodřízlo. Posuň ji do dílu.\" Nový díl je po prvním vysunutí rozříznutý (32000 z 40000 mm3).\nDeska se 3 dírami -> deska: ve 29 z 30 otevření dostal nový díl stejné id a session.section vrátil řez starého dílu (14455,2 mm3 místo správných 22500,0).\nOkno s pomocným procesem: v 10 ze 45 otevření ukázalo řez předchozího modelu (např. 11727,6 mm3 místo 20000,0); bez pomocného procesu 0 z 24.",
+  "dopad": "Po otevření jiného souboru nebo po Novém dílu zůstane zapnutý řez z předchozího modelu, takže díl je hned rozříznutý nebo hlásí chybu řezu. Občas okno po otevření ukáže dokonce rozříznutý předchozí díl místo nového - je to jen pohled, model ani soubor se nezmění.",
+  "skript": "/tmp/claude-0/s/881969570313/scratchpad/pokusy/skica-vykres-K6.py"
+ },
+ "okno-K1": {
+  "id": "okno-K1",
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "okno-K1.py a okno-K1b.py: skutečné hlavní okno bez obrazovky (offscreen, náhradní 3D prohlížeč z testů), ukázka priruba.json otevřená jako šablona. Ve světlém i tmavém vzhledu jsem zapsal neplatnou hodnotu do pole parametru D („12 +* 3“), kroku mapy tloušťky („abc“) a polohy řezu („abc“), vyvolal chybu modelu (d = 500) a chybnou kótu výkresu (s = 50). Barvy jsem změřil ze snímků těch prvků a spočítal kontrast.",
+  "vystup": "Tmavý vzhled: pole parametru, krok mapy i poloha řezu mají pozadí #fdecea a text #f2f2f4 = kontrast 1.02 : 1 (světlý vzhled 14.72 : 1).\nHláška „Model není dokončený…“ v levé kartě: #c0392b na #2c2d31 = 2.53 : 1 (světlý 5.07 : 1).\nChybný řádek v seznamu kót výkresu: #c0392b na #3a3a3d = 2.08 : 1 (světlý 5.44 : 1).",
+  "dopad": "V tmavém vzhledu vypadá pole s neplatnou hodnotou jako prázdný růžový rámeček – uživatel nevidí, co napsal, a nemá co opravit. Červené chybové texty jsou na tmavé kartě špatně čitelné; řádků uložených měření se to netýká (kreslí se barvou vzhledu).",
+  "skript": "/tmp/claude-0/s/881969570313/scratchpad/pokusy/okno-K1.py"
+ },
+ "okno-K2": {
+  "id": "okno-K2",
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "okno-K2.py a okno-K2b.py: skutečné hlavní okno (offscreen, stejná čísla i pod Xvfb), priruba.json jako šablona, profil v pokusné složce. Připnul jsem 0–6 oblíbených příkazů (stejnou cestou jako hvězdička v hledání) při 960 × 600 s oběma bočními kartami, jen s pravou, s kartou NDT a při 1280 × 800 a 1920 × 1080; měřil šířky palety a tlačítek, posuvník, uložil snímky.",
+  "vystup": "960 × 600, obě boční karty: místo 356 px. 6 připnutých: paleta chce 623 px (krátké popisky) až 939 px (dlouhé), karta má 356; z příkazů stránky zbyl 1 ze 13 + „»“; stránka 68 px pro řádek 104 px → vodorovný posuvník ANO, „»“ vidět 0 z 34 px; připnutá tlačítka stlačená na 26–27 px (chtějí 114–120).\nPosuvník už od 3 krátkých / 2 dlouhých; jen s pravou kartou od 4 dlouhých, při 1280 × 800 se 4 dlouhými také; 1920 × 1080 bez potíží.",
+  "dopad": "Obsah z karty nevyčnívá (okno ho stlačí), ale v paletě je vodorovný posuvník, nabídka „»“ se zbylými 12 příkazy zmizí z dohledu a připnuté příkazy zůstanou jako ikony bez popisku, bez ikony jen „…“ – přesně to, co pravidlo responzivity zakazuje. Skript responzivity ani self-test při měření žádné oblíbené nepřipínají, takže to nezachytí.",
+  "skript": "/tmp/claude-0/s/881969570313/scratchpad/pokusy/okno-K2.py"
+ },
+ "okno-K3": {
+  "id": "okno-K3",
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "okno-K3.py: skutečný docs/p7-64-responzivita.py beze změny pod Xvfb, jen s menší sadou velikostí (960×600, 1024×700, 1280×800) a výstupem v pokusné složce; varianta „leva“ po každém reset() znovu otevře levou kartu (jako F9); zkusil jsem i QT_SCALE_FACTOR 1.25 a 1.5. okno-K3b.py: reset() v pěti šířkách okna a kroky self-testu „Responzivita okna“ zopakované ve vlastním okně (self-test jsem nespouštěl). K tomu grep názvu skriptu v .github, packaging, tests, src a pyproject.toml.",
+  "vystup": "960×600 i 1024×700: ve všech 7 rámech „levá karta NE“ (reset() 4× na velikost a pokaždé ji skryl; hranice 1179 px NE / 1180 px ANO), při 1280×800 ANO. grep: žádný výskyt.\nKroky self-testu: model 960×600 s levou kartou, NDT 960×600 bez ní.\nVarianta „leva“: levá karta + NDT = 344 px pro 3D, žádný nový nález; ve skicáři ale „sketch_palette_card: obsah 445 px širší než karta 354 px“ (1024×700: 445 > 418). Škálování 1.25 a 1.5: stejné výsledky jako bez něj.",
+  "dopad": "Mezera v hlídání je skutečná a něco opravdu skrývá: s otevřenou levou kartou jsou v malém okně ve skicáři tlačítka Zrušit a Hotovo stlačená na nečitelný zbytek písmene, a běžný běh skriptu to nevidí. Kombinace levá karta + karta NDT vyšla v pořádku; skutečné Windows se škálováním 125–150 % tady vyzkoušet nejde (jiný systém).",
+  "skript": "/tmp/claude-0/s/881969570313/scratchpad/pokusy/okno-K3.py"
+ },
+ "okno-K4": {
+  "id": "okno-K4",
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "okno-K4.py: skutečné hlavní okno (offscreen), examples/ndt/navrh_kapsa.json jako šablona (4 prvky, 3 NDT studie, 1 uložené měření), přidaná kóta výkresu a vybraná plocha. Před každou akcí jsem si uložil objekty řádků pěti seznamů a po ní zjistil, zda ještě existují, zda jsou v seznamu tytéž, a kolikrát seznam ohlásil úplné vymazání (modelReset).",
+  "vystup": "_refresh_all() beze změny modelu: Uložená měření a Kóty výkresu – staré řádky žijí 0/1, vymazání 1×; Strom prvků 4/4 a NDT studie 3/3 tytéž objekty, vymazání 0×.\nZměna parametru H 40 → 41 i Zpět: Měření, Uložená měření i Kóty výkresu vymazání 1×, strom a studie beze změny.\nKlik na jiný řádek stromu nebo jinou plochu: Měření vymazáno a naplněno znovu (staré řádky 0/2).",
+  "dopad": "Chování je přesně takové, jak nález říká – tři seznamy se mažou a plní znovu, strom a NDT studie si řádky drží. Samotný pád přístupnosti na Macu tady na Linuxu vyzkoušet nejde; riziko se týká jen macOS a stojí na záplatě vázané na Qt 6.11.3.",
+  "skript": "/tmp/claude-0/s/881969570313/scratchpad/pokusy/okno-K4.py"
+ },
+ "okno-K5": {
+  "id": "okno-K5",
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "okno-K5.py: skutečné hlavní okno (offscreen), díl priruba.json se skutečnou neuloženou změnou (D = 210) a dvě sestavy otevřené z kopie ukázek v pokusné složce. Dotaz „Neuložené změny“ jsem nahradil záznamem s předem danou odpovědí a zavolal zavření hlavního okna (w.close()).",
+  "vystup": "1) Sestavy beze změn, u dílu Zrušit: close() vrátilo False, hlavní okno vidět, díl stále neuložený; položen jediný dotaz „Model má neuložené změny. Uložit je?“; obě okna sestav ZRUŠENA, hlavní okno eviduje 0 sestav.\n2) Jedna sestava neuložená: dotazy v pořadí sestava (Zahodit) → díl (Zrušit); obě sestavy zavřené.\n3) Zrušit už u neuložené sestavy: první (uložená) sestava je přesto zavřená, druhá zůstala, na díl se okno neptalo.",
+  "dopad": "Když uživatel zavírání u dílu zruší, díl zůstane otevřený, ale okna sestav jsou pryč (uložené bez jediného dotazu) a musí je otevřít znovu. Změny sestavy, u které předtím zvolil Zahodit, se už nevrátí.",
+  "skript": "/tmp/claude-0/s/881969570313/scratchpad/pokusy/okno-K5.py"
+ },
+ "okno-K6": {
+  "id": "okno-K6",
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "okno-K6.py a okno-K6b.py: skutečné hlavní okno (offscreen), deska.json a ndt/deska.json jako šablony, UT sonda přiložená na horní plochu. Po každé akci jsem přečetl bublinu textu pilulky a sledoval, kdo volal StatusPill._refresh. Odpověď AI šla jen přes offline_client (přehraná, bez sítě).",
+  "vystup": "960 × 600: hned po přiložení je v bublině plný popis výběru, po zpracování událostí (relayout → geometry_of → fit_width → _refresh) už jen „Paprsek s 1 odrazem · horní plocha“; stavový řádek okna vidět=False.\n1440 × 900: přepnutí vzhledu → bublina PRÁZDNÁ; změna velikosti okna → PRÁZDNÁ nebo jen zpráva pilulky; samotné _refresh_actions() → PRÁZDNÁ.\nPo skutečné odpovědi AI bublina zůstala (obnoví ji after_assistant_change); zůstala i po pohledech, F9, kroku sondy a _refresh_all().",
+  "dopad": "V malém okně se celý popis kliknuté plochy u přiložené sondy ztratí hned, ve velkém po změně velikosti okna nebo vzhledu, a vrátí ho až další kliknutí; stejně mizí i nápověda k myši. Příklad s odemknutím po práci AI se nepotvrdil – tam se bublina hned obnoví.",
+  "skript": "/tmp/claude-0/s/881969570313/scratchpad/pokusy/okno-K6.py"
+ }
+}

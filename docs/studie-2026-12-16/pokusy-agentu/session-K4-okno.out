@@ -1,0 +1,18 @@
+=== O1: řez zapnutý -> t = 0 -> oprava na jinou hodnotu ===
+  řez zapnutý: True, rovina SectionPlane(origin=(0.0, 0.0, 0.0), normal=(0.0, -1.0, 0.0))
+  pokus 1: t 30 -> 0 -> 33; v okně vidět objem řezu 90000 -> None -> 99000, správně 99000 -> správně (při t=0: 'Model není dokončený: prvek [telo] Vysunutí telo má chybu – Vzdálenost vysunutí musí být větší než 0 (je 0). Zobrazené těleso je poslední dobrý mezistav. Oprav prvek nebo použij Zpět a potom operaci zopakuj.')
+  pokus 2: t 35 -> 0 -> 38; v okně vidět objem řezu 105000 -> None -> 114000, správně 114000 -> správně
+  pokus 3: t 40 -> 0 -> 43; v okně vidět objem řezu 120000 -> None -> 129000, správně 129000 -> správně
+  pokus 4: t 45 -> 0 -> 48; v okně vidět objem řezu 135000 -> None -> 144000, správně 144000 -> správně
+  pokus 5: t 50 -> 0 -> 53; v okně vidět objem řezu 150000 -> None -> 159000, správně 159000 -> správně
+  pokus 6: t 55 -> 0 -> 58; v okně vidět objem řezu 165000 -> None -> 174000, správně 174000 -> správně
+  O1: zastaralý řez v okně 0× z 6; plocha řezu v panelu: 'Řez je jen pohled. Model se nemění a do souboru se neukládá.'
+=== O2: řez zapnout -> vypnout -> 2 úpravy t -> zapnout ===
+  pokus 1: t 70 -> 71 -> 72; řez při t=70: 210000, po opětovném zapnutí vidět 216000, správně 216000 -> správně
+  pokus 2: t 75 -> 76 -> 77; řez při t=75: 225000, po opětovném zapnutí vidět 231000, správně 231000 -> správně
+  pokus 3: t 80 -> 81 -> 82; řez při t=80: 240000, po opětovném zapnutí vidět 246000, správně 246000 -> správně
+  pokus 4: t 85 -> 86 -> 87; řez při t=85: 255000, po opětovném zapnutí vidět 261000, správně 261000 -> správně
+  pokus 5: t 90 -> 91 -> 92; řez při t=90: 270000, po opětovném zapnutí vidět 276000, správně 276000 -> správně
+  pokus 6: t 95 -> 96 -> 97; řez při t=95: 285000, po opětovném zapnutí vidět 291000, správně 291000 -> správně
+  O2: zastaralý řez v okně 0× z 6
+  varování zobrazená oknem: []

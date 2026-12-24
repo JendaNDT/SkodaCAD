@@ -1,0 +1,50 @@
+[
+ {
+  "id": "sestavy-K1",
+  "druh": "riziko",
+  "oblast": "Sestavy: formát, sestavení, vazby, kontroly a okno sestavy",
+  "popis": "Zpět po uložení do jiné složky. „Uložit jako“ jinam (a každé uložení ukázky, které kopíruje díly do `dily/`) přepíše cesty komponent, ale historii Zpět/Znovu nechá. `undo` pak obnoví recept se starými relativními cestami a sestaví ho vůči nové složce: komponenty se ukážou jako „chybí“, nebo se potichu najde jiný soubor stejného jména; další Uložit takový stav zapíše. Konkrétně u ukázky `krabicka_s_vickem`: posunout víčko, Uložit, Zpět → krabička `../krabicka.json` zmizí. Odvozeno čtením kódu, nespuštěno; test, který by vracel krok provedený před uložením jinam, jsem nenašel.",
+  "dukaz": "src/skodacad/assembly_session.py:138–165 (save historii nemaže; maže ji jen `_open`, :131–136), :894–906 (undo/redo sestaví vůči aktuální `self.path`); src/skodacad/gui/assembly_window.py:1216–1238; tests/test_assembly.py:531–547 (po `insert` uloží s kopií dílů vedle cizího souboru stejného jména, Zpět nezkouší)",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "sestavy-K2",
+  "druh": "riziko",
+  "oblast": "Sestavy: formát, sestavení, vazby, kontroly a okno sestavy",
+  "popis": "`TypeError` z funkcí ve výrazech. Výraz s funkcí se špatným počtem nebo typem argumentů (`round(H, 1)` – konstanty se převádějí na float, takže druhý argument `round` selže vždy; `max(3)`, `sqrt()`) vyhodí `TypeError`, který `expressions.evaluate` nepřevádí na `ExpressionError`. Sestavení chytá jen `ExpressionError` a okno jen tři své typy, takže zadání do pole polohy nebo vzdálenosti vazby skončí anglickou „Neočekávaná chyba“ místo české hlášky (pravidlo 3). Při otevření ručně upraveného souboru navíc `_open` už vyměnil `assembly` a `path`, ale `result` zůstane starý, a příkazová řádka vypíše traceback. Ošetřené je to jen v dialogu parametrů. Odvozeno čtením kódu, nespuštěno; u dílů jsem totéž neověřoval.",
+  "dukaz": "src/skodacad/expressions.py:63–70, :80, :99–100; src/skodacad/assembly_build.py:486–490, :572–577, :713–716; src/skodacad/assembly_session.py:131–136, :200–204, :859–861; src/skodacad/gui/assembly_parameters.py:305; src/skodacad/gui/assembly_window.py:2301; src/skodacad/cli.py:306",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "sestavy-K3",
+  "druh": "riziko",
+  "oblast": "Sestavy: formát, sestavení, vazby, kontroly a okno sestavy",
+  "popis": "Poloha s výrazem, který nejde vyhodnotit (neznámý parametr, překlep), se z formuláře přijme jako krok Zpět: komponenta přejde do stavu „chyba dílu“, zmizí ze 3D a sestava přestane být úplná, což zablokuje kontrolu, kusovník, STEP i hromadný pohyb. U parametrů a u vzdálenosti vazby se stejná chyba před přijetím odmítá. Test se jmenuje „…is_czech_error_and_nothing_changes“, ale ověřuje právě přijetí chybného výrazu.",
+  "dukaz": "src/skodacad/assembly_session.py:186–219, :226–229, :531–541, :850–856; src/skodacad/assembly_build.py:572–577; src/skodacad/gui/assembly_window.py:1354–1369; tests/test_assembly_gui.py:1852–1860",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "sestavy-K4",
+  "druh": "riziko",
+  "oblast": "Sestavy: formát, sestavení, vazby, kontroly a okno sestavy",
+  "popis": "Další cesty, kudy uteče jiná výjimka, než jaké okno chytá: (a) `_offset_value` rozpozná dřívější posun regulárním výrazem a `float()` selže `ValueError` u uživatelského výrazu tvaru `(D) + (E)` nebo `(H) + (1-2)` (parametr `E`/`e` je povolený název); u výrazu `(a) * (b) + (3)` a posunu o −3 vrátí neplatný text `a) * (b`, který odmítne až validace hláškou o neúplné sestavě. (b) `Assembly.load` převádí jen chybějící soubor a neplatný JSON; soubor v jiném kódování otevřený z okna sestavy dá `UnicodeDecodeError`. (c) `_poll` a `changeEvent` volají `session.rebuild()` mimo `_run`. Odvozeno čtením kódu, nespuštěno.",
+  "dukaz": "src/skodacad/assembly_session.py:997–1006 (použití :604–606, :729–730); src/skodacad/expressions.py:48, :126–128; src/skodacad/assembly.py:506–516; src/skodacad/gui/assembly_window.py:1207–1212, :1986, :2655, :2301",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "sestavy-K5",
+  "druh": "riziko",
+  "oblast": "Sestavy: formát, sestavení, vazby, kontroly a okno sestavy",
+  "popis": "Kontrola na pozadí sestavuje sestavu v pomocném procesu znovu z disku, ale platnost výsledku se porovnává jen klíčem okna při spuštění a při dokončení; `CheckResult` vlastní klíč geometrie nenese a `changeEvent` během kontroly díly znovu nenačítá. Když se soubor dílu změní mezi posledním sestavením v okně a čtením v pomocném procesu, okno převezme nálezy spočítané pro jinou geometrii, než jakou ukazuje, a drží je do dalšího sestavení. Odvozeno čtením kódu, nespuštěno.",
+  "dukaz": "src/skodacad/worker.py:236–242; src/skodacad/gui/assembly_window.py:1579–1582, :1597–1603, :2649–2651; src/skodacad/assembly_session.py:325–340; src/skodacad/assembly_check.py:86–97, :240–247",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "sestavy-K6",
+  "druh": "riziko",
+  "oblast": "Sestavy: formát, sestavení, vazby, kontroly a okno sestavy",
+  "popis": "Sestava z mnoha různých souborů dílů v okně: díly se staví v pomocném procesu po jednom a po každém hotovém dílu proběhne celé `session.rebuild()` (znovu najde, přečte a otiskne zdroj každé komponenty) a celé `_refresh()` včetně stromu a nového vykreslení. Práce tak roste zhruba s druhou mocninou počtu různých souborů; měření P8.1 pokrývá jen kopie jednoho kvádru a skupiny krabičky. Odvozeno čtením kódu, neměřeno.",
+  "dukaz": "src/skodacad/gui/assembly_window.py:1952–1989, :2311–2343; src/skodacad/assembly_build.py:542–565; docs/p8-1-vykonnostni-baseline.md:60–67",
+  "zavaznost": "nizka"
+ }
+]

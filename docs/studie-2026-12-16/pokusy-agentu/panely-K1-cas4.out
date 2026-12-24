@@ -1,0 +1,6 @@
+rebuild 0.17 s; studie: [('s1', 'ok'), ('s2', 'ok')]
+odhad: (1, 5.862399999999999) za 0.15 s
+návrh: 5.9 s
+   Původní passed {} volume 363900.00000000006 target: done RtMap volume [] ['s2: Cílový objem v materiálu: 14613.8 mm³ (zadaný objem 14613.8 mm³).', 's2: Nominální zadaný svar – nejde o rozpoznanou hranici natavení.']
+   V1 passed {'B': 120.0} volume 436680.0000000001 target: done RtMap volume [] ['s2: Cílový objem v materiálu: 14613.8 mm³ (zadaný objem 14613.8 mm³).', 's2: Nominální zadaný svar – nejde o rozpoznanou hranici natavení.']
+exit 0

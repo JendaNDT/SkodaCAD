@@ -1,0 +1,6 @@
+původní: rebuild 0.05 s; studie: [('s1', 'ok'), ('s2', 'ok'), ('s3', 'ok')]
+  odhad: (1, 58.64000000000001) za 0.15 s
+  návrh: 19.6 s; varianty: [('Původní', 'passed', {}), ('V1', 'passed', {'a': 90.0})]
+se závitem: rebuild 3.81 s; studie: [('s1', 'stale'), ('s2', 'stale'), ('s3', 'stale')]
+  odhad: (1, 58.64000000000001) za 7.04 s
+exit 124
