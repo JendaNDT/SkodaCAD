@@ -610,7 +610,8 @@ Ukázka: *Soubor → Otevřít ukázku → trubka* a pak **Model → Mapa tlouš
 * Panel **Mapa tloušťky** (záložka vedle *Měření*): minimální tloušťka, krok bodů (prázdné
   = automaticky, asi 30 000 bodů) a horní mez škály. Nastavení se **ukládá do modelu**
   (Zpět/Znovu funguje). Pod nimi legenda a souhrn: nejtenčí místo se souřadnicemi,
-  nejčastější tloušťka, kolik procent povrchu je pod minimem.
+  nejčastější tloušťka, kolik procent povrchu je pod minimem a kolik nešlo změřit. O šedých
+  místech mapa nic neříká – stěna tam může být i pod minimem, proto souhrn díl nehodnotí.
 * Zapnutá mapa se **přepočítá s modelem** – změníš tloušťku stěny nebo hloubku jamky a mapa
   se na pozadí spočítá znovu (okno nezamrzne, výpočet trvá pár sekund).
 * **Export CSV…** uloží body mapy (x, y, z, tloušťka, pod minimem) pro Excel – se
@@ -1209,6 +1210,7 @@ Mapa tloušťky stěny:
   Nejtenčí místo: 2.00 mm (X 49.24  Y 0.00  Z 53.15)
   Nejčastější tloušťka: 6.00 mm, největší: 300.00 mm
   Pod minimem 4.00 mm: 0.30 % povrchu (619 mm²)
+  Nešlo změřit: 0.10 % povrchu (203 mm²) – o tloušťce tam mapa nic neříká (šedá místa)
   27940 bodů po 12.4 mm, výpočet 3.9 s
 ```
 

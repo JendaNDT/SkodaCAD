@@ -144,6 +144,15 @@ class ThicknessMap:
                    if v is not None and v < limit)
 
     @cached_property
+    def area_unmeasured(self) -> float:
+        """Plocha [mm²], kde tloušťku nejde změřit (šedá místa) – o stěně tam nic nevíme."""
+        return sum(a for v, a in zip(self.values, self.areas, strict=True) if v is None)
+
+    @cached_property
+    def unmeasured_percent(self) -> float:
+        return 100 * self.area_unmeasured / self.total_area if self.total_area else 0.0
+
+    @cached_property
     def scale(self) -> tuple[float, float]:
         """Rozsah barevné škály (od – do) v mm."""
         low = self.minimum if self.minimum is not None else 0.0
@@ -171,7 +180,11 @@ class ThicknessMap:
                 for s, c in zip(sums, counts, strict=True)]
 
     def summary(self) -> list[str]:
-        """Souhrn česky (panel v okně, příkazová řádka)."""
+        """Souhrn česky (panel v okně, příkazová řádka, zpráva NDT auditu).
+
+        Nikdy nepíše „vyhovuje“ a nezměřená místa vždy přizná – tenká stěna může být právě
+        tam (šikmá protější stěna, okraj drážky).
+        """
         if self.minimum is None:
             return ["Mapa tloušťky: za povrchem se nenašla žádná stěna."]
         x, y, z = self.thinnest
@@ -189,7 +202,11 @@ class ThicknessMap:
                 lines.append(f"Pod minimem {number(limit)} mm: {number(share)} % povrchu "
                              f"({number(below, 0)} mm²)")
             else:
-                lines.append(f"Celý díl má stěnu aspoň {number(limit)} mm – vyhovuje.")
+                lines.append(f"Pod minimem {number(limit)} mm: žádné změřené místo")
+        if self.area_unmeasured:
+            lines.append(f"Nešlo změřit: {number(self.unmeasured_percent)} % povrchu "
+                         f"({number(self.area_unmeasured, 0)} mm²) – o tloušťce tam mapa nic "
+                         "neříká (šedá místa)")
         lines.append(f"{len(self.values)} bodů po {number(self.step, 1)} mm, "
                      f"výpočet {number(self.seconds, 1)} s")
         return lines

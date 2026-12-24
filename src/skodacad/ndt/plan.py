@@ -416,9 +416,11 @@ class PlanOptions:
 
     @classmethod
     def for_plan(cls, plan: Plan, **changes: Any) -> PlanOptions:
-        """Nastavení, se kterým se uložený plán ověří a spočítá znovu."""
-        return cls(pattern=plan.pattern, row_step_mm=plan.row_step_mm,
-                   approach_mm=plan.approach_mm, check_step_mm=plan.check_step_mm, **changes)
+        """Nastavení, se kterým se uložený plán ověří a spočítá znovu; ``changes`` mají
+        přednost před hodnotami plánu (např. poloviční rozteč v konstrukčním návrhu)."""
+        values = {"pattern": plan.pattern, "row_step_mm": plan.row_step_mm,
+                  "approach_mm": plan.approach_mm, "check_step_mm": plan.check_step_mm}
+        return cls(**{**values, **changes})
 
 
 @dataclass(frozen=True)

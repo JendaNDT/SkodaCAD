@@ -236,6 +236,31 @@ def test_ut_variant_rebuilds_the_saved_plan_and_mass_limit_rejects():
     assert thick.volume - original.volume == pytest.approx(40 * 100 * 60)
 
 
+def test_ut_ranking_is_verified_with_half_the_row_step():
+    """Ověření pořadí u UT sestaví plán znovu s poloviční roztečí řádků (50 → 25 mm);
+    pořadí zůstane: silnější žebro (50 místo 10 mm) pokrytí dna ubere (viz test výš)."""
+    session = ModelSession()
+    session.open(NDT / "zebro.json")
+    session.set_ndt_device("s1", {"kind": "angle", "length": 40, "width": 20, "front": 12,
+                                  "beam_angle": 45, "height": 25, "bounces": 0,
+                                  "max_gap": 0.5, "reserve": 5})
+    session.compute_ndt_plan("s1", passes=[{
+        "face": {"at": [50, 0, 20], "normal": [0, 0, 1], "type": "plane"},
+        "point": [50, 0, 20], "angle_deg": 180, "beta": 45, "bounces": 0}],
+        options={"row_step_mm": 50})
+    design = Design.from_dict({"study": "s1", "parameters": [{"name": "s", "values": [50]}]})
+    base = baseline(session.document.to_dict(), design)
+    variants = [evaluate(base, design, 0, {}), evaluate(base, design, 1, {"s": 50})]
+    note = rank_and_verify(base, design, variants)
+    assert [v.verify.status for v in variants] == ["done", "done"], \
+        [v.verify.reason for v in variants]
+    assert all(v.verify.steps.endswith("poloviční krok") for v in variants)
+    rows = [v.verify.result.plan.row_step_mm for v in variants]
+    assert rows == [25, 25]
+    assert variants[0].verify.good_pct > variants[1].verify.good_pct > 0
+    assert note == "Pořadí potvrzeno polovičním krokem."
+
+
 def outcome(good, limited=0.0, uncertain=0.0, total=1000.0, method="PT"):
     blocked = 100 - good - limited - uncertain
     states = (("ok", "Přístupné", "ok", good, total * good / 100),
