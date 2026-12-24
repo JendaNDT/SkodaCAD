@@ -1,5 +1,6 @@
 """Pokrytí ověřené geometrií referenčních dílů, ne existencí návratové hodnoty."""
 
+import math
 from dataclasses import replace
 
 import pytest
@@ -10,12 +11,15 @@ from skodacad.ndt import UT_DISCLAIMER
 from skodacad.ndt.coverage import (
     CONVERGENCE_RULE,
     PERCENT_NOTE,
+    SHADOW,
+    SPREAD_NOTE,
     CoverageError,
     check_convergence,
     compute,
 )
 from skodacad.ndt.devices import Probe, place
 from skodacad.ndt.geometry import PartGeometry
+from skodacad.ndt.ut import trace_beam
 
 
 @pytest.fixture(scope="module")
@@ -128,8 +132,6 @@ def test_reflection_is_counted_only_when_allowed(parts):
 @pytest.mark.parametrize("direction", [0, 180])
 @pytest.mark.parametrize("bounces", [1, 2])
 def test_intermediate_source_is_resolved_through_side_wall_reflections(parts, direction, bounces):
-    import math
-
     geo = parts["deska"]
     sign = 1 if direction == 0 else -1
     placed = place(geo, Probe.angle(beam_angle=60), (sign * 80, 0, 20), angle=direction)
@@ -286,3 +288,156 @@ def test_contact_face_is_not_covered_by_the_beam_leaving_it(tmp_path):
     skip = session.compute_ndt_coverage(mode="face", step_mm=20, bounces=1)
     covered = [h for s, h in zip(skip.states, skip.hits, strict=True) if s == "covered"]
     assert covered and all(hit.leg >= 2 for hit in covered)  # jen odražený paprsek
+
+
+# --- stín při rozevřeném svazku (rozhodnutí autora 24. 12. 2026) ---------------------------
+
+
+def crosses(a, b, hole, radius):
+    """Protíná úsečka a–b (rovina x, z) kruh díry? Výpočet nezávislý na jádru."""
+    d = (b[0] - a[0], b[1] - a[1])
+    t = ((hole[0] - a[0]) * d[0] + (hole[1] - a[1]) * d[1]) / (d[0]**2 + d[1]**2)
+    t = max(0.0, min(1.0, t))
+    return math.hypot(a[0] + t * d[0] - hole[0], a[1] + t * d[1] - hole[1]) < radius
+
+
+@pytest.fixture(scope="module")
+def drilled():
+    """Kvádr 100 × 60 × 40 s vodorovnou dírou Ø 10 v ose Y, střed 20 mm pod povrchem."""
+    from build123d import Box, Cylinder, Pos, Rot
+
+    return PartGeometry(Pos(0, 0, 20) * Box(100, 60, 40)
+                        - Pos(0, 0, 20) * Rot(90, 0, 0) * Cylinder(5, 80))
+
+
+def test_spread_beam_does_not_reach_behind_a_hole(drilled, tmp_path):
+    """Sonda 8 mm vedle osy díry, rozevření 20°. Hranice stínu na dně podle tečen ke kruhu;
+    dřív se počítalo i místo, ke kterému přímka od sondy vede dírou."""
+    placed = place(drilled, Probe.straight(6), (8, 0, 40))
+    points = [(x / 2 + 0.13, y + 0.07, 0) for x in range(-20, 50) for y in (-9, 0, 9)]
+    result = compute(drilled, placed, points=points, mode="line", length_mm=0,
+                     tolerance_mm=0, spread_deg=20)
+    reach = 40 * math.tan(math.radians(20))
+    expected, shadow = [], 0
+    for x, y, _ in points:
+        inside = math.hypot(x - 8, y) <= reach
+        hidden = inside and crosses((8, 40), (x, 0), (0, 20), 5)
+        shadow += hidden
+        expected.append("covered" if inside and not hidden else "uncovered")
+    assert result.states == expected
+    assert shadow > 20 and expected.count("covered") > 60  # zkouška má obě skupiny
+    assert result.assumptions["shadowed_samples"] == shadow
+    assert result.reasons.count(SHADOW) == shadow
+    # Výstup říká, co se s rozevřením počítá, a uvádí verzi algoritmu.
+    assert SPREAD_NOTE in result.summary() and SHADOW in result.summary()
+    text = result.write_csv(tmp_path / "stin.csv").read_text(encoding="utf-8-sig")
+    assert SPREAD_NOTE in text and SHADOW in text and '"ndt-ut-pokryti 3"' in text
+
+
+def test_spread_shadow_after_reflection_matches_the_unfolded_beam():
+    """Deska 20 mm s dírou Ø 4, sonda 45° a jeden odraz. Odraz od dna = zrcadlově rozvinutá
+    deska: přímka od sondy nesmí protnout díru ani její obraz pod dnem."""
+    from build123d import Box, Cylinder, Pos, Rot
+
+    geo = PartGeometry(Pos(20, 0, 10) * Box(160, 60, 20)
+                       - Pos(14, 0, 12) * Rot(90, 0, 0) * Cylinder(2, 80))
+    placed = place(geo, Probe.angle(beam_angle=45), (0, 0, 20))
+    points = [(x + 0.13, 0, z + 0.17) for x in range(0, 50, 2) for z in range(20)
+              if math.hypot(x + 0.13 - 14, z + 0.17 - 12) > 2.01]
+    result = compute(geo, placed, points=points, mode="line", length_mm=0, tolerance_mm=0,
+                     spread_deg=12, bounces=1)
+    axis, leg = math.sqrt(0.5), 20 * math.sqrt(2)
+
+    def visible(x, z):
+        for number, image in ((1, z), (2, -z)):  # 2 = místo zrcadlené pod dno
+            along = (x - (image - 20)) * axis
+            aside = abs(x + (image - 20)) * axis
+            if ((number - 1) * leg <= along <= number * leg
+                    and aside <= along * math.tan(math.radians(12))
+                    and not any(crosses((0, 20), (x, image), hole, 2)
+                                for hole in ((14, 12), (14, -12)))):
+                return "covered"
+        return "uncovered"
+
+    assert result.states == [visible(x, z) for x, _, z in points]
+    assert result.assumptions["shadowed_samples"] > 20
+    assert sum(h is not None and h.leg == 2 for h in result.hits) > 100
+
+
+@pytest.mark.parametrize("convex", [True, False])
+def test_spread_finds_the_path_reflected_from_a_curved_wall(convex):
+    """Místa leží na přesně vedených paprscích o 3–5° jiného úhlu z téže polohy sondy: do
+    rozevření 6° patří, do 1° ne. Za ohniskem vyduté stěny samotná tečná rovina nestačí."""
+    from build123d import Box, Cylinder, Pos, Rot
+
+    lying = Rot(90, 0, 0)
+    part = (Pos(0, 0, 30) * Box(200, 60, 60) - Pos(20, 0, -130) * lying * Cylinder(150, 80)
+            if convex else
+            Pos(0, 0, -60) * Box(300, 60, 240) & Pos(0, 0, 60) * lying * Cylinder(120, 60))
+    geo = PartGeometry(part)
+    placed = place(geo, Probe.angle(beam_angle=45), (-10, 0, 60))
+    points = []
+    for beta in (42, 50):
+        second = trace_beam(geo, placed, beta, 1).legs[1]
+        assert trace_beam(geo, placed, beta, 1).legs[0].hit.face.geom_type.name == "CYLINDER"
+        points.append(tuple(a + d * second.length * (0.6 if beta == 42 else 0.05)
+                            for a, d in zip(second.start, second.direction, strict=True)))
+    settings = dict(points=points, mode="line", length_mm=0, tolerance_mm=0, bounces=1)
+    assert compute(geo, placed, spread_deg=6, **settings).states == ["covered", "covered"]
+    assert compute(geo, placed, spread_deg=1, **settings).states == ["uncovered", "uncovered"]
+
+
+def test_spread_never_covers_less_than_the_axis_alone(drilled):
+    placed = place(drilled, Probe.straight(6), (-12, 0, 40))
+    settings = dict(points=[(x, 0, 1) for x in range(-12, 13)], mode="line", length_mm=24,
+                    scan_step=4)
+    alone = compute(drilled, placed, **settings)
+    spread = compute(drilled, placed, spread_deg=10, **settings)
+    assert alone.percent("covered") == pytest.approx(100 * 14 / 25)  # |x| > 5
+    assert all(b == "covered" for a, b in zip(alone.states, spread.states, strict=True)
+               if a == "covered")
+    assert SPREAD_NOTE not in alone.summary() and SHADOW not in alone.reasons
+
+
+def test_shadowed_place_is_still_hit_by_the_axis_of_a_position_between():
+    """Z obou poloh pojezdu (x = 0 a 8) stíní místu malá díra, osa paprsku z mezilehlé polohy
+    x = 4 je volná. Bez pojezdu mezi polohami zůstane místo ve stínu."""
+    from build123d import Box, Cylinder, Pos, Rot
+
+    part = Pos(0, 0, 20) * Box(100, 60, 40)
+    for x in (2, 6):
+        part -= Pos(x, 0, 20) * Rot(90, 0, 0) * Cylinder(0.5, 80)
+    geo = PartGeometry(part)
+    placed = place(geo, Probe.straight(6), (0, 0, 40))
+    settings = dict(points=[(4, 0, 1)], mode="line", scan_step=8, spread_deg=10)
+    moving = compute(geo, placed, length_mm=8, **settings)
+    assert moving.states == ["covered"]
+    assert moving.hits[0].origin == pytest.approx((4, 0, 40))
+    standing = compute(geo, placed, length_mm=0, **settings)
+    assert standing.states == ["uncovered"] and standing.reasons == [SHADOW]
+
+
+def test_path_touching_a_hole_is_uncertain_not_covered(drilled):
+    """Přímka, která se díry jen dotkne, není prokázaná volná cesta."""
+    placed = place(drilled, Probe.straight(6), (8, 0, 40))
+    # Tečna z (8, 40) ke kruhu se středem (0, 20) a poloměrem 5, prodloužená na dno.
+    distance = math.hypot(8, 20)
+    angle = math.atan2(8, 20) - math.asin(5 / distance)
+    touch = 8 - 40 * math.tan(angle)
+    result = compute(drilled, placed, points=[(touch, 0, 0), (touch + 0.01, 0, 0),
+                                              (touch - 0.01, 0, 0)],
+                     mode="line", length_mm=0, tolerance_mm=0, spread_deg=20)
+    assert result.states == ["uncertain", "covered", "uncovered"]
+
+
+def test_shadow_reason_reaches_the_union_and_the_audit(drilled):
+    from skodacad.ndt.access import union
+    from skodacad.ndt.audit import layer_of
+
+    placed = place(drilled, Probe.straight(6), (8, 0, 40))
+    settings = dict(points=[(0, 0, 1), (30, 0, 1)], mode="line", length_mm=0, tolerance_mm=0)
+    axis = compute(drilled, placed, **settings)
+    spread = compute(drilled, placed, spread_deg=15, **settings)
+    merged = union([axis, spread])
+    assert merged.states == ["uncovered", "uncovered"] and merged.reasons == [SHADOW, ""]
+    assert [spot.reasons[0][1] == SHADOW for spot in layer_of(merged).spots] == [True, False]

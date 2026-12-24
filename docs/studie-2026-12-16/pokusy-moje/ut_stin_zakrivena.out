@@ -1,0 +1,18 @@
+vypuklá stěna (velký kanál R150 zdola) ok objem 598574
+  osa: [((30.4, 0.0, 19.6), 'CYLINDER'), ((83.8, 0.0, 60.0), 'PLANE')]
+   40 PLANE [['covered', 'uncovered', 'uncovered', 'uncovered'], ['covered', 'covered', 'covered', 'covered']] [[1, None, None, None], [1, 1, 2, 2]] 0.04s
+   42 PLANE [['covered', 'covered', 'covered', 'covered'], ['covered', 'covered', 'covered', 'covered']] [[1, 2, 2, 2], [1, 1, 2, 2]] 0.04s
+   44 PLANE [['covered', 'covered', 'covered', 'covered'], ['covered', 'covered', 'covered', 'covered']] [[1, 2, 2, 2], [1, 2, 2, 2]] 0.05s
+   46 PLANE [['covered', 'covered', 'covered', 'covered'], ['covered', 'covered', 'covered', 'covered']] [[2, 2, 2, 2], [2, 2, 2, 2]] 0.04s
+   48 PLANE [['covered', 'covered', 'covered', 'uncovered'], ['covered', 'covered', 'covered', 'uncovered']] [[2, 2, 2, None], [2, 2, 2, None]] 0.04s
+   50 PLANE [['covered', 'uncovered', 'uncovered', 'uncovered'], ['covered', 'covered', 'covered', 'covered']] [[2, None, None, None], [2, 2, 2, 2]] 0.04s
+   53 PLANE [['uncovered', 'uncovered', 'uncovered', 'uncovered'], ['covered', 'covered', 'covered', 'covered']] [[None, None, None, None], [2, 2, 2, 2]] 0.04s
+vydutá stěna (půlkulatina R120) ok objem 1357168
+  osa: [((79.7, 0.0, -29.7), 'CYLINDER'), ((9.0, 0.0, 60.0), 'PLANE')]
+   40 PLANE [['covered', 'covered', 'covered', 'covered'], ['covered', 'covered', 'covered', 'covered']] [[1, 1, 1, 2], [1, 1, 1, 2]] 0.04s
+   42 PLANE [['covered', 'covered', 'covered', 'covered'], ['covered', 'covered', 'covered', 'covered']] [[1, 1, 1, 2], [1, 1, 1, 2]] 0.04s
+   44 PLANE [['covered', 'covered', 'covered', 'covered'], ['covered', 'covered', 'covered', 'covered']] [[1, 1, 2, 2], [1, 1, 1, 2]] 0.04s
+   46 PLANE [['covered', 'covered', 'covered', 'covered'], ['covered', 'covered', 'covered', 'covered']] [[1, 1, 2, 2], [1, 1, 1, 2]] 0.05s
+   48 PLANE [['covered', 'covered', 'covered', 'covered'], ['covered', 'covered', 'covered', 'covered']] [[1, 1, 2, 2], [1, 1, 1, 2]] 0.04s
+   50 PLANE [['covered', 'covered', 'covered', 'covered'], ['covered', 'covered', 'covered', 'covered']] [[1, 2, 2, 2], [1, 1, 1, 2]] 0.05s
+   53 PLANE [['uncovered', 'uncovered', 'uncovered', 'uncovered'], ['covered', 'covered', 'covered', 'covered']] [[None, None, None, None], [1, 1, 1, 2]] 0.05s

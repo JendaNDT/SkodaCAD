@@ -766,9 +766,21 @@
  },
  "ndt-ut-K3": {
   "vysledek": "potvrzeno",
-  "zduvodneni": "Reprodukováno pokusem; zásah uvnitř fyzického poloměru se bere jako jistý bez kontroly přímky k vzorku.",
-  "dukaz": "coverage.py:496-500; ut_kuzel.out",
+  "zduvodneni": "Reprodukováno a po rozhodnutí autora opraveno, nové testy na starém kódu selžou.",
+  "dukaz": "tests/test_ndt_coverage.py::test_spread_beam_does_not_reach_behind_a_hole a další",
   "id": "ndt-ut-K3"
+ },
+ "ndt-ut-K5": {
+  "vysledek": "potvrzeno",
+  "zduvodneni": "Reprodukováno pokusem, neopraveno.",
+  "dukaz": "ut_prouzek.out",
+  "id": "ndt-ut-K5"
+ },
+ "ndt-ut-K6": {
+  "vysledek": "potvrzeno",
+  "zduvodneni": "Reprodukováno pokusem, neopraveno.",
+  "dukaz": "ut_prouzek.out",
+  "id": "ndt-ut-K6"
  },
  "ndt-ut-K4": {
   "vysledek": "potvrzeno",

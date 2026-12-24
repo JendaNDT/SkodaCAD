@@ -2822,7 +2822,7 @@
  },
  "ndt-ut": {
   "oblast": "NDT: geometrie, sonda, UT paprsek, pokrytí, návrh poloh, plán dráhy",
-  "shrnuti": "Dvanáct modulů v src/skodacad/ndt (asi 5 800 řádků) počítá čistou geometrii nad přesným tělesem: kudy vede paprsek, kam jde přiložit sonda, co paprsek z platných poloh zasáhne, odkud je nejlepší zkoušet a jak má sonda jet. Výsledky jsou jen pohled; do modelu jde studie (oblast, sonda, materiál), zakázané zóny a plán dráhy. Při čtení se našly dvě chyby plánu dráhy (opraveno ve f7d7244) a jeden předpoklad, který může pokrytí nadhodnotit (rozevření svazku nevidí stín za dírou) – ten je k rozhodnutí autora.",
+  "shrnuti": "Dvanáct modulů v src/skodacad/ndt (asi 5 800 řádků) počítá čistou geometrii nad přesným tělesem: kudy vede paprsek, kam jde přiložit sonda, co paprsek z platných poloh zasáhne, odkud je nejlepší zkoušet a jak má sonda jet. Výsledky jsou jen pohled; do modelu jde studie (oblast, sonda, materiál), zakázané zóny a plán dráhy. Při čtení se našly dvě chyby plánu dráhy (opraveno ve f7d7244) a jeden předpoklad, který mohl pokrytí nadhodnotit (rozevření svazku nevidělo stín za dírou) – opraveno 24. 12. 2026 po rozhodnutí autora.",
   "jak_to_funguje": [
    "Studie (study.py): záznam v sekci ndt modelu. Otisk dílu part_fingerprint (181-190) je z receptu (parametry, prvky bez názvů, materiál), ne z tvaru. evaluate (243-297) dá stav: neplatná vazba > zastaralá > neúplná > platná; otisk smí změnit jen založení a potvrzení studie. Ověření nese otisk dílu a u objemu i otisk cíle (300-317).",
    "Geometrické jádro (geometry.py): cast (232) najde průsečíky, každý úsek mezi nimi ověří bodem uprostřed (uvnitř / vně / na povrchu) a hraniční případy (po povrchu, přes hranu, tečně) označí jako nejisté s českým důvodem. collision a overlap jdou přes _common (163) s SetNonDestructive, aby se výpočet opakováním nezpomaloval.",
@@ -2941,19 +2941,28 @@
     "zavaznost": "stredni"
    },
    {
-    "popis": "Rozevření svazku větší než 0° nevidí stín: vzorek uvnitř kužele se označí „geometricky pokryto“, i když přímka od sondy k němu prochází dírou. Ověřuje se jen střední paprsek. Výchozí rozevření je 0°, takže se to týká jen výslovně zadaného rozevření. Souhrn ani dokumentace na to neupozorňují.",
-    "dukaz": "src/skodacad/ndt/coverage.py:496-500 (zásah uvnitř physical_radius se bere bez ověření přímky); docs/ndt/11-navrh-etapa-06.md:85-86; pokusy-moje/ut_kuzel.out",
+    "popis": "OPRAVENO 24. 12. 2026 (rozhodnutí autora, ndt-ut-pokryti 3). Rozevření svazku větší než 0° nevidělo stín: vzorek uvnitř kužele se označil „geometricky pokryto“, i když přímka od sondy k němu prochází dírou. Ověřoval se jen střední paprsek. Výchozí rozevření je 0°, takže se to týkalo jen výslovně zadaného rozevření.",
+    "dukaz": "původní coverage.py:496-500 (zásah uvnitř physical_radius se bere bez ověření přímky); docs/ndt/11-navrh-etapa-06.md:85-86; pokusy-moje/ut_kuzel.out",
     "zavaznost": "stredni"
    },
    {
     "popis": "Kontrola zakázaných označení hledá 12 přesných slovních spojení jen v src/**/*.py a README.md. Jinou formulaci téhož slibu ani text v ukázkách, poznámkách vydání (workflow) a ostatních dokumentech nezachytí – to hlídá jen postup.",
     "dukaz": "tests/test_ndt_scope.py:62-77",
     "zavaznost": "nizka"
+   },
+   {
+    "popis": "Při hrubém kroku pojezdu po čáře chybí proužek těsně vedle stínu díry: osa nejbližší polohy míří do díry a její rameno tam končí, takže místa hlouběji se z ní nehledají, a další poloha je už za tolerancí. Čára po 8 mm dala 40 % místo 56 %, po 4 mm správně. Pokrytí to jen podhodnocuje a zjemnění kroku to spraví; porovnání citlivosti na krok na to upozorní.",
+    "dukaz": "coverage.py, _evaluate_samples (projection > leg.length); pokusy-moje/ut_prouzek.out",
+    "zavaznost": "nizka"
+   },
+   {
+    "popis": "Osa paprsku, která se díry přesně dotkne, se počítá jako jistá („pokryto“), ač pravidlo projektu má tečný dotyk za nejistý. Úsek v materiálu nese jen důvody na svém začátku a konci, ne dotyk cestou. Projeví se jen v jediném místě přesně na tečně (x = ±5 u díry Ø 10).",
+    "dukaz": "geometry._segments (důvody jen z entry a exit); ut.trace_beam (leg_reasons = first.reasons); pokusy-moje/ut_prouzek.out (64 % = i x = ±5)",
+    "zavaznost": "nizka"
    }
   ],
   "testy": "16 souborů, asi 4 100 řádků (test_ndt_scope, study, geometry, devices, ut, coverage, volume_*, welds, library, access, plan, examples, session). Ověřují ručně spočítané výsledky referenčních dílů, ne jen běh. Úplná sada na 06de9f5 prošla; po opravě f7d7244 znovu test_ndt_plan (17), test_ndt_design a test_ndt_scope (28) a vybrané testy okna a auditu (12). Mezery nalezené při studii: odolnost plánu a dva úhly z jedné plochy (nově pokryto).",
   "otevrene_body": [
-   "Rozhodnutí autora: má se u rozevření > 0° ověřovat i přímka k vzorku (stín za dírou), nebo stačí upozornění ve výstupu?",
    "Zakřivené kontaktní plochy se v návrhu poloh nezkoušejí a zásahy z nich jsou nejvýš nejisté (schválené omezení).",
    "Tvarovaná předsádka (08C) odložena; odborná validace NDT-17 nezahájena."
   ],
@@ -2963,7 +2972,6 @@
    "ndt_panel.py a session.py patří do jiných oblastí, zde jen odkazy"
   ],
   "doporuceni": [
-   "Rozhodnout stín za dírou u rozevření svazku (K3) – jediný nález, který může pokrytí nadhodnotit.",
    "Doplnit verzi geometrického jádra do CSV pokrytí, návrhu poloh a plánu (R2) – malá úprava."
   ]
  }

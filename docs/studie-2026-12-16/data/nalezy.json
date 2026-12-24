@@ -1449,8 +1449,8 @@
   "id": "ndt-ut-K3",
   "druh": "riziko",
   "oblast": "NDT: geometrie, sonda, UT paprsek, pokrytí, návrh poloh, plán dráhy",
-  "popis": "Rozevření svazku větší než 0° nevidí stín: vzorek uvnitř kužele se označí „geometricky pokryto“, i když přímka od sondy k němu prochází dírou. Ověřuje se jen střední paprsek. Výchozí rozevření je 0°, takže se to týká jen výslovně zadaného rozevření. Souhrn ani dokumentace na to neupozorňují.",
-  "dukaz": "src/skodacad/ndt/coverage.py:496-500 (zásah uvnitř physical_radius se bere bez ověření přímky); docs/ndt/11-navrh-etapa-06.md:85-86; pokusy-moje/ut_kuzel.out",
+  "popis": "OPRAVENO 24. 12. 2026 (rozhodnutí autora, ndt-ut-pokryti 3). Rozevření svazku větší než 0° nevidělo stín: vzorek uvnitř kužele se označil „geometricky pokryto“, i když přímka od sondy k němu prochází dírou. Ověřoval se jen střední paprsek. Výchozí rozevření je 0°, takže se to týkalo jen výslovně zadaného rozevření.",
+  "dukaz": "původní coverage.py:496-500 (zásah uvnitř physical_radius se bere bez ověření přímky); docs/ndt/11-navrh-etapa-06.md:85-86; pokusy-moje/ut_kuzel.out",
   "zavaznost": "stredni"
  },
  {
@@ -1459,6 +1459,22 @@
   "oblast": "NDT: geometrie, sonda, UT paprsek, pokrytí, návrh poloh, plán dráhy",
   "popis": "Kontrola zakázaných označení hledá 12 přesných slovních spojení jen v src/**/*.py a README.md. Jinou formulaci téhož slibu ani text v ukázkách, poznámkách vydání (workflow) a ostatních dokumentech nezachytí – to hlídá jen postup.",
   "dukaz": "tests/test_ndt_scope.py:62-77",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "ndt-ut-K5",
+  "druh": "riziko",
+  "oblast": "NDT: geometrie, sonda, UT paprsek, pokrytí, návrh poloh, plán dráhy",
+  "popis": "Při hrubém kroku pojezdu po čáře chybí proužek těsně vedle stínu díry: osa nejbližší polohy míří do díry a její rameno tam končí, takže místa hlouběji se z ní nehledají, a další poloha je už za tolerancí. Čára po 8 mm dala 40 % místo 56 %, po 4 mm správně. Pokrytí to jen podhodnocuje a zjemnění kroku to spraví; porovnání citlivosti na krok na to upozorní.",
+  "dukaz": "coverage.py, _evaluate_samples (projection > leg.length); pokusy-moje/ut_prouzek.out",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "ndt-ut-K6",
+  "druh": "riziko",
+  "oblast": "NDT: geometrie, sonda, UT paprsek, pokrytí, návrh poloh, plán dráhy",
+  "popis": "Osa paprsku, která se díry přesně dotkne, se počítá jako jistá („pokryto“), ač pravidlo projektu má tečný dotyk za nejistý. Úsek v materiálu nese jen důvody na svém začátku a konci, ne dotyk cestou. Projeví se jen v jediném místě přesně na tečně (x = ±5 u díry Ø 10).",
+  "dukaz": "geometry._segments (důvody jen z entry a exit); ut.trace_beam (leg_reasons = first.reasons); pokusy-moje/ut_prouzek.out (64 % = i x = ±5)",
   "zavaznost": "nizka"
  }
 ]

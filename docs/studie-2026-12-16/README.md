@@ -5,14 +5,14 @@ oblasti, ověření každého nálezu čtením kódu a pokusy spuštěním. **St
 vyjmenované části kódu zůstaly nepřečtené (viz Stav studie).
 
 Výchozí stav studie: `main` = `06de9f5` (P6.19, PR #144). Všechny nálezy platí k němu.
-**Čtyři chyby NDT jsou už opravené** ve větvi `claude/relaxed-rubin-4oyrlm` (`8170395`,
-`f7d7244`); ostatní nálezy jsou jen popsané.
+**Pět chyb NDT je už opravených** ve větvi `claude/relaxed-rubin-4oyrlm` (`8170395`,
+`f7d7244` a stín za dírou); ostatní nálezy jsou jen popsané.
 
 ## Co je ve složce
 
 | Soubor / složka | Obsah |
 |---|---|
-| `nalezy.md` | přehled všech 160 nálezů po oblastech s výsledkem ověření a pokusu (generovaný) |
+| `nalezy.md` | přehled všech 162 nálezů po oblastech s výsledkem ověření a pokusu (generovaný) |
 | `data/nalezy.json` | plná znění nálezů čtenářů (tvrzení, zdroj, skutečnost, důkaz, závažnost) |
 | `data/verdikty.json` | výsledek nezávislého ověření čtením (potvrzeno / castecne / vyvraceno + důkaz) |
 | `data/pokusy.json` | pokusy spuštěním (co spustili, výstup, dopad, skript) |
@@ -45,9 +45,9 @@ neexistují – skripty slouží jako doklad a vzor, před spuštěním je třeb
 | Část | Stav |
 |---|---|
 | Mapy oblastí | všech 12 |
-| Nálezy | 160 |
-| Ověření čtením | 137 potvrzeno, 23 částečně (platí s upřesněním), 0 vyvráceno, 0 čeká |
-| Pokusy spuštěním | 45 reprodukováno, 2 nereprodukovány (vršení chybových dialogů, zpomalení průniku cíle), k tomu 14 pokusů hlavního modelu |
+| Nálezy | 162 |
+| Ověření čtením | 139 potvrzeno, 23 částečně (platí s upřesněním), 0 vyvráceno, 0 čeká |
+| Pokusy spuštěním | 47 reprodukováno, 2 nereprodukovány (vršení chybových dialogů, zpomalení průniku cíle), k tomu 14 pokusů hlavního modelu |
 | Bez pokusu | oblast `testy-ci` a většina nálezů o dokumentaci – tam stačí čtení |
 | Nepřečteno | těla scénářů self-testu v `gui/app.py` (asi 2 400 řádků) a části malých modulů; přesný výčet má každá mapa v oddílu NEPRECTENO |
 
@@ -106,9 +106,9 @@ spustí ji GitHub na obou systémech, až PR opustí draft.
     pokrytí ze 100 % na 50 %, ač program sliboval, že se nezmenší.
 20. ✅ **Opraveno (`f7d7244`). Odolnost plánu vycházela příliš nízko** (`ndt-ut-K2`): 36,9 % místo
     65,6 %. Řádky tam a zpět se posouvaly proti sobě.
-21. **Rozevření svazku nevidí stín za dírou** (`ndt-ut-K3`) – **k rozhodnutí autora**. Při zadaném
-    rozevření nad 0° se místo za dírou označí „pokryto“, i když k němu paprsek nemá volnou cestu.
-    Výchozí hodnota je 0°, tam se to neděje.
+21. ✅ **Opraveno (rozhodnutí autora 24. 12. 2026). Rozevření svazku nevidělo stín za dírou**
+    (`ndt-ut-K3`). Při zadaném rozevření nad 0° se místo za dírou označilo „pokryto“, i když k němu
+    paprsek neměl volnou cestu. Nově k němu musí vést cesta samým materiálem, i po odrazu.
 22. **Zpět po „Uložit jako“ jinam rozbije sestavu** (`sestavy-K1`): všech 6 komponent ukázky „chybí“.
 23. **Překlep ve výrazu polohy komponenty se přijme** (`sestavy-K3`) a komponenta skončí chybou.
 24. **Hromadný posun s výrazem „(D) + (E)“ a sestava mimo UTF-8** (`sestavy-K4`) končí syrovou
@@ -155,10 +155,9 @@ referenčních dílů NDT jsou označené „NEOVĚŘENO“ (čekají na kolegu 
 ## Jak navázat
 
 1. Přečíst tento soubor a `nalezy.md`. Mapy v `mapy/` ušetří nové čtení kódu.
-2. Rozhodnout bod 21 (stín za dírou u rozevření svazku).
-3. Opravovat po malých krocích: každý nález výše je samostatná oprava s testem. Úplnou sadu testů
+2. Opravovat po malých krocích: každý nález výše je samostatná oprava s testem. Úplnou sadu testů
    v cloudu vyžadují jen soubory vyjmenované v pravidle 6 v `CLAUDE.md` (např. `features.py`,
    `session.py`, `ndt/geometry.py`), jinak ji spustí GitHub u hotové dávky.
-4. Nespuštěné: `pokusy-moje/zavit_starnuti.py` (150 přepočtů závitu se sledováním paměti procesu).
+3. Nespuštěné: `pokusy-moje/zavit_starnuti.py` (150 přepočtů závitu se sledováním paměti procesu).
 
 U nálezů potvrzených jen čtením si chování před opravou nejdřív vyvolej malým pokusem.

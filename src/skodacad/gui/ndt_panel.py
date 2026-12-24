@@ -518,7 +518,8 @@ class NdtPanel(QWidget):
         self.coverage_spread.setValue(0)
         # P7.67: krátký popisek na jeden řádek (karta 320 px), plný význam v bublině
         self.coverage_spread.setToolTip("Rozevření svazku – poloviční úhel [°]; 0 = jen "
-                                        "osa paprsku")
+                                        "osa paprsku. Místo za dírou nebo kapsou, kam od "
+                                        "sondy nevede volná cesta, zůstává ve stínu.")
         # P7.78: pokročilá volba leží v sekci Podrobnosti výpočtu (rám 3d ji v kroku nemá)
         self.tolerance_box = QWidget()
         tolerance_row = QHBoxLayout(self.tolerance_box)

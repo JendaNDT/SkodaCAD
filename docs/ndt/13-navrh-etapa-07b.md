@@ -111,7 +111,8 @@ z kroku pojezdu: `krok × sqrt(0,5)` pro plochu, `krok × 0,6` pro přímku.
 To odpovídá pojezdové složce tolerance Etapy 06; krok cíle ji nebude zvětšovat.
 Výslovně zadaná tolerance se zachová a vždy uvede ve výstupu.
 Zadané nenulové rozevření používá dosavadní zjednodušený geometrický model svazku;
-07B nepřidává model intenzity, útlumu ani detekce vad.
+07B nepřidává model intenzity, útlumu ani detekce vad. Od 24. 12. 2026 se místo mimo osu
+počítá jen s volnou cestou od sondy (stín za dírou, viz Etapa 06, oddíl C).
 
 Při pojezdu **po ploše** může rodina osových paprsků pokrýt trojrozměrnou oblast.
 Při pojezdu **jen po přímce**, pevném směru a nulovém rozevření tvoří ideální osy

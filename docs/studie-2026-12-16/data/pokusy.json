@@ -274,10 +274,26 @@
  "ndt-ut-K3": {
   "vysledek": "reprodukovano",
   "co_jsem_spustil": "Kvádr s vodorovnou dírou Ø 10, přímá sonda vedle osy díry, rozevření 15°, tři body u dna",
-  "vystup": "Dva body za dírou „pokryto“, ač přímka od sondy k nim vede dírou (materiál 33,36 z 39,81 mm).",
-  "dopad": "Pokrytí se zadaným rozevřením může vyjít vyšší. Při výchozím rozevření 0° se to neděje.",
-  "skript": "ut_plan.py kuzel",
+  "vystup": "Před opravou: dva body za dírou „pokryto“, ač přímka od sondy k nim vede dírou (materiál 33,36 z 39,81 mm); na dně 161 z 1 560 míst jinak než ruční výpočet. Po opravě 0 neshod, po odrazu 0 z 989.",
+  "dopad": "Pokrytí se zadaným rozevřením mohlo vyjít vyšší. Opraveno 24. 12. 2026.",
+  "skript": "ut_plan.py kuzel, ut_stin.py, ut_stin_odraz.py",
   "id": "ndt-ut-K3"
+ },
+ "ndt-ut-K5": {
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "Kvádr s dírou Ø 10, čára po 8, 4 a 2 mm, 25 míst u dna",
+  "vystup": "40 % / 56 % / 64 % (správně 56 %, x = ±5 je tečna)",
+  "dopad": "Podhodnocení při hrubém kroku.",
+  "skript": "ut_prouzek.py",
+  "id": "ndt-ut-K5"
+ },
+ "ndt-ut-K6": {
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "Tentýž pokus, poloha sondy přesně nad tečnou k díře",
+  "vystup": "místa x = ±5 „pokryto“",
+  "dopad": "Jediné místo přesně na hranici stínu.",
+  "skript": "ut_prouzek.py",
+  "id": "ndt-ut-K6"
  },
  "prohlizec-selftest-K5": {
   "vysledek": "nereprodukovano",

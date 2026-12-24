@@ -725,7 +725,10 @@ materiálu (útlum, struktura, akustická vazba) ani detekovatelnost vad. V okn�
   Numerická tolerance sama neospravedlňuje kolidující polohu sondy: na rovinném pojezdu se
   mezilehlé polohy znovu ověřují. Procento je geometrický podíl, nikoli pravděpodobnost nálezu
   vady. Na ploše, kde sonda stojí, se nepočítá místo, odkud paprsek jen vychází (první
-  rameno); odražený paprsek, který se na plochu vrátí (celý krok), se počítá. Krok zjemni
+  rameno); odražený paprsek, který se na plochu vrátí (celý krok), se počítá. Při zadaném
+  **rozevření svazku** se místo mimo osu paprsku počítá, jen když k němu od sondy vede cesta
+  samým materiálem; místo za dírou nebo kapsou je „ve stínu“ (nepokryto, s důvodem v souhrnu
+  a CSV), cesta, která se hrany nebo díry jen dotkne, je nejistá. Krok zjemni
   a porovnej výsledky; u bodových dotazů jde o podíl bodů, nikoli plochu.
   Zaškrtnuté **Ověřit citlivost na krok** (výchozí, výpočet trvá zhruba o polovinu déle)
   nebo `--konvergence` porovná krok a 2× krok a nahoře v souhrnu napíše zeleně nízkou

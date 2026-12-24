@@ -12,7 +12,7 @@ from build123d import Align, Box, Location
 from conftest import EXAMPLES
 from skodacad import Document, rebuild
 from skodacad.ndt import UT_DISCLAIMER
-from skodacad.ndt.coverage import PERCENT_NOTE, CoverageError
+from skodacad.ndt.coverage import PERCENT_NOTE, SHADOW, SPREAD_NOTE, CoverageError
 from skodacad.ndt.devices import Probe, place
 from skodacad.ndt.geometry import PartGeometry
 from skodacad.ndt.volume_coverage import (
@@ -215,6 +215,28 @@ def test_line_with_explicit_spread_is_supported_and_does_not_make_tolerance_phys
     result = compute_volume(geo, placed, target=target(), mode="line", length_mm=0,
                             scan_step=5, target_step=4, spread_deg=30, tolerance_mm=0)
     assert result.volume("covered") == pytest.approx(800)
+
+
+def test_volume_behind_a_hole_stays_in_the_shadow_of_the_spread_beam():
+    """Sonda 8 mm vedle osy díry Ø 10, rozevření 15°: buňka vlevo pod dírou je v kuželu, ale
+    ve stínu; stejně vzdálená buňka vpravo je volná."""
+    from build123d import Cylinder, Pos, Rot
+
+    drilled = PartGeometry(Pos(0, 0, 20) * Box(100, 60, 40)
+                           - Pos(0, 0, 20) * Rot(90, 0, 0) * Cylinder(5, 80))
+    placed = place(drilled, Probe.straight(6), (8, 0, 40))
+    results = []
+    for x in (0, 14):
+        saved = volume_target(frame={"origin": [x, -1, 0.5], "axis": [0, 1, 0],
+                                     "across": [1, 0, 0]}, length_mm=2,
+                              profile_mm=[[0, 0], [2, 0], [2, 2], [0, 2]])
+        results.append(compute_volume(drilled, placed, target=saved, mode="line", length_mm=0,
+                                      target_step=2, spread_deg=15, tolerance_mm=0))
+    hidden, free = results
+    assert hidden.volume("covered") == 0 and hidden.reasons == [SHADOW]
+    assert free.volume("covered") == pytest.approx(8)
+    summary = hidden.summary()
+    assert SPREAD_NOTE in summary and "zásahy ndt-ut-pokryti 3" in "\n".join(summary)
 
 
 def test_all_uncertain_placements_cannot_cover_known_volume(geo, monkeypatch):

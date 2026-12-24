@@ -1,6 +1,6 @@
 OBLAST: NDT: geometrie, sonda, UT paprsek, pokrytí, návrh poloh, plán dráhy
 
-SHRNUTÍ: Dvanáct modulů v src/skodacad/ndt (asi 5 800 řádků) počítá čistou geometrii nad přesným tělesem: kudy vede paprsek, kam jde přiložit sonda, co paprsek z platných poloh zasáhne, odkud je nejlepší zkoušet a jak má sonda jet. Výsledky jsou jen pohled; do modelu jde studie (oblast, sonda, materiál), zakázané zóny a plán dráhy. Při čtení se našly dvě chyby plánu dráhy (opraveno ve f7d7244) a jeden předpoklad, který může pokrytí nadhodnotit (rozevření svazku nevidí stín za dírou) – ten je k rozhodnutí autora.
+SHRNUTÍ: Dvanáct modulů v src/skodacad/ndt (asi 5 800 řádků) počítá čistou geometrii nad přesným tělesem: kudy vede paprsek, kam jde přiložit sonda, co paprsek z platných poloh zasáhne, odkud je nejlepší zkoušet a jak má sonda jet. Výsledky jsou jen pohled; do modelu jde studie (oblast, sonda, materiál), zakázané zóny a plán dráhy. Při čtení se našly dvě chyby plánu dráhy (opraveno ve f7d7244) a jeden předpoklad, který mohl pokrytí nadhodnotit (rozevření svazku nevidělo stín za dírou) – opraveno 24. 12. 2026 po rozhodnutí autora.
 
 JAK_TO_FUNGUJE:
  • Studie (study.py): záznam v sekci ndt modelu. Otisk dílu part_fingerprint (181-190) je z receptu (parametry, prvky bez názvů, materiál), ne z tvaru. evaluate (243-297) dá stav: neplatná vazba > zastaralá > neúplná > platná; otisk smí změnit jen založení a potvrzení studie. Ověření nese otisk dílu a u objemu i otisk cíle (300-317).
@@ -31,12 +31,10 @@ INVARIANTY_A_PASTI:
  • Paměť přiložení (reuse_placements) smí žít jen po dobu jedné analýzy.
 
 OTEVRENE_BODY:
- • Rozhodnutí autora: má se u rozevření > 0° ověřovat i přímka k vzorku (stín za dírou), nebo stačí upozornění ve výstupu?
  • Zakřivené kontaktní plochy se v návrhu poloh nezkoušejí a zásahy z nich jsou nejvýš nejisté (schválené omezení).
  • Tvarovaná předsádka (08C) odložena; odborná validace NDT-17 nezahájena.
 
 DOPORUCENI:
- • Rozhodnout stín za dírou u rozevření svazku (K3) – jediný nález, který může pokrytí nadhodnotit.
  • Doplnit verzi geometrického jádra do CSV pokrytí, návrhu poloh a plánu (R2) – malá úprava.
 
 NEPRECTENO:

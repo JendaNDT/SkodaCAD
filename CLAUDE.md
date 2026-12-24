@@ -1355,6 +1355,17 @@ je stále odložená; nenahrazovat ji tvrzením o provedeném ručním ověřen�
   x0 = 22 mm (čelo 12 mm před výstupem naráží na převýšení), Y ±40 mm; průřez 15,18 %,
   celý svar 12,2 %.
 
+- **Stín při rozevřeném svazku** (rozhodnutí autora 24. 12. 2026, `ndt-ut-pokryti 3`): místo
+  v kuželu mimo osu se počítá jen s volnou cestou materiálem (`coverage._cone_path`: přímka,
+  u roviny zrcadlení, u zakřivené stěny dohledání bodu odrazu s krokem podle Aitkena – pevný
+  krok u vypuklé stěny kmital a za ohniskem vyduté se vzdaloval). Zastíněné místo smí ještě
+  zasáhnout osa z mezilehlé polohy (`_resolve_axis_hit`), jinak by pokrytí s rozevřením vyšlo
+  menší než bez něj. Důvod `SHADOW` se do `reasons` píše až na konci – neprázdný důvod během
+  výpočtu znamená „nejistý vzorek“. S rozevřením 0° se nic nezměnilo.
+- Rameno svazku končí tam, kde střední paprsek: osa do díry = hlubší místa z této polohy
+  nepokrytá a při hrubém kroku chybí proužek vedle stínu díry (čára po 8 mm: 40 % místo 56 %).
+  Jen podhodnocuje; testy s dírou proto volí krok, u kterého nejbližší poloha míří vedle díry.
+
 ## Známé pasti (NDT knihovna)
 
 - Úhel v jiném materiálu: $\sin\beta / c$ je při stejné předsádce stálé → stačí rychlost

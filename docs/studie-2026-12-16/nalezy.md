@@ -4,9 +4,9 @@ Tento soubor se **nepíše ručně**. Vzniká z `data/nalezy.json` (nálezy čte
 (nezávislé ověření čtením kódu), `data/pokusy.json` (pokusy spuštěním) a `data/moje-pokusy.json`
 (pokusy hlavního modelu). Plná znění, důkazy a skripty jsou v těch souborech a ve složkách `pokusy-*`.
 
-- Nálezů celkem: **160**
-- Ověření čtením: castecne 23, potvrzeno 137
-- Pokusy spuštěním: nereprodukovano 2, reprodukovano 45
+- Nálezů celkem: **162**
+- Ověření čtením: castecne 23, potvrzeno 139
+- Pokusy spuštěním: nereprodukovano 2, reprodukovano 47
 - Vlastní pokusy hlavního modelu: 14 (viz konec souboru)
 
 Význam sloupců: **R** = nesoulad dokumentace a kódu, **K** = riziko nebo chyba chování.
@@ -20,7 +20,7 @@ Pokus: *reprodukovano* = chování se podařilo vyvolat spuštěním; prázdné 
 | `skica-vykres` – Skica a řešič vazeb, měření, řez, mapa tloušťky a výkres | ano | 16 | 16 | 0 | 6 |
 | `session` – ModelSession (otevřený model) a přepočet na pozadí | ano | 11 | 11 | 0 | 6 |
 | `sestavy` – Sestavy: formát, sestavení, vazby, kontroly a okno sestavy | ano | 10 | 10 | 0 | 4 |
-| `ndt-ut` – NDT: geometrie, sonda, UT paprsek, pokrytí, návrh poloh, plán dráhy | ano | 6 | 6 | 0 | 4 |
+| `ndt-ut` – NDT: geometrie, sonda, UT paprsek, pokrytí, návrh poloh, plán dráhy | ano | 8 | 8 | 0 | 6 |
 | `ndt-metody` – NDT: PT, MT, RT, předběžný audit a konstrukční návrh | ano | 15 | 15 | 0 | 7 |
 | `okno` – Hlavní okno: rám, karty, lišta, paleta, strom, pilulka, hledání | ano | 13 | 13 | 0 | 6 |
 | `prohlizec-selftest` – 3D prohlížeč OCCT, spuštění aplikace a self-test | ano | 12 | 12 | 0 | 1 |
@@ -126,8 +126,10 @@ Pokus: *reprodukovano* = chování se podařilo vyvolat spuštěním; prázdné 
 | `ndt-ut-R2` | nizka | Verzi jádra vypisuje jen skodacad paprsek a zpráva auditu. Souhrn ani CSV pokrytí, návrhu poloh a plánu ji nenesou (mají otisk dílu a verze ostatních algoritmů). | **potvrzeno** – Slovník předpokladů ve skutečném CSV z příkazu pokryti obsahuje otisk dílu a verze ndt-ut-paprsek a ndt-ut-pokryti, verzi jádra ne. |  |
 | `ndt-ut-K1` | vysoka | OPRAVENO v f7d7244. Úseky bez přínosu: první zásah se přiřazoval nejbližší poloze celého plánu, ne průchodu, který vzorek pokryl. U dvou úhlů z téže plochy se zásahy druhého průchodu připsaly prvnímu; příkaz „Smazat úseky bez přínosu“ pak smazal potřebné úseky, ač sliboval, že se pokrytí nezmenší. | **potvrzeno** – Reprodukováno a opraveno (f7d7244), nový test na starém kódu selže. | **reprodukovano** – Uživatel mohl podle rady programu smazat půlku účinného plánu. Opraveno v f7d7244. |
 | `ndt-ut-K2` | stredni | OPRAVENO v f7d7244. Odolnost plánu (posun řádků o ± půl rozteče) posouvala řádky podle směru jízdy. Cik-cak řádky jedou střídavě, takže se dvojice řádků srazily na jedno místo a vedle vznikla mezera; číslo vycházelo příliš nízko. Žádný test odolnost nepočítal. | **potvrzeno** – Reprodukováno a opraveno (f7d7244), nový test na starém kódu selže. | **reprodukovano** – Odolnost vypadala o polovinu horší, než je. Opraveno v f7d7244. |
-| `ndt-ut-K3` | stredni | Rozevření svazku větší než 0° nevidí stín: vzorek uvnitř kužele se označí „geometricky pokryto“, i když přímka od sondy k němu prochází dírou. Ověřuje se jen střední paprsek. Výchozí rozevření je 0°, takže se to týká jen výslovně zadaného rozevření. Souhrn ani dokumentace na to neupozorňují. | **potvrzeno** – Reprodukováno pokusem; zásah uvnitř fyzického poloměru se bere jako jistý bez kontroly přímky k vzorku. | **reprodukovano** – Pokrytí se zadaným rozevřením může vyjít vyšší. Při výchozím rozevření 0° se to neděje. |
+| `ndt-ut-K3` | stredni | OPRAVENO 24. 12. 2026 (rozhodnutí autora, ndt-ut-pokryti 3). Rozevření svazku větší než 0° nevidělo stín: vzorek uvnitř kužele se označil „geometricky pokryto“, i když přímka od sondy k němu prochází dírou. Ověřoval se jen střední paprsek. Výchozí rozevření je 0°, takže se to týkalo jen výslovně zadaného rozevření. | **potvrzeno** – Reprodukováno a po rozhodnutí autora opraveno, nové testy na starém kódu selžou. | **reprodukovano** – Pokrytí se zadaným rozevřením mohlo vyjít vyšší. Opraveno 24. 12. 2026. |
 | `ndt-ut-K4` | nizka | Kontrola zakázaných označení hledá 12 přesných slovních spojení jen v src/**/*.py a README.md. Jinou formulaci téhož slibu ani text v ukázkách, poznámkách vydání (workflow) a ostatních dokumentech nezachytí – to hlídá jen postup. | **potvrzeno** – Test prochází jen src/**/*.py a README.md a hledá přesná spojení. V ukázkách, balení, workflow a docs/ndt/README.md se dnes žádné ze čtyř UT označení nenašlo. |  |
+| `ndt-ut-K5` | nizka | Při hrubém kroku pojezdu po čáře chybí proužek těsně vedle stínu díry: osa nejbližší polohy míří do díry a její rameno tam končí, takže místa hlouběji se z ní nehledají, a další poloha je už za tolerancí. Čára po 8 mm dala 40 % místo 56 %, po 4 mm správně. Pokrytí to jen podhodnocuje a zjemnění kroku to spraví; porovnání citlivosti na krok na to upozorní. | **potvrzeno** – Reprodukováno pokusem, neopraveno. | **reprodukovano** – Podhodnocení při hrubém kroku. |
+| `ndt-ut-K6` | nizka | Osa paprsku, která se díry přesně dotkne, se počítá jako jistá („pokryto“), ač pravidlo projektu má tečný dotyk za nejistý. Úsek v materiálu nese jen důvody na svém začátku a konci, ne dotyk cestou. Projeví se jen v jediném místě přesně na tečně (x = ±5 u díry Ø 10). | **potvrzeno** – Reprodukováno pokusem, neopraveno. | **reprodukovano** – Jediné místo přesně na hranici stínu. |
 
 ## ndt-metody – NDT: PT, MT, RT, předběžný audit a konstrukční návrh
 
