@@ -183,6 +183,63 @@ def test_useless_segments_go_without_losing_coverage(weld, slice_plan):
     assert not again.useless_segments()
 
 
+def test_two_angles_from_one_face_keep_segments_that_cover_alone():
+    """Průchody 45° a 70° z téže plochy mají polohy na stejných místech. Dno desky zasáhne
+    jen 45°, čelo x = 55 ve výšce 15 mm jen 70° – žádný průchod není „bez přínosu“ (dřív se
+    zásahy druhého připsaly prvnímu a jeho smazání ubralo polovinu pokrytí)."""
+    from dataclasses import replace
+
+    geo = PartGeometry(Pos(0, 0, 10) * Box(110, 40, 20))
+    top = face_at(geo.part, 0, 0, 20)
+    points = [(0.0, y, 0.0) for y in (-10.0, 0.0, 10.0)]
+    points += [(55.0, y, 15.0) for y in (-10.0, 0.0, 10.0)]
+    planner = Planner(geo, Probe.angle(25, 12, 20, 7, beam_angle=45, bounces=0), points=points,
+                      options=PlanOptions(pattern="toward", row_step_mm=10, check_step_mm=10))
+    result = planner.run([PassSpec(top, (0, 0, 20), 0.0, 45.0, 0),
+                          PassSpec(top, (0, 0, 20), 0.0, 70.0, 0)])
+    assert result.coverage.covered == 100
+    hits = result.coverage.segment_hits(result.check)
+    assert [sum(n for (p, _), n in hits.items() if p == k) for k in (0, 1)] == [3, 3]
+    useless = set(result.useless_segments())
+    kept = replace(result.plan, passes=tuple(
+        replace(plan_pass, segments=tuple(s for j, s in enumerate(plan_pass.segments)
+                                          if (i, j) not in useless))
+        for i, plan_pass in enumerate(result.plan.passes)))
+    assert planner.evaluate(kept, [top, top]).coverage.covered == 100
+
+
+def test_robustness_moves_all_rows_the_same_way():
+    """Odolnost = celý plán posunutý o ± půl rozteče. Řádky jedou cik-cak; posun podle směru
+    jízdy by sousední řádky srazil k sobě (dřív 36,9 % místo 65,6 %). Kontrola: nezávisle
+    posunutý plán, a posunuté pásy mají stále rozestup jedné rozteče."""
+    from dataclasses import replace
+
+    from skodacad.ndt.plan import PlanSegment
+
+    geo = PartGeometry(Pos(0, 0, 10) * Box(60, 60, 20))
+    top, bottom = face_at(geo.part, 0, 0, 20), face_at(geo.part, 0, 0, 0)
+    options = PlanOptions(pattern="toward", row_step_mm=10, check_step_mm=10,
+                          target_step_mm=10, robustness=True)
+    planner = Planner(geo, Probe.straight(10), faces=[bottom], options=options)
+    result = planner.run([PassSpec(top, (0, 0, 20), 0.0, 0.0, 0)])
+    rows = result.plan.passes[0].segments
+    assert len(rows) == 5 and rows[0].start[0] * rows[1].start[0] < 0  # tam a zpět
+
+    plain = Planner(geo, Probe.straight(10), faces=[bottom],
+                    options=replace(options, robustness=False))
+    expected = []
+    for shift in (5.0, -5.0):
+        def moved(point, shift=shift):
+            return (point[0], point[1] + shift, point[2])
+
+        plan = replace(result.plan, passes=(replace(result.plan.passes[0], segments=tuple(
+            PlanSegment(moved(s.start), moved(s.end)) for s in rows)),))
+        check = plain.check(plan, [top], margins=False)
+        expected.append(plain.coverage(plan, check, [top]).covered)
+    assert result.coverage.robustness == pytest.approx((min(expected), max(expected)))
+    assert min(expected) > 0.7 * result.coverage.covered
+
+
 def test_forbidden_zone_shortens_rows_and_route_never_enters_it(weld, slice_plan):
     """Upínka za sondou (x 58–62 mm): tělo sondy dlouhé 40 mm do ní vjede, když je výstupní
     bod dál než x = 30 mm – řádky skončí u 30 mm a žádný bod trasy zónu nezasáhne."""

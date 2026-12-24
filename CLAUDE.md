@@ -1443,6 +1443,11 @@ je stále odložená; nenahrazovat ji tvrzením o provedeném ručním ověřen�
 - **Úsek bez přínosu** = žádný vzorek nemá první zásah z jeho polohy
   (`PlanCoverage.segment_hits`). Smazání všech takových úseků pokrytí nezmenší (první zásah
   každého vzorku zůstane) – `remove_ndt_useless_segments`, pak nový výpočet to ověří.
+- První zásah patří **průchodu, který vzorek pokryl** (`_first_positions` z map průchodů),
+  a úseku, v jehož pásu sonda stála – ne nejbližší poloze celého plánu: dva úhly z téže plochy
+  mají polohy na stejných místech a smazání „bez přínosu“ pak ubralo pokrytí (100 → 50 %).
+  Odolnost posouvá všechny řádky **stejným směrem** (`_region`, `side`): cik-cak řádky mají
+  opačný směr jízdy a napříč by mířilo střídavě (36,9 % místo 65,6 %). Algoritmus plánu 2.
 - Zóny platí jen pro plán: ruční přiložení v zóně panel jen upozorní
   (`ndt_placement_zone` přes sdílené `plan.zone_hit`), *Spočítat pokrytí* a návrh poloh je
   nezohledňují.
