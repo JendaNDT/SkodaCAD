@@ -739,5 +739,247 @@
   "zduvodneni": "Citované věty v textu jsou a P8.5 je opravdu vydané (PR #119, e7f5e6d, všech pět běhů na main úspěšných). V CLAUDE.md je ale ř. 114–116 výslovně označuje za průběžné předslučovací stavy, před kterými má přednost protokol vydání, takže tam nejde o rozpor, jen o text navíc. Bez takové poznámky zůstaly věty v roadmapě (ř. 387–388 a ještě ř. 400), přestože její vlastní tabulka na ř. 75 uvádí P8.5 jako ověřeně vydané.",
   "dukaz": "CLAUDE.md:98, :110–112 a :114–116; docs/roadmapa-vyvoje.md:387–388, :400, :45, :75; docs/p8-5-overeni-vydani.md:3–4; gh api pulls/119 (merged 2026-11-04T21:25:53Z, e7f5e6d); gh api actions/runs pro e7f5e6d = 5× success",
   "opravene_zneni": "Věty o nevydané P8.5 zůstaly bez opravy v docs/roadmapa-vyvoje.md:387–388 („Aktuální úplné CI a vydání ještě zbývají … dosud nevydáno“) a :400 („Aktuální Windows/PR/MAIN a vydání zbývají“), přestože týž soubor na ř. 45 a 75 uvádí P8.5 jako ověřeně vydané (PR #119, e7f5e6d). V CLAUDE.md:98 a :110–112 podobné věty také zůstaly, tam je ale ř. 114–116 výslovně řadí mezi průběžné předslučovací stavy, před kterými má přednost protokol vydání; v CLAUDE.md tedy nejde o rozpor, jen o text, který lze zkrátit."
+ },
+ "ndt-ut-R1": {
+  "vysledek": "potvrzeno",
+  "zduvodneni": "V kódu je `effective = requested & part`. Pokus: zpomalení se opakováním neprojevilo, jde tedy jen o odchylku od pravidla.",
+  "dukaz": "welds.py:261; ut_prunik.out",
+  "id": "ndt-ut-R1"
+ },
+ "ndt-ut-R2": {
+  "vysledek": "potvrzeno",
+  "zduvodneni": "Slovník předpokladů ve skutečném CSV z příkazu pokryti obsahuje otisk dílu a verze ndt-ut-paprsek a ndt-ut-pokryti, verzi jádra ne.",
+  "dukaz": "coverage.py (assumptions v _evaluate_samples); audit.py:135",
+  "id": "ndt-ut-R2"
+ },
+ "ndt-ut-K1": {
+  "vysledek": "potvrzeno",
+  "zduvodneni": "Reprodukováno a opraveno (f7d7244), nový test na starém kódu selže.",
+  "dukaz": "tests/test_ndt_plan.py::test_two_angles_from_one_face_keep_segments_that_cover_alone",
+  "id": "ndt-ut-K1"
+ },
+ "ndt-ut-K2": {
+  "vysledek": "potvrzeno",
+  "zduvodneni": "Reprodukováno a opraveno (f7d7244), nový test na starém kódu selže.",
+  "dukaz": "tests/test_ndt_plan.py::test_robustness_moves_all_rows_the_same_way",
+  "id": "ndt-ut-K2"
+ },
+ "ndt-ut-K3": {
+  "vysledek": "potvrzeno",
+  "zduvodneni": "Reprodukováno pokusem; zásah uvnitř fyzického poloměru se bere jako jistý bez kontroly přímky k vzorku.",
+  "dukaz": "coverage.py:496-500; ut_kuzel.out",
+  "id": "ndt-ut-K3"
+ },
+ "ndt-ut-K4": {
+  "vysledek": "potvrzeno",
+  "zduvodneni": "Test prochází jen src/**/*.py a README.md a hledá přesná spojení. V ukázkách, balení, workflow a docs/ndt/README.md se dnes žádné ze čtyř UT označení nenašlo.",
+  "dukaz": "tests/test_ndt_scope.py:62-77; grep 24. 12. 2026",
+  "id": "ndt-ut-K4"
+ },
+ "prohlizec-selftest-R1": {
+  "vysledek": "potvrzeno",
+  "zduvodneni": "Všechny tři PR jsou sloučené v historii main.",
+  "dukaz": "git log: 68df322, 69c9b5f, 06de9f5",
+  "id": "prohlizec-selftest-R1"
+ },
+ "prohlizec-selftest-R2": {
+  "vysledek": "potvrzeno",
+  "zduvodneni": "Na Macu se zakládá Aspect_NeutralWindow; _as_capsule se volá jen ve Windows.",
+  "dukaz": "gui/viewer.py:1833-1841",
+  "id": "prohlizec-selftest-R2"
+ },
+ "prohlizec-selftest-R3": {
+  "vysledek": "potvrzeno",
+  "zduvodneni": "Extra dev = pytest a ruff, PySide6 je v extra gui.",
+  "dukaz": "pyproject.toml",
+  "id": "prohlizec-selftest-R3"
+ },
+ "prohlizec-selftest-R4": {
+  "vysledek": "potvrzeno",
+  "zduvodneni": "Poznámka vydání stále říká, že verze není ověřená na skutečném Macu.",
+  "dukaz": ".github/workflows/macos.yml:179",
+  "id": "prohlizec-selftest-R4"
+ },
+ "prohlizec-selftest-R5": {
+  "vysledek": "potvrzeno",
+  "zduvodneni": "16 importů OCP/build123d v app.py (vše self-test) a jeden v drawing_preview.py.",
+  "dukaz": "gui/app.py; gui/drawing_preview.py:4",
+  "id": "prohlizec-selftest-R5"
+ },
+ "prohlizec-selftest-R6": {
+  "vysledek": "potvrzeno",
+  "zduvodneni": "Čtyři scénáře čtou viewer._view.Proj() bez kontroly ready. Jen čtení, bez 3D nespuštěno.",
+  "dukaz": "gui/app.py:4213, 4323, 4436, 4552",
+  "id": "prohlizec-selftest-R6"
+ },
+ "prohlizec-selftest-K1": {
+  "vysledek": "potvrzeno",
+  "zduvodneni": "faulthandler se zapíná jen v self-testu, balíček je bez konzole.",
+  "dukaz": "gui/app.py:153, 157; packaging/skodacad.spec (console=False)",
+  "id": "prohlizec-selftest-K1"
+ },
+ "prohlizec-selftest-K2": {
+  "vysledek": "potvrzeno",
+  "zduvodneni": "308 přístupů a 64 funkcí souhlasí; v testech se skutečně volá 9 z nich.",
+  "dukaz": "gui/app.py; tests/",
+  "id": "prohlizec-selftest-K2"
+ },
+ "prohlizec-selftest-K3": {
+  "vysledek": "potvrzeno",
+  "zduvodneni": "Výjimka v 3D části přeskočí 34 pozdějších scénářů; zpráva pak nese jediný řádek ✗.",
+  "dukaz": "gui/app.py:2269; packaging/skodacad-gui.py",
+  "id": "prohlizec-selftest-K3"
+ },
+ "prohlizec-selftest-K4": {
+  "vysledek": "potvrzeno",
+  "zduvodneni": "Výsledek dump se jen vypíše, neznámá varianta probe_drawing se nakreslí jako výchozí.",
+  "dukaz": "gui/app.py (kreslení značek)",
+  "id": "prohlizec-selftest-K4"
+ },
+ "prohlizec-selftest-K5": {
+  "vysledek": "castecne",
+  "zduvodneni": "Pokus se skutečným časovačem: otevřený je vždy nejvýš jeden dialog, protože časovač se během vlastní obsluhy znovu nespustí.",
+  "dukaz": "panely2.out",
+  "opravene_zneni": "Dialogy se nevrší. Trvalá chyba v _poll se ale může po každém zavření hlásit znovu.",
+  "id": "prohlizec-selftest-K5"
+ },
+ "prohlizec-selftest-K6": {
+  "vysledek": "potvrzeno",
+  "zduvodneni": "Filtry cest README ani docs/ndt neobsahují, balíček je přitom přibaluje.",
+  "dukaz": ".github/workflows/windows.yml, macos.yml; packaging/skodacad.spec",
+  "id": "prohlizec-selftest-K6"
+ },
+ "panely-R1": {
+  "vysledek": "potvrzeno",
+  "zduvodneni": "Třída Wizard má set_states, vlastní update nemá.",
+  "dukaz": "gui/ndt_wizard.py; CLAUDE.md:856 a 871",
+  "id": "panely-R1"
+ },
+ "panely-R2": {
+  "vysledek": "potvrzeno",
+  "zduvodneni": "PR jsou sloučené, text CLAUDE.md je „v PR“.",
+  "dukaz": "git log main; CLAUDE.md, tabulka Plán",
+  "id": "panely-R2"
+ },
+ "panely-R3": {
+  "vysledek": "potvrzeno",
+  "zduvodneni": "Vypsáno: PT 1234,567 → „1234,57“, 0,1234567 → „0,123457“; RT ponechá 1234,567.",
+  "dukaz": "panely.out",
+  "id": "panely-R3"
+ },
+ "panely-R4": {
+  "vysledek": "potvrzeno",
+  "zduvodneni": "Pole sondy jsou QDoubleSpinBox se 2 (frekvence a měnič 1) desetinnými místy.",
+  "dukaz": "gui/probe_dialog.py",
+  "id": "panely-R4"
+ },
+ "panely-R5": {
+  "vysledek": "potvrzeno",
+  "zduvodneni": "Kromě viewer.py importuje OCP/build123d app.py (self-test) a drawing_preview.py.",
+  "dukaz": "gui/app.py; gui/drawing_preview.py:4",
+  "id": "panely-R5"
+ },
+ "panely-K1": {
+  "vysledek": "potvrzeno",
+  "zduvodneni": "preview() počítá variantu synchronně při změně výběru řádku. Čtením, doba neměřena.",
+  "dukaz": "gui/design_panel.py:322, 496-497, 598-610",
+  "id": "panely-K1"
+ },
+ "panely-K2": {
+  "vysledek": "potvrzeno",
+  "zduvodneni": "Reprodukováno v dialogu Sonda; editor cíle stejnou cestou jen čtením.",
+  "dukaz": "panely.out",
+  "id": "panely-K2"
+ },
+ "panely-K3": {
+  "vysledek": "potvrzeno",
+  "zduvodneni": "Reprodukováno: jádro rozsah 40:105:20 přijme (40, 60, 80, 100), dialog ho odmítne.",
+  "dukaz": "panely.out",
+  "id": "panely-K3"
+ },
+ "panely-K4": {
+  "vysledek": "potvrzeno",
+  "zduvodneni": "Reprodukováno s náhradním vláknem: AttributeError 'NoneType' … 'wait'.",
+  "dukaz": "panely2.out; gui/assistant_panel.py (shutdown)",
+  "id": "panely-K4"
+ },
+ "panely-K5": {
+  "vysledek": "potvrzeno",
+  "zduvodneni": "Reprodukováno: Enter v poli jen pro čtení u ukázky promenne_zaobleni.json uloží prvek a přidá krok Zpět.",
+  "dukaz": "panely.out",
+  "id": "panely-K5"
+ },
+ "panely-K6": {
+  "vysledek": "castecne",
+  "zduvodneni": "start_plan opravdu vyhodí chybu mimo _apply, ale akce je dostupná jen s platným odhadem.",
+  "dukaz": "panely2.out; gui/ndt_panel.py:2216",
+  "opravene_zneni": "Běžným klikem se k chybě uživatel nedostane; jde o chybějící pojistku.",
+  "id": "panely-K6"
+ },
+ "dokumentace-R12": {
+  "vysledek": "potvrzeno",
+  "zduvodneni": "P6.16 oba kandidáty uzavírá jako meze, formát je dnes 38.",
+  "dukaz": "docs/p6-16-…; document.py",
+  "id": "dokumentace-R12"
+ },
+ "dokumentace-R13": {
+  "vysledek": "potvrzeno",
+  "zduvodneni": "967 řádků / 41 308 B proti 1029 / 43 099 B, 122 odlišných řádků.",
+  "dukaz": "docs/VYZKUM_3D_CAD.md; docs/zprava-hluboky-vyzkum.md",
+  "id": "dokumentace-R13"
+ },
+ "dokumentace-R14": {
+  "vysledek": "potvrzeno",
+  "zduvodneni": "Protokol P0 a pozdější ověření na M4 existují, bod je dál nezaškrtnutý.",
+  "dukaz": "docs/p0-rucni-overeni-macos-2026-10-20.md; CLAUDE.md, Plán",
+  "id": "dokumentace-R14"
+ },
+ "dokumentace-R15": {
+  "vysledek": "potvrzeno",
+  "zduvodneni": "119 modulů, 29 chybí v tabulce; workflow je 11, tabulka jmenuje dva.",
+  "dukaz": "src/skodacad; .github/workflows",
+  "id": "dokumentace-R15"
+ },
+ "dokumentace-R16": {
+  "vysledek": "potvrzeno",
+  "zduvodneni": "Podbody hotové a sloučené, nadřazené body nezaškrtnuté.",
+  "dukaz": "CLAUDE.md, Plán",
+  "id": "dokumentace-R16"
+ },
+ "dokumentace-K1": {
+  "vysledek": "potvrzeno",
+  "zduvodneni": "GitHub vrací protected: false a žádné rulesets.",
+  "dukaz": "gh api repos/…/branches/main, /rulesets",
+  "id": "dokumentace-K1"
+ },
+ "dokumentace-K2": {
+  "vysledek": "potvrzeno",
+  "zduvodneni": "Filtry cest dokumentaci vynechávají.",
+  "dukaz": ".github/workflows/windows.yml, macos.yml",
+  "id": "dokumentace-K2"
+ },
+ "dokumentace-K3": {
+  "vysledek": "potvrzeno",
+  "zduvodneni": "Do pokynu AI jde celý oddíl README, test hlídá jen dva nadpisy.",
+  "dukaz": "assistant.py; tests/test_assistant.py",
+  "id": "dokumentace-K3"
+ },
+ "dokumentace-K4": {
+  "vysledek": "potvrzeno",
+  "zduvodneni": "Stav žije na třech místech a zapisuje se před sloučením (CLAUDE.md má 218 550 B).",
+  "dukaz": "CLAUDE.md; docs/roadmapa-vyvoje.md; README.md",
+  "id": "dokumentace-K4"
+ },
+ "dokumentace-K5": {
+  "vysledek": "potvrzeno",
+  "zduvodneni": "Vydání se smaže a teprve pak založí; starší vydání k návratu není (jen dvě značky).",
+  "dukaz": ".github/workflows/windows.yml, macos.yml",
+  "id": "dokumentace-K5"
+ },
+ "dokumentace-K6": {
+  "vysledek": "potvrzeno",
+  "zduvodneni": "Reprodukováno: uložení nastavení AI nad poškozeným souborem ztratí ostatní položky.",
+  "dukaz": "panely.out",
+  "id": "dokumentace-K6"
  }
 }

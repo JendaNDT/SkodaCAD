@@ -42,6 +42,35 @@ def copy(src, dst):
     shutil.copyfile(src, dst)
 
 
+def save(name, value):
+    with open(os.path.join(SRC, name), "w", encoding="utf-8") as handle:
+        json.dump(value, handle, ensure_ascii=False, indent=1)
+
+
+def merge():
+    """Přidá ruční doplněk (doplnek.py) k datům, která sber.py a verdikty.py právě přepsaly."""
+    maps, findings = load("mapy.json", {}), load("nalezy.json", [])
+    known = {f["id"] for f in findings}
+    for key, area in load("mapy-doplnek.json", {}).items():
+        maps[key] = area
+        for letter, kind, name in (("R", "rozpor", "rozpory"), ("K", "riziko", "rizika")):
+            for j, item in enumerate(area.get(name) or [], 1):
+                if f"{key}-{letter}{j}" not in known:
+                    findings.append({"id": f"{key}-{letter}{j}", "druh": kind, "oblast": area["oblast"], **item})
+        lines = [f"OBLAST: {area['oblast']}", "", f"SHRNUTÍ: {area['shrnuti']}"]
+        for name in ("jak_to_funguje", "vstupni_body", "invarianty_a_pasti", "otevrene_body", "doporuceni", "neprecteno"):
+            lines += ["", f"{name.upper()}:", *(f" • {x}" for x in area[name])]
+        lines += ["", f"TESTY: {area['testy']}", "", "KLÍČOVÉ SOUBORY:"]
+        lines += [f" • {f['soubor']} [{f['precteno']}] – {f['uloha']}" for f in area["klicove_soubory"]]
+        lines += ["", "ROZPORY A RIZIKA: viz nalezy.md", ""]
+        with open(os.path.join(SRC, f"mapa-{key}.txt"), "w", encoding="utf-8") as handle:
+            handle.write("\n".join(lines))
+    save("mapy.json", maps)
+    save("nalezy.json", findings)
+    save("verdikty.json", {**load("verdikty.json", {}), **load("verdikty-doplnek.json", {})})
+    save("pokusy.json", {**load("pokusy.json", {}), **load("pokusy-doplnek.json", {})})
+
+
 def cell(text, limit=None):
     text = " ".join(str(text or "").split()).replace("|", "\\|")
     if limit and len(text) > limit:
@@ -57,6 +86,9 @@ def main():
     subprocess.run(["python3", os.path.join(SRC, "verdikty.py"), "stav"], check=True, capture_output=True)
     subprocess.run(["python3", os.path.join(SRC, "sber.py"), "stav"], check=False, capture_output=True)
 
+    subprocess.run(["python3", os.path.join(SRC, "doplnek.py")], check=True, capture_output=True)
+    merge()
+
     for sub in ("data", "mapy", "nastroje", "pokusy-agentu", "pokusy-moje", "behy"):
         shutil.rmtree(os.path.join(DST, sub), ignore_errors=True)
 
@@ -67,7 +99,7 @@ def main():
         if os.path.getsize(path) > 0:
             copy(path, os.path.join(DST, "mapy", os.path.basename(path)))
     for name in ("sber.py", "verdikty.py", "davka.py", "davka_pokusy.py", "pokryti.py", "uloz.py",
-                 "ctenari.js", "overeni.js", "pokusy.js"):
+                 "ctenari.js", "overeni.js", "pokusy.js", "doplnek.py"):
         if os.path.exists(os.path.join(SRC, name)):
             copy(os.path.join(SRC, name), os.path.join(DST, "nastroje", name))
     for path in sorted(glob.glob(os.path.join(SRC, "davka-*.json")) + glob.glob(os.path.join(SRC, "pokusy-davka-*.json"))):
@@ -80,6 +112,8 @@ def main():
                  "nahled_harness.py", "selftest_stopky.py"):
         if os.path.exists(os.path.join(SRC, name)):
             copy(os.path.join(SRC, name), os.path.join(DST, "pokusy-moje", name))
+    for path in sorted(glob.glob(os.path.join(SRC, "pokusy2", "*.py")) + glob.glob(os.path.join(SRC, "pokusy2", "*.out"))):
+        copy(path, os.path.join(DST, "pokusy-moje", os.path.basename(path)))
     for path in sorted(glob.glob(os.path.join(SRC, "zavit", "*.txt"))):
         copy(path, os.path.join(DST, "pokusy-moje", "zavit-" + os.path.basename(path)))
     extra = {
@@ -109,12 +143,12 @@ def main():
         "# Nálezy studie ŠkodaCAD – přehled (generováno `nastroje/uloz.py`)",
         "",
         "Tento soubor se **nepíše ručně**. Vzniká z `data/nalezy.json` (nálezy čtenářů), `data/verdikty.json`",
-        "(nezávislé ověření čtením kódu), `data/pokusy.json` (pokusy agentů spuštěním) a `data/moje-pokusy.json`",
+        "(nezávislé ověření čtením kódu), `data/pokusy.json` (pokusy spuštěním) a `data/moje-pokusy.json`",
         "(pokusy hlavního modelu). Plná znění, důkazy a skripty jsou v těch souborech a ve složkách `pokusy-*`.",
         "",
         f"- Nálezů celkem: **{len(findings)}**",
         "- Ověření čtením: " + ", ".join(f"{k} {v}" for k, v in sorted(count_v.items())),
-        "- Pokusy agentů: " + (", ".join(f"{k} {v}" for k, v in sorted(count_t.items())) or "žádné"),
+        "- Pokusy spuštěním: " + (", ".join(f"{k} {v}" for k, v in sorted(count_t.items())) or "žádné"),
         f"- Vlastní pokusy hlavního modelu: {len(mine)} (viz konec souboru)",
         "",
         "Význam sloupců: **R** = nesoulad dokumentace a kódu, **K** = riziko nebo chyba chování.",
@@ -144,7 +178,7 @@ def main():
             verdict = verdicts.get(fid)
             trial = trials.get(fid)
             own = mine.get(fid)
-            claim = finding.get("skutecnost") or finding.get("tvrzeni") or ""
+            claim = finding.get("skutecnost") or finding.get("popis") or finding.get("tvrzeni") or ""
             v_text = "čeká"
             if verdict:
                 v_text = f"**{verdict['vysledek']}** – {cell(verdict.get('opravene_zneni') or verdict.get('zduvodneni'), 360)}"

@@ -1408,5 +1408,57 @@
   "popis": "Nastavení AI včetně uloženého klíče se zapisuje přímo do cílového souboru `~/SkodaCAD/nastaveni.json`, bez dočasného souboru a výměny. Přerušený zápis nechá soubor poškozený a další uložení ho tiše nahradí novým základem, takže ostatní položky souboru zmizí. Model, sestava a knihovna sond přitom bezpečný zápis mají.",
   "dukaz": "src/skodacad/assistant.py:86–94 (`path.write_text`; při nečitelném souboru `data = {}`); pro srovnání src/skodacad/document.py:79–98 a src/skodacad/ndt/library.py:427 (zápis do dočasného souboru)",
   "zavaznost": "nizka"
+ },
+ {
+  "id": "ndt-ut-R1",
+  "druh": "rozpor",
+  "oblast": "NDT: geometrie, sonda, UT paprsek, pokrytí, návrh poloh, plán dráhy",
+  "tvrzeni": "Průnik v NDT jen přes geometry._common (SetNonDestructive).",
+  "zdroj_tvrzeni": "CLAUDE.md, Známé pasti (NDT geometrické jádro)",
+  "skutecnost": "Cílový objem se s dílem protíná běžným operátorem build123d `requested & part`, ne přes _common. Volá se při každém přepočtu dílu se svarem i v každé analýze.",
+  "dukaz": "src/skodacad/ndt/welds.py:261; volá ho study.evaluate (243), access.target_box (431), volume_coverage._sample_volume (220)",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "ndt-ut-R2",
+  "druh": "rozpor",
+  "oblast": "NDT: geometrie, sonda, UT paprsek, pokrytí, návrh poloh, plán dráhy",
+  "tvrzeni": "ALGORITHM = „ndt-geometrie 1“ – verze algoritmu (do protokolu).",
+  "zdroj_tvrzeni": "src/skodacad/ndt/geometry.py:22; docs/ndt/04-zavazne-vymezeni-ut.md, Výsledky a jejich význam („Uvádět použitou verzi geometrie“)",
+  "skutecnost": "Verzi jádra vypisuje jen skodacad paprsek a zpráva auditu. Souhrn ani CSV pokrytí, návrhu poloh a plánu ji nenesou (mají otisk dílu a verze ostatních algoritmů).",
+  "dukaz": "src/skodacad/ndt/audit.py:135, 156; src/skodacad/cli.py:403; coverage.py – slovník assumptions v _evaluate_samples; vlastní CSV z příkazu pokryti",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "ndt-ut-K1",
+  "druh": "riziko",
+  "oblast": "NDT: geometrie, sonda, UT paprsek, pokrytí, návrh poloh, plán dráhy",
+  "popis": "OPRAVENO v f7d7244. Úseky bez přínosu: první zásah se přiřazoval nejbližší poloze celého plánu, ne průchodu, který vzorek pokryl. U dvou úhlů z téže plochy se zásahy druhého průchodu připsaly prvnímu; příkaz „Smazat úseky bez přínosu“ pak smazal potřebné úseky, ač sliboval, že se pokrytí nezmenší.",
+  "dukaz": "původní plan.py:1479-1495 (_first_positions); session.py:4478-4494 (remove_ndt_useless_segments); pokusy-moje/ut_dva_uhly.out",
+  "zavaznost": "vysoka"
+ },
+ {
+  "id": "ndt-ut-K2",
+  "druh": "riziko",
+  "oblast": "NDT: geometrie, sonda, UT paprsek, pokrytí, návrh poloh, plán dráhy",
+  "popis": "OPRAVENO v f7d7244. Odolnost plánu (posun řádků o ± půl rozteče) posouvala řádky podle směru jízdy. Cik-cak řádky jedou střídavě, takže se dvojice řádků srazily na jedno místo a vedle vznikla mezera; číslo vycházelo příliš nízko. Žádný test odolnost nepočítal.",
+  "dukaz": "původní plan.py:1314-1333 (_region); docs/ndt/18-navrh-etapa-10.md:164; pokusy-moje/ut_odolnost.out",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "ndt-ut-K3",
+  "druh": "riziko",
+  "oblast": "NDT: geometrie, sonda, UT paprsek, pokrytí, návrh poloh, plán dráhy",
+  "popis": "Rozevření svazku větší než 0° nevidí stín: vzorek uvnitř kužele se označí „geometricky pokryto“, i když přímka od sondy k němu prochází dírou. Ověřuje se jen střední paprsek. Výchozí rozevření je 0°, takže se to týká jen výslovně zadaného rozevření. Souhrn ani dokumentace na to neupozorňují.",
+  "dukaz": "src/skodacad/ndt/coverage.py:496-500 (zásah uvnitř physical_radius se bere bez ověření přímky); docs/ndt/11-navrh-etapa-06.md:85-86; pokusy-moje/ut_kuzel.out",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "ndt-ut-K4",
+  "druh": "riziko",
+  "oblast": "NDT: geometrie, sonda, UT paprsek, pokrytí, návrh poloh, plán dráhy",
+  "popis": "Kontrola zakázaných označení hledá 12 přesných slovních spojení jen v src/**/*.py a README.md. Jinou formulaci téhož slibu ani text v ukázkách, poznámkách vydání (workflow) a ostatních dokumentech nezachytí – to hlídá jen postup.",
+  "dukaz": "tests/test_ndt_scope.py:62-77",
+  "zavaznost": "nizka"
  }
 ]

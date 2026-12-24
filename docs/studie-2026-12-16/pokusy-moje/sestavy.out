@@ -1,0 +1,15 @@
+== K1 Zpět po Uložit jako jinam
+před: {('krabicka',): 'ok', ('vicko',): 'ok', ('nozicka_1',): 'ok', ('nozicka_2',): 'ok', ('nozicka_3',): 'ok', ('nozicka_4',): 'ok'}
+po uložení jinam: {('krabicka',): 'ok', ('vicko',): 'ok', ('nozicka_1',): 'ok', ('nozicka_2',): 'ok', ('nozicka_3',): 'ok', ('nozicka_4',): 'ok'}
+po Zpět: {('krabicka',): 'missing', ('vicko',): 'missing', ('nozicka_1',): 'missing', ('nozicka_2',): 'missing', ('nozicka_3',): 'missing', ('nozicka_4',): 'missing'} complete = False
+cesty: ['../krabicka.json', 'dily/vicko.json', 'dily/nozicka.json', 'dily/nozicka.json', 'dily/nozicka.json', 'dily/nozicka.json']
+== K2 round/min v parametrech a poloze
+set_placement round(5, 1): TypeError: 'float' object cannot be interpreted as an integer
+== K3 nevyhodnotitelný výraz polohy
+set_placement neznamy+1: proběhlo AssemblyResult
+stavy: {('krabicka',): 'ok', ('vicko',): 'ok', ('nozicka_1',): 'ok', ('nozicka_2',): 'ok', ('nozicka_3',): 'ok', ('nozicka_4',): 'error'} complete = False kroků Zpět + 1
+== K4 posun výrazu (D) + (E); soubor mimo UTF-8
+parametry: proběhlo AssemblyResult
+poloha (D) + (E): proběhlo AssemblyResult
+move_many_by: ValueError: could not convert string to float: 'E'
+open cp1250: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xe8 in position 35: invalid continuation byte

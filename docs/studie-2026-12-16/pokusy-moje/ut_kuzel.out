@@ -1,0 +1,7 @@
+=== C: rozevření svazku a stín za dírou ===
+přiložení: ok
+bod (0.0, 0.0, 1.0): program covered; přímka od sondy k bodu: materiál 33.36 z 39.81 mm → PŘERUŠENÁ dírou
+bod (1.0, 0.0, 1.0): program covered; přímka od sondy k bodu: materiál 34.66 z 39.62 mm → PŘERUŠENÁ dírou
+bod (16.0, 0.0, 1.0): program covered; přímka od sondy k bodu: materiál 39.81 z 39.81 mm → volná
+(0.0 s)
+kód 0

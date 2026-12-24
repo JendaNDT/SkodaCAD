@@ -246,5 +246,133 @@
   "vystup": "960 × 600: hned po přiložení je v bublině plný popis výběru, po zpracování událostí (relayout → geometry_of → fit_width → _refresh) už jen „Paprsek s 1 odrazem · horní plocha“; stavový řádek okna vidět=False.\n1440 × 900: přepnutí vzhledu → bublina PRÁZDNÁ; změna velikosti okna → PRÁZDNÁ nebo jen zpráva pilulky; samotné _refresh_actions() → PRÁZDNÁ.\nPo skutečné odpovědi AI bublina zůstala (obnoví ji after_assistant_change); zůstala i po pohledech, F9, kroku sondy a _refresh_all().",
   "dopad": "V malém okně se celý popis kliknuté plochy u přiložené sondy ztratí hned, ve velkém po změně velikosti okna nebo vzhledu, a vrátí ho až další kliknutí; stejně mizí i nápověda k myši. Příklad s odemknutím po práci AI se nepotvrdil – tam se bublina hned obnoví.",
   "skript": "/tmp/claude-0/s/881969570313/scratchpad/pokusy/okno-K6.py"
+ },
+ "ndt-ut-R1": {
+  "vysledek": "nereprodukovano",
+  "co_jsem_spustil": "120× vyhodnocení cílového objemu V svaru, mezi tím přiložení sondy",
+  "vystup": "cíl stále 44–48 ms, přiložení 19–27 ms, objem beze změny",
+  "dopad": "Zpomalení se neprojevilo – jen odchylka od pravidla v CLAUDE.md.",
+  "skript": "ut_prunik.py",
+  "id": "ndt-ut-R1"
+ },
+ "ndt-ut-K1": {
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "Deska 110 × 40 × 20, průchody 45° a 70° z horní plochy, 3 body dna a 3 body čela; pak smazání úseků „bez přínosu“",
+  "vystup": "Před opravou: průchod 70° označen celý jako bez přínosu, po smazání pokrytí 100 → 50 %. Po opravě: žádný úsek bez přínosu, 100 %.",
+  "dopad": "Uživatel mohl podle rady programu smazat půlku účinného plánu. Opraveno v f7d7244.",
+  "skript": "ut_plan.py dva_uhly",
+  "id": "ndt-ut-K1"
+ },
+ "ndt-ut-K2": {
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "Deska 80 × 60 × 20, přímá sonda, rozteč 10; odolnost proti nezávisle posunutému plánu",
+  "vystup": "Před opravou program hlásil 36,91 %, skutečně posunutý plán 65,62 %. Po opravě obojí 65,62 %.",
+  "dopad": "Odolnost vypadala o polovinu horší, než je. Opraveno v f7d7244.",
+  "skript": "ut_plan.py odolnost",
+  "id": "ndt-ut-K2"
+ },
+ "ndt-ut-K3": {
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "Kvádr s vodorovnou dírou Ø 10, přímá sonda vedle osy díry, rozevření 15°, tři body u dna",
+  "vystup": "Dva body za dírou „pokryto“, ač přímka od sondy k nim vede dírou (materiál 33,36 z 39,81 mm).",
+  "dopad": "Pokrytí se zadaným rozevřením může vyjít vyšší. Při výchozím rozevření 0° se to neděje.",
+  "skript": "ut_plan.py kuzel",
+  "id": "ndt-ut-K3"
+ },
+ "prohlizec-selftest-K5": {
+  "vysledek": "nereprodukovano",
+  "co_jsem_spustil": "Skutečný časovač s trvalou chybou, 0,8 s",
+  "vystup": "otevřený nejvýš 1 dialog",
+  "dopad": "Vršení dialogů se nepotvrdilo.",
+  "skript": "panely2.py",
+  "id": "prohlizec-selftest-K5"
+ },
+ "panely-R3": {
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "Předvyplnění polí dialogů PT a RT",
+  "vystup": "1234.567 → „1234,57“; 0.1234567 → „0,123457“; RT přesně",
+  "dopad": "OK beze změny může číslo zaokrouhlit.",
+  "skript": "panely.py",
+  "id": "panely-R3"
+ },
+ "panely-K2": {
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "Ověřená studie desky, dialog Sonda, OK beze změny",
+  "vystup": "verified → nic, +1 krok Zpět, model „neuložený“",
+  "dopad": "Ověření kolegou zmizí, aniž se něco změnilo.",
+  "skript": "panely.py",
+  "id": "panely-K2"
+ },
+ "panely-K3": {
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "Rozsah parametru 40:105:20 v jádru a v dialogu",
+  "vystup": "jádro 40, 60, 80, 100; dialog chyba",
+  "dopad": "Zadání z příkazové řádky nejde v okně upravit.",
+  "skript": "panely.py",
+  "id": "panely-K3"
+ },
+ "panely-K4": {
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "Zavření okna s náhradním vláknem AI, které skončí během shutdown",
+  "vystup": "AttributeError: 'NoneType' object has no attribute 'wait'",
+  "dopad": "Vzácná chyba při zavírání okna během práce AI.",
+  "skript": "panely2.py",
+  "id": "panely-K4"
+ },
+ "panely-K5": {
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "Enter v poli jen pro čtení, ukázka promenne_zaobleni.json",
+  "vystup": "+1 krok Zpět, záznam prvku změněn (zmizelo reverse: false)",
+  "dopad": "Prohlížení může model tiše upravit; tvar zůstává.",
+  "skript": "panely.py",
+  "id": "panely-K5"
+ },
+ "panely-K6": {
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "start_plan bez přiložené sondy",
+  "vystup": "DocumentError mimo ochranu _apply",
+  "dopad": "Běžným klikem nedostupné (tlačítko je vypnuté).",
+  "skript": "panely2.py",
+  "id": "panely-K6"
+ },
+ "dokumentace-K6": {
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "Uložení nastavení AI nad poškozeným nastaveni.json",
+  "vystup": "ostatní položky chybí",
+  "dopad": "Ztráta nastavení po přerušeném zápisu.",
+  "skript": "panely.py",
+  "id": "dokumentace-K6"
+ },
+ "sestavy-K1": {
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "Ukázka krabičky: Uložit jako do jiné složky, potom Zpět",
+  "vystup": "všech 6 komponent „chybí“, sestava neúplná",
+  "dopad": "Zpět po uložení jinam rozbije odkazy; Znovu je vrátí.",
+  "skript": "sestavy.py",
+  "id": "sestavy-K1"
+ },
+ "sestavy-K2": {
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "round(5, 1) v poloze komponenty",
+  "vystup": "syrová chyba TypeError",
+  "dopad": "Uživatel dostane anglickou chybu.",
+  "skript": "sestavy.py",
+  "id": "sestavy-K2"
+ },
+ "sestavy-K3": {
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "Poloha „neznamy+1“",
+  "vystup": "přijato, komponenta ve stavu chyba, +1 krok Zpět",
+  "dopad": "Překlep ve výrazu shodí komponentu místo odmítnutí.",
+  "skript": "sestavy.py",
+  "id": "sestavy-K3"
+ },
+ "sestavy-K4": {
+  "vysledek": "reprodukovano",
+  "co_jsem_spustil": "Hromadný posun s výrazem „(D) + (E)“; soubor sestavy v kódování cp1250",
+  "vystup": "ValueError: could not convert string to float: 'E'; UnicodeDecodeError",
+  "dopad": "Dvě syrové chyby místo české hlášky.",
+  "skript": "sestavy.py",
+  "id": "sestavy-K4"
  }
 }
