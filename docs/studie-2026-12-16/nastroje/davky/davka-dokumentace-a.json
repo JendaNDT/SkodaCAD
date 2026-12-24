@@ -1,0 +1,112 @@
+[
+ {
+  "id": "dokumentace-R1",
+  "druh": "rozpor",
+  "oblast": "Dokumentace, roadmapa a skutečný stav projektu",
+  "tvrzeni": "P6.19 rozložení pro tisk (formát 38) je „v PR“.",
+  "zdroj_tvrzeni": "CLAUDE.md:2135 (tabulka Plán, řádek P6); docs/roadmapa-vyvoje.md:73 u P6.19 neuvádí PR ani commit vůbec",
+  "skutecnost": "PR #144 je sloučený 16. 11. 2026 jako `06de9f5`, je to HEAD main, všech 5 kontrol prošlo a obě vydání (`nejnovejsi`, `nejnovejsi-mac`) mají cíl `06de9f5`.",
+  "dukaz": "`git log --oneline -1` = `06de9f5 P6.19 … (#144)`; `gh api repos/JendaNDT/SkodaCAD/commits/06de9f5/check-runs` = 5× success; `gh api repos/JendaNDT/SkodaCAD/releases` = cíl `06de9f5` u obou vydání",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "dokumentace-R2",
+  "druh": "rozpor",
+  "oblast": "Dokumentace, roadmapa a skutečný stav projektu",
+  "tvrzeni": "P7.78–P7.80 a P7.81–P7.82 jsou „v PR“ a ve sloupci „Co zbývá“ stojí „P7.78–P7.82“.",
+  "zdroj_tvrzeni": "CLAUDE.md:2136 (tabulka Plán, řádek P7); odstavce CLAUDE.md:210–217 u těchto dávek PR ani commit neuvádějí",
+  "skutecnost": "P7.78–P7.80 = PR #139, commit `68df322` (9. 11. 2026); P7.81–P7.82 = PR #142, commit `69c9b5f` (10. 11. 2026, spolu s P6.16). Obojí je na main, kontroly obou systémů prošly a vydání z nich vznikla.",
+  "dukaz": "`git log --oneline`: `68df322 P7.78–P7.80 … (#139)`, `69c9b5f P6.16 + P7.81–P7.82 … (#142)`; běhy „Windows aplikace“ a „macOS aplikace“ na main po obou sloučeních skončily úspěchem",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "dokumentace-R3",
+  "druh": "rozpor",
+  "oblast": "Dokumentace, roadmapa a skutečný stav projektu",
+  "tvrzeni": "„Stav k 5. 11. 2026“; P7 = „implementační dávky P7.1–P7.47; poslední hláška Ukázat jho v MT (rozpracovaná dávka)“; „P7.47 … otevírá další dávku“.",
+  "zdroj_tvrzeni": "docs/roadmapa-vyvoje.md:29, :63, :74; stejné datum má CLAUDE.md:2125",
+  "skutecnost": "P7.47 je vydané (PR #127, `33eedcf`, 6. 11.) a po něm bylo sloučeno celé nové okno P7.48–P7.82: PR #128 `ad7fb19`, #130 `0a0683e`, #131 `0a2f37b`, #132 `c85a561`, #133 `016cde7`, #134 `a52f73b`, #135 `6da18ad`, #136 `a70e9c3`, #137 `1c8163c`, #138 `7d2a236`, #139 `68df322`, #142 `69c9b5f`. Roadmapa P7.48 a vyšší nezmiňuje ani jednou; tabulka v CLAUDE.md je novější než její nadpis (řádky do 16. 11.).",
+  "dukaz": "hledání „P7.48“ až „P7.8x“ v docs/roadmapa-vyvoje.md = 0 výskytů; `git log --oneline -12`; gh api pulls #127–#142",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "dokumentace-R4",
+  "druh": "rozpor",
+  "oblast": "Dokumentace, roadmapa a skutečný stav projektu",
+  "tvrzeni": "„Nejnovější formát je 34 (načítá verze 1–34)“ a „Nejnovější formát je 33 (čtení 1–33)“.",
+  "zdroj_tvrzeni": "docs/roadmapa-vyvoje.md:78; CLAUDE.md:2299",
+  "skutecnost": "Nejnovější formát je 38, čtou se verze 1–38; díly se ukládají v nejnižší potřebné verzi 24–28 nebo 32–38.",
+  "dukaz": "src/skodacad/document.py:74–76 (`VERSION = 38`, `SUPPORTED_VERSIONS`) a :306–319; README.md:1308–1312",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "dokumentace-R5",
+  "druh": "rozpor",
+  "oblast": "Dokumentace, roadmapa a skutečný stav projektu",
+  "tvrzeni": "„`guided_loft`/v34 je zatím pouze návrh“; „Výsledky kontrol v PR“ u P6.7–P6.12; „Úplné kontroly jsou podmínkou sloučení“ u proměnného zaoblení.",
+  "zdroj_tvrzeni": "CLAUDE.md:2318–2319, :515, :523, :531, :538, :548, :2280–2282, :2300, :2309",
+  "skutecnost": "Vše je dávno sloučené a vydané: proměnné zaoblení PR #71 `b245175`, režimy stěny #73 `7f5cc2c`, přehled stěny #74 `445bd66`, průzkum vodítek #75 `773e9dd`, řízený přechod #76 `b57d30e`, tažení rukojetí #77 `a3acfa6`, krok tažení #78 `0208e77`, směr tažení #79 `b834c81`, úkos #140 `7e9a95a`.",
+  "dukaz": "src/skodacad/features.py:640 (registrace prvku guided_loft) a :924 (draft); gh api pulls #70–#80 a #140 (merged, merge_commit_sha)",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "dokumentace-R6",
+  "druh": "rozpor",
+  "oblast": "Dokumentace, roadmapa a skutečný stav projektu",
+  "tvrzeni": "„R03 atomický zápis a R12 dokumentace následně opraveny.“",
+  "zdroj_tvrzeni": "CLAUDE.md:2130; docs/roadmapa-vyvoje.md:68",
+  "skutecnost": "R03 opravené je. R12 jen zčásti: věta, kterou R12 jmenuje, v README zůstala – „Uložení novou aplikací zapisuje verzi 21; starší aplikace takový soubor neumí otevřít.“ Leží v oddílu „Formát modelu“, který se celý vkládá do systémového pokynu AI; tentýž oddíl o 270 řádků výš správně říká „verze 1–38 se stále načítají“.",
+  "dukaz": "README.md:1577–1578 proti README.md:1308–1312; src/skodacad/assistant.py:577–590; docs/p0-audit-a-overeni.md:68",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "dokumentace-R7",
+  "druh": "rozpor",
+  "oblast": "Dokumentace, roadmapa a skutečný stav projektu",
+  "tvrzeni": "R03: „`Document.save` zapisuje přímo `Path.write_text` do cíle (bez atomické výměny)“; „Zůstává otevřené: R03 (neatomický zápis)“.",
+  "zdroj_tvrzeni": "docs/p0-audit-a-overeni.md:59; docs/p1-5-overeni.md:344",
+  "skutecnost": "Zápis modelu i sestavy jde přes dočasný soubor ve stejné složce, `fsync` a `os.replace`. Registr rizik po opravě nikdo neaktualizoval.",
+  "dukaz": "src/skodacad/document.py:79–98 a :351–352; oprava v commitu `5956af6` (součást PR #47, `59cfb8c`); test tests/test_p34_step_model.py:58",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "dokumentace-R8",
+  "druh": "rozpor",
+  "oblast": "Dokumentace, roadmapa a skutečný stav projektu",
+  "tvrzeni": "„přijetí P1 a sloučení vyžadují další pokyn autora. P2 a změna formátu vyžadují vlastní schválení. Model zůstává ve verzi 22.“; „Model verze 22“.",
+  "zdroj_tvrzeni": "README.md:1898–1899 („Pro vývoj“); README.md:1921 (oddíl o konstrukčních návrzích)",
+  "skutecnost": "P1 autor přijal 25. 10. 2026 (PR #41, `fe2a087`), P2–P8 jsou sloučené a formát je 38. Historie v README končí u P1.5.",
+  "dukaz": "CLAUDE.md:2130; src/skodacad/document.py:74; gh api pulls (143 sloučených)",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "dokumentace-R9",
+  "druh": "rozpor",
+  "oblast": "Dokumentace, roadmapa a skutečný stav projektu",
+  "tvrzeni": "„Stav: jádro + první okno pro Windows“; „Nové hlavní okno (P7 – nativní prototyp): pás činností nahoře, strom dílu vlevo a jeden panel po celé výšce vpravo“; popis výběru se ukáže „dole ve stavovém řádku“.",
+  "zdroj_tvrzeni": "README.md:6, :54–65, :153, :289, :609",
+  "skutecnost": "Okno je od P7.48–P7.82 přestavěné na plovoucí karty nad 3D, hlavní lištu, paletu a stavovou pilulku; stavový řádek je skrytý a zprávy ukazuje pilulka. README slova „pilulka“, „plovoucí“ ani „paleta“ neobsahuje a žádnou dávku P7.48 a vyšší nezmiňuje (poslední je P7.47 na ř. 861).",
+  "dukaz": "src/skodacad/gui/main_window.py:2338–2363 (`bar.hide()`); src/skodacad/gui/floating.py a status_pill.py; hledání v README.md = 0 výskytů; PR #128–#139 a #142",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "dokumentace-R10",
+  "druh": "rozpor",
+  "oblast": "Dokumentace, roadmapa a skutečný stav projektu",
+  "tvrzeni": "P7.61 je „první krok dávky v draftu PR #134“.",
+  "zdroj_tvrzeni": "CLAUDE.md:196",
+  "skutecnost": "O čtyři řádky níž tentýž soubor říká, že P7.61–P7.63 jsou sloučené v PR #134 (`a52f73b`) a ověřeně vydané; platí druhé.",
+  "dukaz": "CLAUDE.md:200; `git log --oneline`: `a52f73b P7.61–P7.63 … (#134)`",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "dokumentace-R11",
+  "druh": "rozpor",
+  "oblast": "Dokumentace, roadmapa a skutečný stav projektu",
+  "tvrzeni": "P8.5: „Aktuální CI obou OS a vydání zbývají“, „aktuální Windows/PR/MAIN/vydání zůstávají samostatné“, „dosud nevydáno“.",
+  "zdroj_tvrzeni": "CLAUDE.md:98, :110–112; docs/roadmapa-vyvoje.md:387–388",
+  "skutecnost": "P8.5 je sloučené v PR #119 a vydání `e7f5e6d` ověřené. CLAUDE.md to sám říká na ř. 114–116 (protokol „má přednost před průběžnými stavy výše“), staré věty ale v textu zůstaly.",
+  "dukaz": "docs/p8-5-overeni-vydani.md; CLAUDE.md:114–116",
+  "zavaznost": "nizka"
+ }
+]

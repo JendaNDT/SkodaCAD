@@ -1,0 +1,21 @@
+1) 960 × 600: kdo psal bublinu od přiložení sondy do ustálení okna
+   po place_probe(): bublina = plný popis výběru; volání StatusPill._refresh dosud: 4
+   po zpracování událostí: bublina = jen zpráva pilulky
+     další _refresh z: relayout → geometry_of → fit_width  → bublina po něm: jen zpráva pilulky
+   šířka textu pilulky 196 px (strop 520), text „Paprsek s 1 odrazem · horní ploc…“
+
+2) 1440 × 900: běžné akce po přiložení sondy (před každou se bublina obnoví klikem)
+   pohled Shora                                   před: plný popis výběru  po: plný popis výběru  (_refresh 0×)
+   Celý díl                                       před: plný popis výběru  po: plný popis výběru  (_refresh 0×)
+   sbalit a rozbalit paletu                       před: plný popis výběru  po: plný popis výběru  (_refresh 0×)
+   F9 dvakrát (levá karta)                        před: plný popis výběru  po: plný popis výběru  (_refresh 0×)
+   Jezdit sondou myší zap/vyp                     před: plný popis výběru  po: plný popis výběru  (_refresh 0×)
+   krok sondy ▶ (posun po ploše)                  před: plný popis výběru  po: plný popis výběru  (_refresh 3×, z: _refresh_status_state; _status_message)
+   tmavý vzhled                                   před: plný popis výběru  po: PRÁZDNÁ            (_refresh 1×, z: refresh_palette)
+   světlý vzhled                                  před: plný popis výběru  po: PRÁZDNÁ            (_refresh 1×, z: refresh_palette)
+   zmenšení okna na 1200 × 800                    před: plný popis výběru  po: PRÁZDNÁ            (_refresh 1×, z: geometry_of)
+   zmenšení okna na 960 × 600                     před: plný popis výběru  po: jen zpráva pilulky (_refresh 1×, z: geometry_of)
+   zvětšení okna na 1440 × 900                    před: plný popis výběru  po: PRÁZDNÁ            (_refresh 1×, z: geometry_of)
+   _refresh_all() (obnova po změně modelu)        před: plný popis výběru  po: plný popis výběru  (_refresh 3×, z: _refresh_status_state; _status_message)
+   _refresh_actions() samotné                     před: plný popis výběru  po: PRÁZDNÁ            (_refresh 1×, z: _refresh_status_state)
+exit 0

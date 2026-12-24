@@ -1,0 +1,6 @@
+$ python tests/profile_p8.py --cases history-60 --repeats 1 --output testy-ci-K6-mereni-dnes.json
+návratový kód měřiče: 0   (53 s)
+   P82_CASE history-60-control: ok
+   P82_CASE history-60-spans: ok
+   history-60-control/process.log, poslední řádek: (prázdný protokol = bez chyby)
+   history-60-spans/process.log, poslední řádek: (prázdný protokol = bez chyby)

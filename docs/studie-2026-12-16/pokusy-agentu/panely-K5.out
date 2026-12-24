@@ -1,0 +1,17 @@
+vybraný prvek: zaobleni | karta: <span style='color:#86868b; font-size:small'>Proměnné zaoblení · zaobleni</span>
+pole R1: QLineEdit, text='R1', jen pro čtení=True, povolené=True, viditelné=True
+zaškrtávátko Obrátit: QCheckBox, zaškrtnuté=False, povolené=False
+  [před] kroků Zpět=0  neuloženo=False  titulek=„Proměnné zaoblení R2 až R6 (promenne_zaobleni.json) – ŠkodaCAD“  'reverse' v prvku=True (False)
+  po kliknutí do pole: fokus má pole R1 = True
+  po odchodu z pole (bez klávesy): editingFinished=0×
+  [po kliknutí a odchodu] kroků Zpět=0  neuloženo=False  titulek=„Proměnné zaoblení R2 až R6 (promenne_zaobleni.json) – ŠkodaCAD“  'reverse' v prvku=True (False)
+  před Enterem: fokus má pole R1 = True | text pole = 'R1'
+  po Enteru: returnPressed=1×, editingFinished=1×
+  [po Enteru] kroků Zpět=1  neuloženo=True  titulek=„*Proměnné zaoblení R2 až R6 (promenne_zaobleni.json) – ŠkodaCAD“  'reverse' v prvku=False
+  rozdíl záznamu prvku: zmizelo=['reverse'], přibylo=[], změněno=[]
+  objem dílu: před 23925.604697, po 23925.604697
+  Zpět povoleno: True | soubor na disku beze změny: True
+  [po Zpět] kroků Zpět=0  neuloženo=True  titulek=„*Proměnné zaoblení R2 až R6 (promenne_zaobleni.json) – ŠkodaCAD“  'reverse' v prvku=True (False)
+KONTROLA prvek „teleso“ (bez výslovného false), pole 'H' jen pro čtení=True: editingFinished=1×, nových kroků Zpět=0, záznam beze změny=True
+hlášky oken: []
+chyby slotů: []

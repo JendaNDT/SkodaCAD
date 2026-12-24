@@ -1,0 +1,8 @@
+== prohlizec-selftest-K5
+This plugin does not support propagateSizeHints()
+po 0,8 s: otevřeno najednou 1 dialogů, hlášení celkem 1
+== panely-K4: _finished doručené uvnitř shutdown
+AttributeError: 'NoneType' object has no attribute 'wait'
+== panely-K6: plán bez přiložené sondy
+tlačítko Sestavit dostupné bez přiložení: {}
+start_plan: DocumentError Nejdřív přilož sondu studie na kontaktní plochu, nebo vyber variantu návrhu poloh.

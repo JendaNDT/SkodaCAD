@@ -349,6 +349,14 @@ a paprsku, nová knihovna Pythonu ani sloučení do `main`.
   na celém svaru (štítek x 27–33, y 6–24 mm): s prvním sítem ze 17 úseků (313 mm) zbylo po
   smazání 10 (278 mm); se sítem proti bodům cíle vyjde rovnou 10 úseků, 178 mm, jedno
   přestavení přes štítek; pokrytí 5,9 % pokaždé stejné.
+- **Oprava 24. 12. 2026 (algoritmus `ndt-ut-plan-drahy 2`):**
+  - první zásah se připisuje průchodu, který vzorek opravdu pokryl, a úseku, v jehož pásu sonda
+    stála. Dřív rozhodovala jen nejbližší poloha celého plánu; u dvou úhlů (45° a 70°) z téže
+    plochy se zásahy druhého průchodu připsaly prvnímu a *Smazat úseky bez přínosu* ubralo
+    pokrytí ze 100 % na 50 %,
+  - odolnost posouvá všechny řádky stejným směrem. Dřív se posun řídil směrem jízdy, takže se
+    řádky cik-cak srazily po dvojicích k sobě (deska 80 × 60 mm: 36,9 % místo 65,6 %).
+  - Pokrytí samotného plánu se nezměnilo.
 - **Upozornění u ruční sondy:** když přiložená sonda zasahuje do zakázané zóny, panel pod
   výsledkem přiložení napíše oranžově „Sonda zasahuje do zakázané zóny „štítek“ – plán dráhy
   sem nepojede.“ (`ModelSession.ndt_placement_zone`, `plan.zone_hit`); přiložení samo zóna

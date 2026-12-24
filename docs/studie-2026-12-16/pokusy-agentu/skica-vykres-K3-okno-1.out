@@ -1,0 +1,10 @@
+model otevřen a přepočítán na pozadí za 2.79 s; ok=True, computing=False
+kontrola: za 0,5 s běžné smyčky událostí 24 tiků časovače
+NÁHLED VÝKRESU: akce trvala 5.64 s; tiků časovače během ní: 0; náhled otevřen: 1; okna s chybou: []
+   uvnitř výpočtu: {'pohled': 'front', 'hlavni_vlakno': True, 'session.computing': False, 'Zastavit povoleno': False, 'Zastavit vidět': False}
+   uvnitř výpočtu: {'pohled': 'top', 'hlavni_vlakno': True, 'session.computing': False, 'Zastavit povoleno': False, 'Zastavit vidět': False}
+   uvnitř výpočtu: {'pohled': 'right', 'hlavni_vlakno': True, 'session.computing': False, 'Zastavit povoleno': False, 'Zastavit vidět': False}
+   pokus o zastavení naplánovaný na 0,20 s se provedl až za 5.64 s od spuštění; akce Zastavit povolená=False, session.cancel() vrátil False
+Výkres nelze vyvézt: PDF zatím nepodporuje zakřivený B-spline – export byl zastaven.
+EXPORT PDF: akce trvala 6.57 s; tiků časovače během ní: 0; soubor 0 bajtů, začátek b''; okna: [('warning', 'Výkres nelze vyvézt', 'PDF zatím nepodporuje zakřivený B-spline – export byl zastaven.')]; stav: 'Levé tlačítko: otáčení  ·  Prostřední/pravé nebo Shift+levé: posun  ·  Kolečko: zoom  ·  Klik: výběr plochy/hrany (Ctrl+klik: další)  ·  Pravý klik: co s výběrem  ·  Dvojklik: celý díl  ·  F1: všechny zkratky'
+   výpočtů pohledů při exportu: 3 | všechny v hlavním vlákně: True

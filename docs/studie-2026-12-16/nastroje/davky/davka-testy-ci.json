@@ -1,0 +1,150 @@
+[
+ {
+  "id": "testy-ci-R1",
+  "druh": "rozpor",
+  "oblast": "Testy, GitHub Actions, sestavení balíčků a výkonnostní měření",
+  "tvrzeni": "Tabulka Plán nadepsaná „Stav k 5. 11. 2026“ uvádí „P7.78–P7.80 a P7.81–P7.82 v PR“ a u P6 „rozložení pro tisk (v38, P6.19, v PR)“.",
+  "zdroj_tvrzeni": "CLAUDE.md:2125, 2135, 2136",
+  "skutecnost": "Všechny tři dávky jsou sloučené na main (P7.78–P7.80 = #139, P7.81–P7.82 = #142, P6.19 = #144, dnešní HEAD). Tabulka zároveň obsahuje údaje až z 16. 11., takže neplatí ani datum v nadpisu.",
+  "dukaz": "git log: 68df322 (#139), 69c9b5f (#142), 06de9f5 (#144)",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "testy-ci-R2",
+  "druh": "rozpor",
+  "oblast": "Testy, GitHub Actions, sestavení balíčků a výkonnostní měření",
+  "tvrzeni": "P7.61 je „první krok dávky v draftu PR #134“.",
+  "zdroj_tvrzeni": "CLAUDE.md:196",
+  "skutecnost": "PR #134 je sloučený a vydaný; říká to i samo CLAUDE.md o čtyři řádky níž.",
+  "dukaz": "CLAUDE.md:200; git log a52f73b (#134)",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "testy-ci-R3",
+  "druh": "rozpor",
+  "oblast": "Testy, GitHub Actions, sestavení balíčků a výkonnostní měření",
+  "tvrzeni": "Ruční příprava prostředí: `uv venv .venv && uv pip install --python .venv/bin/python -e \".[dev]\"`.",
+  "zdroj_tvrzeni": "CLAUDE.md:757",
+  "skutecnost": "Hook i README instalují `.[dev,gui]`. S pouhým `.[dev]` chybí PySide6, který 22 testovacích modulů importuje na úrovni modulu bez ochrany, takže úplná sada v takovém prostředí neprojde sběrem (odvozeno z kódu, nespouštěno).",
+  "dukaz": ".claude/hooks/session-start.sh:27,30; README.md:1903; tests/test_p84_windows.py:2; tests/test_command_search.py:7",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "testy-ci-R4",
+  "druh": "rozpor",
+  "oblast": "Testy, GitHub Actions, sestavení balíčků a výkonnostní měření",
+  "tvrzeni": "„Bez knihoven půjde jádro i testy jádra; testy okna se pak jen přeskočí.“",
+  "zdroj_tvrzeni": ".claude/hooks/session-start.sh:19",
+  "skutecnost": "Přeskočení zajišťuje jen 22 z 26 modulů s `importorskip(..., exc_type=ImportError)`. Čtyři volání `exc_type` nemají (nainstalovaný pytest 9.2.0 pak chytá jen ModuleNotFoundError) a dalších 22 modulů importuje PySide6 přímo; ty při chybějícím Qt skončí chybou sběru, ne přeskočením (odvozeno z kódu, nespouštěno).",
+  "dukaz": "tests/test_assembly_gui.py:9; tests/test_ndt_design_gui.py:8; tests/test_assembly_access.py:7; tests/test_window_state.py:8; tests/test_viewer_surface.py:7; tests/test_p85_icon_startup.py:5",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "testy-ci-R5",
+  "druh": "rozpor",
+  "oblast": "Testy, GitHub Actions, sestavení balíčků a výkonnostní měření",
+  "tvrzeni": "Poznámka vydání pro Mac: „Zatím neověřeno na skutečném Macu.“",
+  "zdroj_tvrzeni": ".github/workflows/macos.yml:179",
+  "skutecnost": "README i CLAUDE.md uvádějí funkční průchod autora na Apple M4 / macOS 27.0.1 z 20. 10. 2026; zastaralá věta se zveřejní s každým vydáním z main.",
+  "dukaz": "README.md:25-27; CLAUDE.md:2403",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "testy-ci-R6",
+  "druh": "rozpor",
+  "oblast": "Testy, GitHub Actions, sestavení balíčků a výkonnostní měření",
+  "tvrzeni": "Komentář u limitu kroku Testy: „testy ~12 min“.",
+  "zdroj_tvrzeni": ".github/workflows/macos.yml:65",
+  "skutecnost": "Doložené časy jsou výrazně delší: macOS 19:30 a Windows až 29:34, proto je limit 35 min.",
+  "dukaz": "CLAUDE.md:1699, 1702; .github/workflows/windows.yml:63",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "testy-ci-R7",
+  "druh": "rozpor",
+  "oblast": "Testy, GitHub Actions, sestavení balíčků a výkonnostní měření",
+  "tvrzeni": "Testy okna s dialogem musí dialog nahradit „(fixture `no_dialogs`)“ – čte se jako společná fixture.",
+  "zdroj_tvrzeni": "CLAUDE.md:750 (pravidlo 11)",
+  "skutecnost": "Fixture není v `tests/conftest.py`; je jen v `tests/test_gui.py` a žádný jiný modul ji nepoužívá. Jedenáct modulů si dialogy nahrazuje samo, testy sestav mají jinou fixture `dialogs`.",
+  "dukaz": "tests/test_gui.py:730-749; tests/test_assembly_gui.py:23-39; tests/conftest.py:15-58",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "testy-ci-R8",
+  "druh": "rozpor",
+  "oblast": "Testy, GitHub Actions, sestavení balíčků a výkonnostní měření",
+  "tvrzeni": "„`.app` se balí `ditto -c -k --keepParent`“.",
+  "zdroj_tvrzeni": "CLAUDE.md:1949",
+  "skutecnost": "Workflow volá `ditto -c -k --sequesterRsrc --keepParent`.",
+  "dukaz": ".github/workflows/macos.yml:102",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "testy-ci-R9",
+  "druh": "rozpor",
+  "oblast": "Testy, GitHub Actions, sestavení balíčků a výkonnostní měření",
+  "tvrzeni": "„V CI se používají oddělené profily `ci-macos` a `ci-windows`“ a „Používáme nezměněné `soak_p8.py`, `soak_p8_gui.py`“.",
+  "zdroj_tvrzeni": "docs/p8-5-rozpocty.md:102, :16",
+  "skutecnost": "Matice P8.5 spouští jen `ci-windows` (týž dokument to na řádcích 476–477 říká správně) a `soak_p8_gui.py` dostal po rozhodnutí ze 7. 11. háček `MEASURER_CHECK`.",
+  "dukaz": ".github/workflows/p85-budgets.yml:41-46; tests/soak_p8_gui.py:29,137",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "testy-ci-R10",
+  "druh": "rozpor",
+  "oblast": "Testy, GitHub Actions, sestavení balíčků a výkonnostní měření",
+  "tvrzeni": "„Aplikace sestavuje GitHub automaticky po každé změně ve větvi `main`“.",
+  "zdroj_tvrzeni": "README.md:20",
+  "skutecnost": "Jen při změně `src/**`, `tests/**`, `examples/**`, `packaging/**`, `pyproject.toml` nebo souboru workflow; změna jen README nebo `docs/` sestavení nespustí, i když jsou `README.md` a čtyři soubory `docs/ndt` přibalené.",
+  "dukaz": ".github/workflows/windows.yml:9-17; packaging/skodacad.spec:23-26",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "testy-ci-K1",
+  "druh": "riziko",
+  "oblast": "Testy, GitHub Actions, sestavení balíčků a výkonnostní měření",
+  "popis": "Výměna vydání má mezeru: nejdřív `gh release delete … || true`, potom `gh release create`. Selže-li druhý příkaz nebo je-li běh mezi nimi zrušen (další push do main ruší běžící běh přes `cancel-in-progress`), odkaz ke stažení z README nevede na žádný soubor, dokud neproběhne další úspěšné vydání.",
+  "dukaz": ".github/workflows/windows.yml:155-160 a :29-31; .github/workflows/macos.yml:175-181 a :31-33; README.md:13, 31",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "testy-ci-K2",
+  "druh": "riziko",
+  "oblast": "Testy, GitHub Actions, sestavení balíčků a výkonnostní měření",
+  "popis": "Nástroje kontrol a přechodné závislosti nejsou zamčené: `pytest>=8`, `ruff>=0.6`, žádný zámkový soubor; jádro OCCT určuje jen rozsah z build123d (`cadquery-ocp-novtk<8.1,>=8.0`), numpy a scipy volně. CI i cloud instalují při každém běhu znovu, takže nové vydání ruff, pytest nebo jádra může shodit kontrolu PR či změnit geometrii beze změny v repozitáři.",
+  "dukaz": "pyproject.toml:13-18, 38; .github/workflows/windows.yml:57, 60; metadata nainstalovaného build123d 0.13.0 (Requires-Dist cadquery-ocp-novtk<8.1,>=8.0); nainstalováno pytest 9.2.0 a ruff 0.17.7; v kořeni není uv.lock ani requirements",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "testy-ci-K3",
+  "druh": "riziko",
+  "oblast": "Testy, GitHub Actions, sestavení balíčků a výkonnostní měření",
+  "popis": "Sada nejde spustit bez Qt: 22 modulů testů okna importuje PySide6 na úrovni modulu bez `importorskip` a 4 volání `importorskip` nemají `exc_type=ImportError`. Bez PySide6 nebo bez systémových knihoven Qt skončí sběr chybami a pytest nespustí ani testy jádra (odvozeno z kódu a chování pytest, nespouštěno).",
+  "dukaz": "tests/test_p84_windows.py:2; tests/test_viewer_surface.py:7; tests/test_command_search.py:7; tests/test_guide_drag.py:7 (a 18 dalších); tests/test_assembly_gui.py:9; tests/test_ndt_design_gui.py:8; tests/test_assembly_access.py:7; tests/test_window_state.py:8",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "testy-ci-K4",
+  "druh": "riziko",
+  "oblast": "Testy, GitHub Actions, sestavení balíčků a výkonnostní měření",
+  "popis": "Workflow P8.3 při každé změně `assembly_window.py` nebo `tests/test_assembly_gui.py` znovu vkládá do aktuálního souboru historickou metodu `_refresh_tree_visibility` z commitu `93843f4` a srovnávač vyžaduje přesné počty volání (800/1600 čtení zdrojů, 1× viditelnost stromu, 5× analýza použití). Správná úprava okna sestavy, která změní atributy používané starou metodou nebo počet čtení zdrojů, tuto kontrolu shodí.",
+  "dukaz": ".github/workflows/p83-tree-appearance.yml:6-11, 44, 49-114; tests/compare_p83.py:67-73",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "testy-ci-K5",
+  "druh": "riziko",
+  "oblast": "Testy, GitHub Actions, sestavení balíčků a výkonnostní měření",
+  "popis": "Kontrola PR závisí na cizí síťové adrese: `fetch_onshape` stahuje STEP z gistu třetí osoby (otisk SHA-256 se hlídá, obsah tedy podvrhnout nejde), a to ve dvou úlohách u každého hotového PR měnícího `src/**` nebo `tests/**`. Smazání gistu nebo výpadek shodí workflow bez vztahu ke změně.",
+  "dukaz": "tests/p35_cross_os.py:32-42; .github/workflows/p35-cross-os.yml:6-7, 32, 51",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "testy-ci-K6",
+  "druh": "riziko",
+  "oblast": "Testy, GitHub Actions, sestavení balíčků a výkonnostní měření",
+  "popis": "Měřiče P8.1 a P8.2 jsou navázané na soukromá jména produkčního kódu (`_refresh_tree_visibility`, `_build_level`, `_shape_bytes`, `runner._active`, `runner._idle` …), ale jejich workflow běží jen při změně měřicích souborů a `tests/test_p82_profile.py` zkouší jen `Recorder`. Přejmenování v produkci se projeví až při dalším měření; dnes všech 33 cílů existuje (ověřeno hledáním v `src/`).",
+  "dukaz": "tests/profile_p8.py:81-132; tests/benchmark_p8.py:184-187; .github/workflows/p81-performance.yml:6-9; .github/workflows/p82-profile.yml:6-9",
+  "zavaznost": "nizka"
+ }
+]

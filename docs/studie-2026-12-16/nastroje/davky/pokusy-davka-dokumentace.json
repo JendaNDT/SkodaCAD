@@ -1,0 +1,50 @@
+[
+ {
+  "id": "dokumentace-K1",
+  "druh": "riziko",
+  "oblast": "Dokumentace, roadmapa a skutečný stav projektu",
+  "popis": "Větev main není na GitHubu chráněná a nemá povinné kontroly ani pravidla repozitáře. Pravidlo „sloučit jde jen po úspěchu úplné sady na obou systémech včetně kontroly staženého balíčku“ tedy drží jen postup, ne nastavení: PR s neúspěšnými, zrušenými nebo žádnými kontrolami jde technicky sloučit a sloučení rovnou spustí vydání.",
+  "dukaz": "`gh api repos/JendaNDT/SkodaCAD/branches/main` → `protected: false`, `required_status_checks.enforcement_level: off`; `gh api repos/JendaNDT/SkodaCAD/rulesets` → prázdný seznam; .github/workflows/windows.yml:29–31 (rušení starších běhů), :42 (přeskočené drafty), :150–160 (vydání z pushe do main)",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "dokumentace-K2",
+  "druh": "riziko",
+  "oblast": "Dokumentace, roadmapa a skutečný stav projektu",
+  "popis": "Změna jen v `README.md`, `CLAUDE.md` nebo `docs/**` nespustí „Windows aplikace“ ani „macOS aplikace“. Dokumentační PR tak nemá žádnou kontrolu a opravené README se do aplikace nedostane, dokud se nezmění kód. Přitom README a čtyři vymezení NDT jsou přibalené, README jde do pokynu AI a testy svázané s dokumenty se při změně samotného dokumentu na GitHubu nepustí.",
+  "dukaz": ".github/workflows/windows.yml:11–26 a .github/workflows/macos.yml:13–28 (filtr `paths`); packaging/skodacad.spec:23–26; tests/test_ndt_scope.py:27–30",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "dokumentace-K3",
+  "druh": "riziko",
+  "oblast": "Dokumentace, roadmapa a skutečný stav projektu",
+  "popis": "Oddíl README „Formát modelu“ (628 řádků) jde celý do systémového pokynu AI a nic nehlídá, že odpovídá kódu: jediný test ověřuje přítomnost dvou nadpisů. Zastaralá věta o „verzi 21“ přežila všechny změny formátu od verze 22 po 38; tabulka prvků dnes sedí 21/21 jen díky ruční práci při každém novém prvku.",
+  "dukaz": "src/skodacad/assistant.py:577–590; tests/test_assistant.py:278; README.md:1577–1578",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "dokumentace-K4",
+  "druh": "riziko",
+  "oblast": "Dokumentace, roadmapa a skutečný stav projektu",
+  "popis": "Stav projektu se v dokumentech rozchází s kódem z principu, ne náhodou: žije na třech místech (CLAUDE.md, roadmapa, README) a každý PR ho zapisuje před sloučením, takže po posledním sloučení zůstane o krok pozadu. `CLAUDE.md` má navíc 218 550 B, z toho 51 % pastí a přes 18 KB historie schvalování, a obsahuje protichůdné stavové věty bez označení, která platí – nová session z něj snadno převezme starý stav. Po PR #139, #142 a #144 neexistuje žádný zápis o ověření vydání.",
+  "dukaz": "`git show --stat 06de9f5` (CLAUDE.md +12 řádků, docs/roadmapa-vyvoje.md 2 řádky, stav „v PR“ zůstal); CLAUDE.md:2135–2136, :196 proti :200, :2299 proti src/skodacad/document.py:74; hledání čísel PR a commitů v souborech `.md`",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "dokumentace-K5",
+  "druh": "riziko",
+  "oblast": "Dokumentace, roadmapa a skutečný stav projektu",
+  "popis": "Vydání se nahrazuje smazáním a novým založením. Když založení selže (nahrává se ZIP o 164–188 MB), vydání ani značka neexistují a odkaz ke stažení v README vede do prázdna, dokud někdo úlohu nezopakuje. Žádné číslované vydání ani značka neexistují, takže starší sestavení nejde stáhnout – návrat k předchozí verzi znamená nové sestavení ze starého commitu.",
+  "dukaz": ".github/workflows/windows.yml:155–160 a .github/workflows/macos.yml:175–181 (`gh release delete … || true`, pak `gh release create`); `gh api …/releases` a `…/tags` vrací jen `nejnovejsi` a `nejnovejsi-mac`, obojí na `06de9f5`; README.md:13, :31",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "dokumentace-K6",
+  "druh": "riziko",
+  "oblast": "Dokumentace, roadmapa a skutečný stav projektu",
+  "popis": "Nastavení AI včetně uloženého klíče se zapisuje přímo do cílového souboru `~/SkodaCAD/nastaveni.json`, bez dočasného souboru a výměny. Přerušený zápis nechá soubor poškozený a další uložení ho tiše nahradí novým základem, takže ostatní položky souboru zmizí. Model, sestava a knihovna sond přitom bezpečný zápis mají.",
+  "dukaz": "src/skodacad/assistant.py:86–94 (`path.write_text`; při nečitelném souboru `data = {}`); pro srovnání src/skodacad/document.py:79–98 a src/skodacad/ndt/library.py:427 (zápis do dočasného souboru)",
+  "zavaznost": "nizka"
+ }
+]

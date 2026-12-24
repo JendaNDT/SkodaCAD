@@ -1,0 +1,100 @@
+[
+ {
+  "id": "session-R1",
+  "druh": "rozpor",
+  "oblast": "ModelSession (otevřený model) a přepočet na pozadí",
+  "tvrzeni": "*Ukázat variantu* je jen pohled: `_probe_override` (sonda s úhlem a odrazy varianty) platí pro přiložení, paprsek i mapu pokrytí",
+  "zdroj_tvrzeni": "CLAUDE.md:1397 (Známé pasti – NDT návrh poloh sondy)",
+  "skutecnost": "Platí jen při synchronním výpočtu. V okně (session s runnerem) `start_ndt_coverage` pošle workeru jen dokument, `ndt_placement_request` a volby; worker si postaví novou `ModelSession`, kde je `_probe_override` None, takže `_placed_probe` vrátí sondu uloženou ve studii a mapa se spočítá s jejím úhlem a odrazy (`trace_beam` je bere ze sondy přiložení). Panel počet odrazů neposílá. Odvozeno čtením kódu, nespuštěno.",
+  "dukaz": "src/skodacad/session.py:2410–2421, 2241, 3779–3784; src/skodacad/worker.py:243–250; src/skodacad/gui/ndt_panel.py:1593–1600, 1654–1659; src/skodacad/gui/main_window.py:214; src/skodacad/ndt/ut.py:265–283",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "session-R2",
+  "druh": "rozpor",
+  "oblast": "ModelSession (otevřený model) a přepočet na pozadí",
+  "tvrzeni": "rozložení pro tisk (v38, P6.19, v PR)",
+  "zdroj_tvrzeni": "CLAUDE.md:2135 (tabulka Plán, řádek P6)",
+  "skutecnost": "P6.19 je sloučené: commit 06de9f5 „P6.19: rozložení pro tisk u rozříznutí (formát 38) (#144)“ je HEAD pracovní větve i origin/main.",
+  "dukaz": "git log --oneline -1 → 06de9f5; git rev-parse --short origin/main → 06de9f5",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "session-R3",
+  "druh": "rozpor",
+  "oblast": "ModelSession (otevřený model) a přepočet na pozadí",
+  "tvrzeni": "P7.78–P7.80 a P7.81–P7.82 v PR (ve sloupci „Co zbývá“ P7.78–P7.82); tabulka je nadepsaná „Stav k 5. 11. 2026“",
+  "zdroj_tvrzeni": "CLAUDE.md:2136 a 2125 (tabulka Plán, řádek P7)",
+  "skutecnost": "Obě dávky jsou na main: 68df322 (#139) a 69c9b5f (#142). Tabulka nese datum 5. 11., ale popisuje i práci z 16. 11. (poslední commit 2026-11-16).",
+  "dukaz": "git log --oneline --grep \"P7.78\" → 68df322; git log --oneline --grep \"P7.81\" → 69c9b5f; git log -1 --format=%ad --date=short → 2026-11-16",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "session-R4",
+  "druh": "rozpor",
+  "oblast": "ModelSession (otevřený model) a přepočet na pozadí",
+  "tvrzeni": "`worker.py` – … mapa pokrytí, návrh poloh, plán dráhy (`submit_plan`), mapa PT (`submit_pt`), mapa MT (`submit_mt`), mapa RT (`submit_rt`) a kontrola sestavy (`submit_assembly_check`)",
+  "zdroj_tvrzeni": "CLAUDE.md:672 (tabulka Architektura)",
+  "skutecnost": "Výčet není úplný: worker zná i úlohy `audit` (`submit_audit`), `design` (`submit_design`) a `loft_wall` (`submit_loft_wall`) a převod STEP hlídá vláknem `guard_step`.",
+  "dukaz": "src/skodacad/worker.py:112–113, 371–373, 403–412, 272–307",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "session-R5",
+  "druh": "rozpor",
+  "oblast": "ModelSession (otevřený model) a přepočet na pozadí",
+  "tvrzeni": "Neplatná úprava vyvolá ``DocumentError`` a model zůstane beze změny.",
+  "zdroj_tvrzeni": "src/skodacad/session.py:8–10 (docstring modulu)",
+  "skutecnost": "U konstrukčního návrhu session propouští `DesignError` (potomek ValueError, ne DocumentError): `ndt_design_settings`, `set_ndt_design` a `_get_ndt_design` volají `Design.from_dict` / `check` bez převodu, volající proto chytají obě výjimky. Chyba geometrie se neodmítá vůbec – úprava se přijme a prvek má stav chyba.",
+  "dukaz": "src/skodacad/session.py:3603–3613, 3626–3631; src/skodacad/ndt/design.py:72; src/skodacad/gui/design_panel.py:433, 446, 464; tests/test_session_editing.py:56–66",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "session-K1",
+  "druh": "riziko",
+  "oblast": "ModelSession (otevřený model) a přepočet na pozadí",
+  "popis": "Mapa pokrytí UT počítaná na pozadí nezná sondu ukázané varianty návrhu poloh ani přehrávané polohy plánu (`_probe_override`): pomocný proces počítá se sondou uloženou ve studii, výsledek se ale uloží jako platný pro stav okna, kde je přiložená sonda s jiným úhlem nebo počtem odrazů. Klíč mapy (`_coverage_context`) sondu ukázky neobsahuje ani při synchronním výpočtu, takže jiná ukázka ve stejné poloze mapu nezneplatní. Odvozeno čtením, nespuštěno.",
+  "dukaz": "src/skodacad/session.py:2410–2421, 2278–2281, 2296, 3779–3784, 3963–3965, 4516–4517; src/skodacad/worker.py:243–250; test nenalezen (grep `_probe_override|ndt_probe_preview|show_ndt_access_variant` v tests/*.py: jen tests/test_gui.py:2289 a tests/test_ndt_access.py:293–299, oba bez výpočtu pokrytí na pozadí)",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "session-K2",
+  "druh": "riziko",
+  "oblast": "ModelSession (otevřený model) a přepočet na pozadí",
+  "popis": "Zastavit během přepočtu po Zpět rozhází historii: `cancel()` hledá spočítaný stav jen v `_undo`, po `undo()` je ale v `_redo`. Příklad D0→D1→D2, Zpět, Zastavit: dokument D2, `_undo=[D0]`, `_redo=[D2, D1]` – další Zpět přeskočí D1 a nová úprava D1 z historie smaže úplně. V okně je to dosažitelné, Zastavit je povolené při každém přepočtu. Odvozeno čtením, nespuštěno.",
+  "dukaz": "src/skodacad/session.py:574–585, 4852–4858; src/skodacad/gui/main_window.py:2231–2234, 2406, 2425–2458; testy jen pro dopřednou změnu: tests/test_background.py:110–131, tests/test_output_gui.py:259–268",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "session-K3",
+  "druh": "riziko",
+  "oblast": "ModelSession (otevřený model) a přepočet na pozadí",
+  "popis": "Každá přijatá úprava spustí celý přepočet dílu, i když geometrii nemění (přejmenování studie, poznámka, popisové pole výkresu, název dílu); `model_signature` se k přeskočení nepoužívá. Nový objekt výsledku tím zneplatní pohledy klíčované identitou výsledku – mapy PT/MT/RT (minuty výpočtu), audit, pokrytí i přiložení sondy.",
+  "dukaz": "src/skodacad/session.py:722, 392–403, 2506–2507, 2522, 2655–2667, 2984–2997, 3230–3233; src/skodacad/rebuild.py:92–96, 99–125",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "session-K4",
+  "druh": "riziko",
+  "oblast": "ModelSession (otevřený model) a přepočet na pozadí",
+  "popis": "Sedm mezipamětí kreseb má klíč z `id()` objektu, který si samy nedrží, a `open`, `new_document` ani `_reset_build_state` je nemažou. Po uvolnění objektu může nový dostat stejnou adresu a pohled vrátí starou kresbu (řez, náhled cíle, kresba objemového pokrytí a RT, plán). Ostatní mezipaměti objekt drží a porovnávají `is`. Výskyt jsem nepotvrdil, jen čtením.",
+  "dukaz": "src/skodacad/session.py:1681–1688, 1954–1966, 2441–2450, 3082–3096, 4547–4550, 4587–4591; pro srovnání 2247, 2296",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "session-K5",
+  "druh": "riziko",
+  "oblast": "ModelSession (otevřený model) a přepočet na pozadí",
+  "popis": "Odebrání poslední NDT studie nastaví `doc.ndt = None` a tím bez upozornění smaže i zadání konstrukčního návrhu (`ndt.design`); odebrání cílové studie návrhu mezi více studiemi naopak `_change` odmítne kontrolou `Design.check`. Chování je nejednotné (zadání vrátí jen Zpět). Odvozeno čtením.",
+  "dukaz": "src/skodacad/session.py:2015–2023; src/skodacad/document.py:294–300; src/skodacad/ndt/design.py:317–320; testy `remove_ndt_study` jen u dílů bez návrhu: tests/test_ndt_session.py:228–240, 347",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "session-K6",
+  "druh": "riziko",
+  "oblast": "ModelSession (otevřený model) a přepočet na pozadí",
+  "popis": "Odeslání úlohy pomocnému procesu není ošetřené: `_submit` neověřuje, že záložní proces žije, a `conn.send` může vyhodit OSError až poté, co `_change` úpravu zapsal do dokumentu a historie – volající dostane jinou výjimku než DocumentError. Ve workeru se u odpovědi chytá jen EOFError/OSError, takže výsledek, který nejde zabalit, proces shodí a okno ohlásí jen „Pomocný proces přepočtu spadl“ bez příčiny. Odvozeno čtením.",
+  "dukaz": "src/skodacad/worker.py:419–428, 258–261, 493–504; src/skodacad/session.py:709–722, 402",
+  "zavaznost": "nizka"
+ }
+]

@@ -6,6 +6,9 @@ jsou vážená obsahy trojúhelníků. Bodové dotazy se počítají odděleně,
 Na ploše přiložení se nepočítá zásah prvního ramene: paprsek z ní jen vychází, do místa
 nemíří (rozhodnutí autora 19. 10. 2026 k otázce z etapy 09). Odražené rameno, které se na
 plochu vrátí (celý krok), se počítá dál.
+
+Při zadaném rozevření svazku se místo mimo osu počítá, jen když k němu od sondy vede cesta
+samým materiálem (stín za dírou, rozhodnutí autora 24. 12. 2026, ``_cone_path``).
 """
 
 from __future__ import annotations
@@ -21,21 +24,37 @@ from typing import Any
 
 from skodacad.ndt import UT_COVERAGE, UT_DISCLAIMER
 from skodacad.ndt.devices import Placement, place
-from skodacad.ndt.geometry import PartGeometry, Point
-from skodacad.ndt.ut import BeamLeg, BeamPath, Refraction, trace_beam
+from skodacad.ndt.geometry import (
+    ALONG_SURFACE,
+    EDGE_TOL,
+    LENGTH_TOL,
+    UNDECIDED,
+    PartGeometry,
+    Point,
+    RayResult,
+)
+from skodacad.ndt.ut import BeamLeg, BeamPath, Refraction, _reflect, trace_beam
 from skodacad.thickness_map import _Surface
 
-ALGORITHM = "ndt-ut-pokryti 2"  # 2: bez zásahu 1. ramene na ploše přiložení (19. 10. 2026)
+# 2: bez zásahu 1. ramene na ploše přiložení (19. 10. 2026)
+# 3: místo v rozevřeném svazku jen s volnou cestou od sondy – stín (24. 12. 2026)
+ALGORITHM = "ndt-ut-pokryti 3"
 PERCENT_NOTE = ("Procento vyjadřuje pouze geometrický podíl zasažené oblasti, "
                 "nikoli pravděpodobnost nalezení vady.")
 CONTACT_NOTE = ("Místa na ploše přiložení: nepočítá se, odkud paprsek vychází (první rameno), "
                 "jen odražený paprsek, který se na plochu vrátí.")
+SPREAD_NOTE = ("Rozevření svazku: místo mimo osu paprsku se počítá, jen když k němu od sondy vede "
+               "cesta samým materiálem – místo za dírou nebo kapsou zůstává ve stínu.")
+SHADOW = ("Místo leží ve stínu: cestu od sondy k němu v rozevřeném svazku přerušuje díra, "
+          "kapsa nebo okraj dílu.")
 STATES = {"covered": "Geometricky pokryto", "uncovered": "Geometricky nepokryto",
           "uncertain": "Nelze spolehlivě vyhodnotit"}
 COLORS = {"covered": (0.15, 0.70, 0.25), "uncovered": (0.85, 0.20, 0.15),
           "uncertain": (0.90, 0.75, 0.15)}
 MAX_POSITIONS = 20_000
 MAX_COMPARISONS = 80_000_000
+AXIS_TOL2 = 1e-10  # mm² – místo do 1e-5 mm od osy leží na ose (cestu ověřilo samo rameno)
+MIRROR_ROUNDS = 25  # dohledání bodu odrazu na zakřivené ploše
 # Pravidlo porovnání kroků (docs/ndt/15-rozbor-citlivosti-v-svaru.md, oddíl 8): na rovinném
 # pojezdu je tolerance jen poloměr hledání (každý zásah se přesně ověří), hrubý běh proto
 # hledá aspoň tak hustě jako jemný – jinak by část paprsků jen „nenašel“.
@@ -136,6 +155,7 @@ class CoverageMap:
                   *([self.assumptions["tolerance_warning"]]
                     if self.assumptions.get("tolerance_warning") else []),
                   *([CONTACT_NOTE] if self.assumptions.get("contact_samples") else []),
+                  *([SPREAD_NOTE] if self.assumptions.get("spread_deg") else []),
                   *([self.assumptions["convergence_text"]]
                     if self.assumptions.get("convergence_text") else []),
                   f"Výpočet {self.seconds:.1f} s; algoritmus {ALGORITHM}."]
@@ -148,6 +168,7 @@ class CoverageMap:
             writer = csv.writer(stream, delimiter=";")
             for text in (UT_COVERAGE, UT_DISCLAIMER, PERCENT_NOTE,
                          *([CONTACT_NOTE] if self.assumptions.get("contact_samples") else []),
+                         *([SPREAD_NOTE] if self.assumptions.get("spread_deg") else []),
                          *self.assumptions.get("device_lines", []),
                          json.dumps(self.assumptions, ensure_ascii=False, sort_keys=True)):
                 writer.writerow([text])
@@ -229,15 +250,10 @@ def _resolve_axis_hit(geo: PartGeometry, placed: Placement, point: Point, beam: 
     """
     # Rozvinout odrazy zpět k přímému rameni. Posun zdroje neposouvá odražené
     # rameno stejným vektorem (na boční stěně se znaménko obrací).
-    unfolded = point
-    for previous in reversed(beam.legs[:leg.index - 1]):
-        hit = previous.hit
-        if hit is None:
-            return None
-        distance = sum((t - a) * n
-                       for t, a, n in zip(unfolded, hit.point, hit.normal, strict=True))
-        unfolded = tuple(t - 2 * distance * n
-                         for t, n in zip(unfolded, hit.normal, strict=True))
+    walls = [previous.hit for previous in beam.legs[:leg.index - 1]]
+    if any(hit is None for hit in walls):
+        return None
+    unfolded = _unfold(point, [(hit.point, hit.normal) for hit in walls])
     # Tečné roviny zakřivených odrazů jsou jen návrh; rozhoduje opětovné trasování.
     direction = beam.legs[0].direction
     normal = placed.z_dir
@@ -285,6 +301,91 @@ def _resolve_axis_hit(geo: PartGeometry, placed: Placement, point: Point, beam: 
                               + max(0, along), beam.placement.origin)
             return hit, beam.placement.ok and candidate.certain
     return None
+
+
+def _unfold(point: Point, mirrors: list[tuple[Point, Point]]) -> Point:
+    """Zrcadlí místo zpět přes odrazové roviny (bod, normála) k přímému rameni od sondy."""
+    for where, normal in reversed(mirrors):
+        distance = sum((t - a) * n for t, a, n in zip(point, where, normal, strict=True))
+        point = tuple(t - 2 * distance * n for t, n in zip(point, normal, strict=True))
+    return point
+
+
+def _solid_run(ray: RayResult) -> tuple[float, Any, bool]:
+    """Kam až paprsek od svého počátku běží samým materiálem: (délka, průsečík na konci,
+    jistota). Dotyk hrany nebo tečný dotyk cestou je nejistý, ne volná cesta."""
+    first = next((s for s in ray.segments if s.start <= EDGE_TOL), None)
+    end = first.end if first is not None else 0.0
+    sure = (first is None or first.certain) and not any(
+        h.reasons for h in ray.hits if h.distance <= end + LENGTH_TOL)
+    if first is None:
+        sure = sure and not any(r in ray.reasons for r in (ALONG_SURFACE, UNDECIDED))
+    return end, first.exit if first is not None else None, sure
+
+
+def _cone_path(geo: PartGeometry, beam: BeamPath, leg: BeamLeg, point: Point,
+               slope: float) -> str:
+    """Vede k místu uvnitř rozevřeného svazku od sondy cesta samým materiálem?
+
+    „free“ = volná (stejný počet zrcadlových odrazů jako rameno, u ramene 1 přímka),
+    „blocked“ = přeruší ji díra, kapsa nebo okraj – místo je ve stínu, „outside“ = přesná cesta
+    leží mimo svazek, „uncertain“ = nejde spolehlivě rozhodnout. Střední paprsek ověřuje jen
+    osu svazku, ne místa vedle ní.
+
+    Odraz od roviny: místo se zrcadlí přes její rovinu, cesta je jediná. U zakřivené stěny je
+    tečná rovina jen odhad – bod odrazu se dohledá opakováním, a když se nenajde, je místo
+    nejisté.
+    """
+    walls = [previous.hit for previous in beam.legs[:leg.index - 1]]
+    flat = [hit.face.geom_type.name == "PLANE" for hit in walls]
+    aim = _unfold(point, [(hit.point, hit.normal) for hit in walls])
+    axis, reach = beam.legs[0].direction, math.atan(slope) + 1e-6
+    step, before = 0.5, None  # hledání bodu odrazu na zakřivené stěně
+    for _ in range(1 if all(flat) else MIRROR_ROUNDS):
+        start = beam.placement.origin
+        if math.dist(start, aim) <= LENGTH_TOL:
+            return "free"
+        direction = tuple((b - a) / math.dist(start, aim)
+                          for a, b in zip(start, aim, strict=True))
+        opening = math.acos(min(1.0, sum(a * b for a, b in zip(direction, axis, strict=True))))
+        reached: list[tuple[Point, Point]] = []
+        for wall, plane in zip(walls, flat, strict=True):
+            _, hit, sure = _solid_run(geo.cast(start, direction))
+            if not sure:
+                return "uncertain"
+            if hit is None:
+                return "blocked"
+            if plane:  # jiná část téže roviny je totéž zrcadlo, jiná plocha je překážka
+                offset = sum((p - q) * n for p, q, n in zip(hit.point, wall.point, wall.normal,
+                                                            strict=True))
+                if abs(offset) > EDGE_TOL or math.dist(hit.normal, wall.normal) > 1e-6:
+                    return "blocked"
+            elif not hit.face.wrapped.IsSame(wall.face.wrapped):
+                return "uncertain"
+            reached.append((hit.point, hit.normal))
+            start, direction = hit.point, _reflect(direction, hit.normal)
+        rest = tuple(b - a for a, b in zip(start, point, strict=True))
+        length = math.sqrt(sum(v * v for v in rest))
+        if length <= LENGTH_TOL:
+            return "free"
+        if math.dist(direction, tuple(v / length for v in rest)) * length <= EDGE_TOL:
+            if opening > reach:
+                return "outside"
+            end, _, sure = _solid_run(geo.cast(start, rest, length))
+            if not sure:
+                return "uncertain"
+            return "free" if end >= length - EDGE_TOL else "blocked"
+        # Zakřivená stěna: zpřesnit bod odrazu. Délka kroku podle poslední změny (Aitken) –
+        # vypuklá stěna by jinak překmitávala, vydutá za ohniskem se vzdalovala.
+        error = tuple(b - a for a, b in zip(aim, _unfold(point, reached), strict=True))
+        if before is not None:
+            change = tuple(b - a for a, b in zip(before, error, strict=True))
+            size = sum(v * v for v in change)
+            if size < 1e-18:
+                return "uncertain"
+            step *= -sum(a * c for a, c in zip(before, change, strict=True)) / size
+        aim, before = tuple(a + step * e for a, e in zip(aim, error, strict=True)), error
+    return "uncertain"
 
 
 def _line_triangle_point(nodes: list[Point], triangle: tuple[int, int, int],
@@ -459,6 +560,7 @@ def _evaluate_samples(geo: PartGeometry, placement: Placement,
     hits: list[CoverageHit | None] = [None] * len(centers)
     valid, uncertain = 0, 0
     slope = math.tan(math.radians(spread_deg))
+    shadowed: set[int] = set()  # v rozevřeném svazku, ale bez volné cesty od sondy
     resolved: dict = {}
     beam_options = dict(beta=beta, bounces=bounces, max_length=max_length, refraction=refraction)
     for candidate in candidates:
@@ -496,7 +598,12 @@ def _evaluate_samples(geo: PartGeometry, placement: Placement,
                 certain = placed.ok and leg.certain and not reasons[k]
                 hit = CoverageHit(leg.index, previous + along, placed.origin)
                 physical_radius = (previous + along) * slope
-                if h2 > physical_radius**2 + 1e-10:
+                path = "outside" if h2 > physical_radius**2 + AXIS_TOL2 else "free"
+                if path == "free" and h2 > AXIS_TOL2:  # v kuželu mimo osu: neleží ve stínu?
+                    path = _cone_path(geo, beam, leg, point, slope)
+                    if path == "blocked":
+                        shadowed.add(k)
+                if path != "free":  # zbývá osa paprsku z mezilehlé polohy sondy
                     target = (tx, ty, tz)
                     if faces and mode == "line" and spread_deg == 0:
                         target = _line_triangle_point(nodes, triangles[k], placed, leg)
@@ -506,10 +613,14 @@ def _evaluate_samples(geo: PartGeometry, placement: Placement,
                         verified = _resolve_axis_hit(geo, placed, target, beam, leg, beam_options,
                                                      placement.origin, mode, length_mm,
                                                      scan_step, angle_deg, resolved, region)
-                        if verified is None:
+                        if verified is not None and (verified[1] or path != "uncertain"):
+                            hit, certain = verified[0], verified[1] and not reasons[k]
+                        elif path == "uncertain":
+                            certain = False
+                        else:
                             continue
-                        hit, verified_certain = verified
-                        certain = verified_certain and not reasons[k]
+                    elif path == "blocked" and h2 > tolerance**2 + 1e-12:
+                        continue
                     else:
                         certain = False
                 states[k] = "covered" if certain else "uncertain"
@@ -518,12 +629,15 @@ def _evaluate_samples(geo: PartGeometry, placement: Placement,
         if state == "uncertain" and not reasons[k]:
             reasons[k] = ("Zásah jen v numerické toleranci na zakřivené ploše, "
                           "z nejistého přiložení nebo nejistého ramene paprsku.")
+        elif state == "uncovered" and k in shadowed:
+            reasons[k] = SHADOW
     assumptions = {**initial_beam.assumptions, "coverage_algorithm": ALGORITHM,
                    "mode": mode, "scan_step_mm": scan_step, "target_step_mm": target_step,
                    "length_mm": length_mm, "angle_deg": angle_deg, "tolerance_mm": tolerance,
                    "spread_deg": spread_deg, "probe": placement.probe.to_dict(),
                    "source": placement.origin, "interpolated_positions_checked": len(resolved),
-                   "contact_samples": len(on_contact)}
+                   "contact_samples": len(on_contact),
+                   "shadowed_samples": sum(states[k] == "uncovered" for k in shadowed)}
     return states, hits, reasons, len(candidates), valid, uncertain, assumptions
 
 

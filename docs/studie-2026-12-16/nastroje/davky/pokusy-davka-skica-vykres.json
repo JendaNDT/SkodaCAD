@@ -1,0 +1,50 @@
+[
+ {
+  "id": "skica-vykres-K1",
+  "druh": "riziko",
+  "oblast": "Skica a řešič vazeb, měření, řez, mapa tloušťky a pracovní výkres",
+  "popis": "Souhrn mapy tloušťky tvrdí „Celý díl má stěnu aspoň X mm – vyhovuje.“, i když část bodů změřit nešla: plocha pod minimem se počítá jen ze změřených bodů a podíl nezměřených (šedých) míst souhrn neuvádí. Stejná věta jde do panelu, příkazové řádky i do zprávy NDT auditu, kde tatáž místa audit zároveň vede jako „nelze spolehlivě vyhodnotit“.",
+  "dukaz": "src/skodacad/thickness_map.py:138-144, :173-195; src/skodacad/ndt/audit.py:186-202, :654-658; src/skodacad/cli.py:1103",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "skica-vykres-K2",
+  "druh": "riziko",
+  "oblast": "Skica a řešič vazeb, měření, řez, mapa tloušťky a pracovní výkres",
+  "popis": "Nehlídané `Face.radius`, které build123d u některých válců vrací jako None (známý neopravený nález N1 popisuje jen `selectors.find_face`). V oblasti jsou další místa: průměr jedné plochy se tiše nezměří (výjimku spolkne session), uložení měření dvojice s takovou plochou skončí neošetřeným TypeError (session chytá jen MeasureError a SelectionError, okno jen DocumentError → obecné okno „Neočekávaná chyba“) a kóta průměru na výkresu ukáže anglický text výjimky místo české chyby. Nereprodukováno, odvozeno z kódu.",
+  "dukaz": "src/skodacad/measure.py:109, :372; src/skodacad/session.py:1361-1364, :1378-1382; src/skodacad/gui/main_window.py:3512-3517; src/skodacad/drawing_dimensions.py:217, :221-222; src/skodacad/drawing_annotations.py:178; .venv/lib/python3.13/site-packages/build123d/topology/two_d.py:1240-1246; docs/p2-3-overeni.md:68-76",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "skica-vykres-K3",
+  "druh": "riziko",
+  "oblast": "Skica a řešič vazeb, měření, řez, mapa tloušťky a pracovní výkres",
+  "popis": "Výkres se počítá mimo `ModelSession` a synchronně ve vlákně okna: tři pohledy a řez skrýváním čar (až 50 000 porovnání hran na pohled) běží pod `_busy`, takže u složitého dílu okno stojí a výpočet nejde zastavit. Obsluha náhledu není pokrytá žádným testem a self-test balíčků výkres vůbec nevyváží, takže cesta PDF (Qt zapisovač v zabalené aplikaci Windows a macOS) není automaticky ověřená.",
+  "dukaz": "src/skodacad/gui/main_window.py:3334-3350, :3363-3395; src/skodacad/drawing_geometry.py:38-40, :92-93; src/skodacad/gui/app.py (hledání „drawing“/„výkres“ najde jen přepnutí sekce :1140-1148, :1642-1647); tests/test_gui.py:2876-2914 (jen DXF)",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "skica-vykres-K4",
+  "druh": "riziko",
+  "oblast": "Skica a řešič vazeb, měření, řez, mapa tloušťky a pracovní výkres",
+  "popis": "Každá změna jen výkresu, uloženého měření nebo nastavení mapy spustí úplný přepočet dílu: `_change` vždy končí `rebuild()` a ten nemá zkratku pro nezměněný otisk geometrie, přestože `model_signature` výkres ani měření nezahrnuje. U pomalého modelu čeká každé posunutí kóty nebo úprava popisového pole na celý přepočet a operace výkresu jsou mezitím odmítané hláškou o přepočtu.",
+  "dukaz": "src/skodacad/session.py:693-722, :392-403, :651-654, :1417-1564; src/skodacad/rebuild.py:92-96",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "skica-vykres-K5",
+  "druh": "riziko",
+  "oblast": "Skica a řešič vazeb, měření, řez, mapa tloušťky a pracovní výkres",
+  "popis": "Neošetřené výjimky ve skicáři mimo `EditError`/`SolveError`: kóta vzdálenosti bodu od čáry smrsknuté do bodu dělí nulou (stav, na který skicář sám upozorňuje) a `add_dimension` chytá jen `EditError`; nehašovatelná hodnota v odkazu vazby nebo čáry (ručně upravený soubor) dá `TypeError`, ačkoli `solve_profile` slibuje, že výjimku nikdy nevyhodí. Program nespadne, ale uživatel dostane technické okno „Neočekávaná chyba“, při přepočtu „Neočekávaná chyba jádra (TypeError…)“.",
+  "dukaz": "src/skodacad/profile_edit.py:372-375; src/skodacad/gui/sketcher.py:678-683, :949-955; src/skodacad/solver.py:153, :194, :229-232; src/skodacad/session.py:977-986; src/skodacad/gui/app.py:58-68; src/skodacad/rebuild.py:175-176",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "skica-vykres-K6",
+  "druh": "riziko",
+  "oblast": "Skica a řešič vazeb, měření, řez, mapa tloušťky a pracovní výkres",
+  "popis": "Mezipaměť řezu má klíč `(id(part), plane)` a díl sama nedrží; `open` a `new_document` navíc nemažou nastavení řezu ani tuto mezipaměť a starý výsledek uvolní dřív, než vznikne nový. Když nový díl dostane adresu uvolněného a rovina se nezmění, vrátí se řez starého dílu; jinak po otevření jiného modelu zůstane rovina z předchozího. Teoretické, nepozorováno.",
+  "dukaz": "src/skodacad/session.py:1676-1688, :346-384 (zvlášť :350, :364), :300-302; src/skodacad/gui/main_window.py:3636 (jediné volání `clear_section`)",
+  "zavaznost": "nizka"
+ }
+]

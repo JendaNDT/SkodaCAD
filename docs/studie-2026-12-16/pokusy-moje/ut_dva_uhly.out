@@ -1,0 +1,9 @@
+=== D: dva úhly (45° a 70°) z téže plochy a příkaz Smazat úseky bez přínosu ===
+pokryto oběma průchody: 100.0 %
+samotný průchod 45° a 70° [%]: [50.0, 50.0]
+první zásahy podle programu: {(0, 0): 2, (0, 1): 2, (0, 2): 2, (1, 0): 0, (1, 1): 0, (1, 2): 0}
+úseky bez přínosu podle programu: [(1, 0), (1, 1), (1, 2)]
+['Úseky bez přínosu (žádný vzorek cíle nezasáhnou jako první): 3 – jde je smazat, pokrytí se tím nezmenší.']
+po smazání „bez přínosu“ pokryto: 50.0 %
+(5.8 s)
+kód 0

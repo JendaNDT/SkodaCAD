@@ -1,0 +1,35 @@
+
+=== Rychlý díl (ukázka tupy_svar_objem.json, RT objem svaru) ===
+otevření dílu (přepočet v pomocném procesu): 1.86 s; ploch 14, objem 363900.0
+odhad (kdo, čekací kurzor, s): [('Odhad doby', 'WaitCursor', 0.22), ('Spustit návrh', None, 0.21)]
+  okno nereagovalo: Odhad doby 0.29 s, Spustit návrh 0.21 s; dotaz před spuštěním: ['2 variant, přibližně 0.1 minut.']
+výpočet návrhu v pomocném procesu: 9.7 s; varianty: [('Původní', 'passed', {}), ('V1', 'passed', {'B': 110.0}), ('V2', 'passed', {'B': 120.0})]
+  řádků tabulky: 3 | rebuildů v okně zatím: 0
+KLIK na řádek „V1“: banner=„Náhled varianty V1 – model se nezměnil.“
+  rebuild při kliknutí: [{'v hlavním vlákně okna': True, 'volá': 'preview', 'čekací kurzor': None, 'session.computing': False, 'Zastavit povoleno': False, 'ukazatel průběhu vidět': False, 's': 0.2}]
+  smyčka událostí okna stála 0.29 s (časovač 10 ms netikal)
+  v prohlížeči je jiný díl než session.result.part: True | model beze změny: B = 100 | kroků Zpět: 1
+  dočasné objekty při náhledu: [{'ModelSession() z': '_show_target_map'}, {'_rt_volume_drawing na dočasné session': True, 'má pomocný proces': False}]
+libpng error: Read Error
+libpng error: Read Error
+EXPORT zprávy: 2 rebuildů v hlavním vlákně (volá: ['export', 'export'], s: [0.23, 0.17]), okno nereagovalo 0.64 s; soubory: ['navrh.html', 'navrh.pdf', 'varianty.csv']
+  čekací kurzor / ukazatel průběhu / Zastavit během exportu: [(None, False, False)]
+
+=== Pomalý díl (totéž + vymodelovaný závit M6 × 8) ===
+otevření dílu (přepočet v pomocném procesu): 5.73 s; ploch 728, objem 363707.0
+odhad (kdo, čekací kurzor, s): [('Odhad doby', 'WaitCursor', 5.63), ('Spustit návrh', None, 3.75)]
+  okno nereagovalo: Odhad doby 5.64 s, Spustit návrh 3.75 s; dotaz před spuštěním: ['2 variant, přibližně 0.1 minut.']
+výpočet návrhu v pomocném procesu: 40.4 s; varianty: [('Původní', 'passed', {}), ('V1', 'passed', {'B': 110.0}), ('V2', 'passed', {'B': 120.0})]
+  řádků tabulky: 3 | rebuildů v okně zatím: 0
+KLIK na řádek „V1“: banner=„Náhled varianty V1 – model se nezměnil.“
+  rebuild při kliknutí: [{'v hlavním vlákně okna': True, 'volá': 'preview', 'čekací kurzor': None, 'session.computing': False, 'Zastavit povoleno': False, 'ukazatel průběhu vidět': False, 's': 3.03}]
+  smyčka událostí okna stála 3.20 s (časovač 10 ms netikal)
+  v prohlížeči je jiný díl než session.result.part: True | model beze změny: B = 100 | kroků Zpět: 3
+  dočasné objekty při náhledu: [{'ModelSession() z': '_show_target_map'}, {'_rt_volume_drawing na dočasné session': True, 'má pomocný proces': False}]
+libpng error: Read Error
+libpng error: Read Error
+EXPORT zprávy: 2 rebuildů v hlavním vlákně (volá: ['export', 'export'], s: [3.05, 2.53]), okno nereagovalo 6.23 s; soubory: ['navrh.html', 'navrh.pdf', 'varianty.csv']
+  čekací kurzor / ukazatel průběhu / Zastavit během exportu: [(None, False, False)]
+
+hlášky oken: []
+chyby slotů: []

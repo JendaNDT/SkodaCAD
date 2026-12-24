@@ -58,7 +58,8 @@ from skodacad.ndt.geometry import OVERLAP_TOL, GeometryError, PartGeometry, Poin
 from skodacad.ndt.ut import BeamError, trace_beam
 from skodacad.ndt.volume_coverage import VolumeCoverageMap, compute_volume
 
-ALGORITHM = "ndt-ut-plan-drahy 1"
+ALGORITHM = "ndt-ut-plan-drahy 2"  # 2: odolnost posouvá všechny řádky stejným směrem, první
+# zásah se připíše úseku téhož průchodu (24. 12. 2026)
 PLAN_NOTE = ("Plán dráhy popisuje jen geometrii pohybu sondy a geometrické pokrytí, "
              "nikoli zjistitelnost vad.")
 PATTERNS = {"toward": "k cíli a zpět", "along": "podél", "manual": "ručně"}
@@ -416,9 +417,11 @@ class PlanOptions:
 
     @classmethod
     def for_plan(cls, plan: Plan, **changes: Any) -> PlanOptions:
-        """Nastavení, se kterým se uložený plán ověří a spočítá znovu."""
-        return cls(pattern=plan.pattern, row_step_mm=plan.row_step_mm,
-                   approach_mm=plan.approach_mm, check_step_mm=plan.check_step_mm, **changes)
+        """Nastavení, se kterým se uložený plán ověří a spočítá znovu; ``changes`` mají
+        přednost před hodnotami plánu (např. poloviční rozteč v konstrukčním návrhu)."""
+        values = {"pattern": plan.pattern, "row_step_mm": plan.row_step_mm,
+                  "approach_mm": plan.approach_mm, "check_step_mm": plan.check_step_mm}
+        return cls(**{**values, **changes})
 
 
 @dataclass(frozen=True)
@@ -1312,14 +1315,20 @@ class Planner:
     def _region(self, plan: Plan, check: PlanCheck, p_index: int, shift: float = 0.0,
                 frame: _Frame | None = None) -> tuple[list[Point], PlanRegion]:
         """Polohy průchodu (tabulka, jen platné) a pásy jeho úseků; ``shift`` posune vše
-        napříč řádků (odolnost)."""
+        napříč řádků (odolnost) – cik-cak řádky jedou střídavě tam a zpět, směr posunu
+        proto musí být pro všechny stejný."""
         plan_pass = plan.passes[p_index]
         half = plan.row_step_mm / 2
         strips = []
         acrosses = {}
+        side: Point | None = None  # společný směr posunu = napříč prvního úseku
         for s_index, segment in enumerate(plan_pass.segments):
             along = _unit(_sub(segment.end, segment.start)) or frame.axes(plan_pass.pattern)[0]
             across = _unit(_cross(frame.n, along)) or frame.ey
+            if side is None:
+                side = across
+            elif _dot(across, side) < -1e-9:
+                across = _add((0.0, 0.0, 0.0), across, -1.0)
             acrosses[s_index] = across
             strips.append((_add(segment.start, across, shift), along, segment.length, across,
                            half))
@@ -1382,6 +1391,7 @@ class Planner:
         if self.options.robustness:
             runs += [("plan", plan.row_step_mm / 2), ("plan", -plan.row_step_mm / 2)]
         results: dict[tuple[str, float], Any] = {}
+        own: list[Any] = []  # mapy průchodů samotného plánu (bez srovnání a posunů)
         total = len(runs) * len(plan.passes)
         done = 0
         with reuse_placements(self.geo, self._memo):
@@ -1395,6 +1405,8 @@ class Planner:
                     maps.append(self._pass_coverage(plan, check, p_index, face, mode, shift))
                     done += 1
                 results[(mode, shift)] = self._union(maps, labels)
+                if (mode, shift) == ("plan", 0.0):
+                    own = maps
         merged = results[("plan", 0.0)]
         if merged is None:
             raise PlanError("Z žádné polohy plánu nejde sondu přiložit – pokrytí je nulové.")
@@ -1405,7 +1417,10 @@ class Planner:
             robustness = (min(values), max(values))
         merged.assumptions.update(plan_algorithm=ALGORITHM, strip_note=strip_note(
             plan.row_step_mm), zones=[z.to_dict() for z in self.zones])
-        return PlanCoverage(merged, _first_positions(merged, plan, check),
+        regions = [self._region(plan, check, k, 0.0, self._frame(
+            face, tuple(plan.passes[k].face["at"]), plan.passes[k].angle_deg))[1]
+            for k, face in enumerate(faces)]
+        return PlanCoverage(merged, _first_positions(own, regions, check),
                             results.get(("face", 0.0)), robustness,
                             time.monotonic() - started)
 
@@ -1474,19 +1489,33 @@ def _spaced(start: Point, end: Point, step: float) -> list[Point]:
     return [*(_r(_add(start, direction, k * step)) for k in range(count)), end]
 
 
-def _first_positions(merged: Any, plan: Plan, check: PlanCheck) -> tuple[int | None, ...]:
+def _first_positions(maps: list[Any], regions: list[PlanRegion], check: PlanCheck
+                     ) -> tuple[int | None, ...]:
     """Vzorek → index polohy plánu, ze které ho paprsek zasáhl poprvé (výpočet jde v pořadí
-    jízdy). Zásah z mezipolohy se přičte nejbližší poloze tabulky téhož průchodu."""
-    points = [p.point for p in check.positions]
+    jízdy). ``maps`` jsou mapy jednotlivých průchodů: zásah patří prvnímu průchodu, který
+    vzorek pokryje (jinak prvnímu nejistému – stejně jako ``access.union``). Dva průchody
+    téže plochy mají polohy na stejných místech, blízkost sama by je nerozlišila. Zásah
+    z mezipolohy se přičte nejbližší poloze úseku, v jehož pásu sonda při zásahu stála –
+    bez tohoto úseku by se tam nedostala."""
+    size = len(next(m for m in maps if m is not None).states)
+    by_pass: dict[int, list[PlanPosition]] = {}
+    for position in check.positions:
+        by_pass.setdefault(position.pass_index, []).append(position)
     cache: dict[tuple, int] = {}
     result: list[int | None] = []
-    for state, hit in zip(merged.states, merged.hits, strict=True):
-        if state not in ("covered", "uncertain") or hit is None:
+    for k in range(size):
+        source = next((i for state in ("covered", "uncertain") for i, m in enumerate(maps)
+                       if m is not None and m.states[k] == state), None)
+        hit = maps[source].hits[k] if source is not None else None
+        if hit is None:
             result.append(None)
             continue
-        key = tuple(round(v, 6) for v in hit.origin)
+        key = (source, *(round(v, 6) for v in hit.origin))
         if key not in cache:
-            cache[key] = min(range(len(points)), key=lambda i: math.dist(points[i], hit.origin))
+            inside = {s for s, strip in enumerate(regions[source].strips)
+                      if PlanRegion((strip,)).contains(hit.origin)}
+            near = [p for p in by_pass[source] if p.segment in inside] or by_pass[source]
+            cache[key] = min(near, key=lambda p: math.dist(p.point, hit.origin)).index
         result.append(cache[key])
     return tuple(result)
 

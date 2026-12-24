@@ -1,0 +1,6 @@
+$ K3_REZIM=chybi pytest -q -p no:cacheprovider -p testy_ci_k3_blok --collect-only tests
+návratový kód pytest: 2   (5.1 s)   celý výpis: /tmp/claude-0/s/881969570313/scratchpad/pokusy/testy-ci-K3-sber-chybi.log
+   modulů s chybou sběru: 23
+    23× ModuleNotFoundError: No module named 'PySide6'
+        test_assembly_motion_panel.py, test_assembly_parameter_navigation.py, test_assembly_parameter_preview.py, test_assembly_parameter_rename.py, test_assembly_parameter_usage.py, test_assembly_parameters.py, test_command_search.py, test_cylinder_rotation_axis.py, test_favorite_commands.py, test_guide_drag.py, test_line_rotation_axis.py, test_native_lifecycle_wait.py, test_p84_windows.py, test_p85_icon_startup.py, test_p85_retained_presentation.py, test_p85_viewer_startup.py, test_plane_rotation_axis.py, test_reverse_rotation_axis.py, test_rotation_center_pick.py, test_rotation_drag.py, test_selection_drag.py, test_vertex_rotation_axis.py, test_viewer_surface.py
+   poslední řádek: 2268 tests collected, 23 errors in 1.30s

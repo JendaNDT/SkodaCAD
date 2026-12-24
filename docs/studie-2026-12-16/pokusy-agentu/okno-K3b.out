@@ -1,0 +1,21 @@
+1) Workspace.reset() podle šířky okna
+   960 × 600: po reset() levá karta NE , volno pro 3D 642 px, karty: command_palette, editor_dock, status_pill_card, view_switcher_card
+      zpráva: 'Menší okno: strom otevřeš tlačítkem Model nebo F9.'
+   1024 × 700: po reset() levá karta NE , volno pro 3D 706 px, karty: command_palette, editor_dock, status_pill_card, view_switcher_card
+      zpráva: 'Menší okno: strom otevřeš tlačítkem Model nebo F9.'
+   1179 × 800: po reset() levá karta NE , volno pro 3D 861 px, karty: command_palette, editor_dock, status_pill_card, view_switcher_card
+      zpráva: 'Menší okno: strom otevřeš tlačítkem Model nebo F9.'
+   1180 × 800: po reset() levá karta ANO, volno pro 3D 580 px, karty: command_palette, editor_dock, model_dock, status_pill_card, view_switcher_card
+      zpráva: 'Menší okno: strom otevřeš tlačítkem Model nebo F9.'
+   1280 × 800: po reset() levá karta ANO, volno pro 3D 680 px, karty: command_palette, editor_dock, model_dock, status_pill_card, view_switcher_card
+      zpráva: 'Menší okno: strom otevřeš tlačítkem Model nebo F9.'
+2) Kroky nativního self-testu „Responzivita okna“ (předchozí zkouška končí 1440 × 900)
+   kontrola 960 × 600 (model): levá karta ANO, volno pro 3D 360 px, karty: command_palette, editor_dock, model_dock, status_pill_card, view_switcher_card
+   kontrola 1280 × 800 (model): levá karta ANO, volno pro 3D 680 px, karty: command_palette, editor_dock, model_dock, status_pill_card, view_switcher_card
+   kontrola 960 × 600 (NDT):   levá karta NE , volno pro 3D 626 px, karty: command_palette, ndt_dock, status_pill_card, view_switcher_card
+3) Neměřená kombinace: 960 × 600, levá karta (F9) + karta NDT 320 px
+   levá karta ANO, volno pro 3D 344 px, karty: command_palette, model_dock, ndt_dock, status_pill_card, view_switcher_card
+   paleta: karta 320 px, řádek 302 px ve výřezu 302 px, tlačítek vidět 8/8, nabídka » ne
+   pilulka: chce 318 px, karta 318 px; záložky lišty 427 / 427 px
+   levá PySide6.QtCore.QRect(14, 14, 268, 454), NDT PySide6.QtCore.QRect(626, 14, 320, 500), paleta PySide6.QtCore.QRect(294, 14, 320, 45), pilulka PySide6.QtCore.QRect(28, 482, 318, 32)
+exit 0

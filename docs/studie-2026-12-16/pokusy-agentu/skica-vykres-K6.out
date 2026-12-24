@@ -1,0 +1,16 @@
+=== Část A: rovina řezu po otevření jiného modelu ===
+A1 deska 80x50x10, řez kolmo na X v x=30: nastavení řezu=SectionSettings(axis='X', position=30.0, flipped=False, base=None, target=None); řez spočítán=True; chyba řezu=''; objem celého dílu=40000.0; objem zobrazeného dílu=35000.0
+A2 po otevření examples/cep.json (jen čtení): nastavení řezu=SectionSettings(axis='X', position=30.0, flipped=False, base=None, target=None); řez spočítán=True; chyba řezu=''; objem celého dílu=24339.4; objem zobrazeného dílu=21506.8
+   obálka čepu X -40.0..40.0
+A3 po otevření kostky 20x20x20 (rovina x=30 leží mimo díl): nastavení řezu=SectionSettings(axis='X', position=30.0, flipped=False, base=None, target=None); řez spočítán=False; chyba řezu='Rovina řezu díl míjí – nic se neodřízlo. Posuň ji do dílu.'; objem celého dílu=8000.0; objem zobrazeného dílu=8000.0
+A4 po Nový díl: nastavení řezu=SectionSettings(axis='X', position=30.0, flipped=False, base=None, target=None); řez spočítán=False; chyba řezu=''; objem celého dílu=žádné těleso; objem zobrazeného dílu=-
+A5 nový díl 100x40x10 hned po prvním vysunutí: nastavení řezu=SectionSettings(axis='X', position=30.0, flipped=False, base=None, target=None); řez spočítán=True; chyba řezu=''; objem celého dílu=40000.0; objem zobrazeného dílu=32000.0
+   stavy: [('sketch1', 'ok'), ('extrude1', 'ok')]
+=== Část B: stejná adresa (id) nového dílu a řez starého dílu ===
+bez zásahu do paměti           | stejná stavba, jiné rozměry (80x50x10 -> 30x30x30): pokusů 30, stejné id 0x, špatný řez 0x (z toho řez starého dílu 0x), 1.8 s
+bez zásahu do paměti           | jiná stavba (deska -> deska se 3 dírami): pokusů 30, stejné id 0x, špatný řez 0x (z toho řez starého dílu 0x), 4.5 s
+bez zásahu do paměti           | deska se 3 dírami -> deska: pokusů 30, stejné id 29x, špatný řez 29x (z toho řez starého dílu 29x), 4.0 s
+   příklad: session.section objem 14455.2 mm3, správný řez nového dílu 22500.0 mm3, řez starého dílu 14455.2 mm3
+s gc.collect() před otevřením  | stejná stavba, jiné rozměry (80x50x10 -> 30x30x30): pokusů 30, stejné id 0x, špatný řez 0x (z toho řez starého dílu 0x), 7.3 s
+s gc.collect() před otevřením  | jiná stavba (deska -> deska se 3 dírami): pokusů 30, stejné id 0x, špatný řez 0x (z toho řez starého dílu 0x), 9.9 s
+s gc.collect() před otevřením  | deska se 3 dírami -> deska: pokusů 30, stejné id 0x, špatný řez 0x (z toho řez starého dílu 0x), 9.8 s

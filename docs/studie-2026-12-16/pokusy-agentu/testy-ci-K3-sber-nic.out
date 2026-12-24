@@ -1,0 +1,4 @@
+$ K3_REZIM=nic pytest -q -p no:cacheprovider -p testy_ci_k3_blok --collect-only tests
+návratový kód pytest: 0   (5.3 s)   celý výpis: /tmp/claude-0/s/881969570313/scratchpad/pokusy/testy-ci-K3-sber-nic.log
+   modulů s chybou sběru: 0
+   poslední řádek: 3302 tests collected in 1.41s

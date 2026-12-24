@@ -1,0 +1,4 @@
+$ K3_REZIM=nic pytest -q -p no:cacheprovider -p testy_ci_k3_blok tests/test_expressions.py
+návratový kód pytest: 0   (3.8 s)   celý výpis: /tmp/claude-0/s/881969570313/scratchpad/pokusy/testy-ci-K3-vyber-nic.log
+   poslední řádek: 15 passed in 0.03s
+   spuštěné a úspěšné testy: 15

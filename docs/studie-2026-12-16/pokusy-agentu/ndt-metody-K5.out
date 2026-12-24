@@ -1,0 +1,18 @@
+== A) volají se privátní jména při skutečném výpočtu?
+RT objem svaru (s2, krok 5 mm): druh volume, buněk 200, 3.1 s; volání volume_coverage._sample_volume: 1
+RT plochy (otvor s2): druh faces, míst 11490; volání _sample_volume: 0
+UT plán desky se žebrem sestaven za 7.1 s, soubor ukázky beze změny: dirty=True, path=examples/ndt/zebro.json
+návrh s UT plánem, původní díl: stav passed, cílová studie done, dobrý stav 12.50 %, 7.0 s; volání ModelSession._run_plan z návrhu: 1
+pt._Surface je thickness_map._Surface: True
+
+== B) napodobené přejmenování (jen v paměti procesu)
+import skodacad.ndt.rt po přejmenování: OK
+RT plochy (otvor s2) po přejmenování: OK, míst 11490
+RT objem svaru po přejmenování: DocumentError: Mapu RT nejde spočítat: cannot import name '_sample_volume' from 'skodacad.ndt.volume_coverage' (/home/user/SkodaCAD/src/skodacad/ndt/volume_coverage.py)
+audit téže studie: stav 'unavailable', důvod: výpočet skončil chybou: Mapu RT nejde spočítat: cannot import name '_sample_volume' from 'skodacad.ndt.volume_coverage' (/home/user/SkodaCAD/src/skodacad/ndt/volume_coverage.py)
+návrh s UT plánem po přejmenování _run_plan: stav varianty 'failed', důvody: ["cílová studie: výpočet skončil chybou (AttributeError: 'ModelSession' object has no attribute '_run_plan')"]
+tentýž návrh s volbou UT „jen ověřit plán“ (větev bez _run_plan): stav 'passed', cílová studie 'done'
+
+== C) thickness_map._Surface: čistý podproces, jméno smazané před importem PT
+import skodacad.ndt.pt: ImportError: cannot import name '_Surface' from 'skodacad.thickness_map' (/home/user/SkodaCAD/src/skodacad/thickness_map.py)
+import skodacad.session: ImportError: cannot import name '_Surface' from 'skodacad.thickness_map' (/home/user/SkodaCAD/src/skodacad/thickness_map.py)

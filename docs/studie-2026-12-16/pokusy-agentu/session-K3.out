@@ -1,0 +1,33 @@
+=== 1) otvor.json: mapa RT, pokrytí UT, audit a přiložená sonda → přejmenování dílu ===
+  mapa RT spočítaná za 2.4 s (3418 míst)
+  audit (jen s2) za 2.8 s
+  před úpravou platí: mapa RT True, pokrytí UT True, audit True, přiložení True; studie [('s1', 'ok'), ('s2', 'ok')]
+  úprava „název dílu (set_info name)“: přepočtů dílu +1 (trval 0.02 s, celá úprava 0.02 s); nový objekt výsledku: True; otisk geometrie stejný: True; objem stejný: True
+  po úpravě: ndt_rt_map=None, ndt_coverage=None, ndt_audit=None, přiložení je týž objekt: False (nové přiložení existuje: True); studie [('s1', 'ok'), ('s2', 'ok')]
+  export mapy RT po přejmenování: DocumentError: Nejdřív spočítej mapu RT.
+  úprava „popis dílu (set_info description)“: přepočtů dílu +1 (trval 0.01 s, celá úprava 0.01 s); nový objekt výsledku: True; otisk geometrie stejný: True; objem stejný: True
+  úprava „popisové pole výkresu“: přepočtů dílu +1 (trval 0.01 s, celá úprava 0.02 s); nový objekt výsledku: True; otisk geometrie stejný: True; objem stejný: True
+  úprava „název jiné studie (s1)“: přepočtů dílu +1 (trval 0.01 s, celá úprava 0.01 s); nový objekt výsledku: True; otisk geometrie stejný: True; objem stejný: True
+  úprava „poznámka jiné studie (s1)“: přepočtů dílu +1 (trval 0.01 s, celá úprava 0.02 s); nový objekt výsledku: True; otisk geometrie stejný: True; objem stejný: True
+
+=== 2) sterbina.json: mapa PT studie s1 → přejmenování JINÉ studie (s2) ===
+  mapa PT spočítaná za 3.7 s (238 vzorků); platí: True
+  úprava „název jiné studie (s2)“: přepočtů dílu +1 (trval 0.06 s, celá úprava 0.06 s); nový objekt výsledku: True; otisk geometrie stejný: True; objem stejný: True
+  záznam studie s1 beze změny: True; po úpravě ndt_pt_map=None
+
+=== 3) deska.json: mapa MT studie s2 → poznámka u JINÉ studie (s1) ===
+  mapa MT spočítaná za 13.9 s; platí: True
+  úprava „poznámka jiné studie (s1)“: přepočtů dílu +1 (trval 0.01 s, celá úprava 0.01 s); nový objekt výsledku: True; otisk geometrie stejný: True; objem stejný: True
+  po úpravě ndt_mt_map=None
+
+=== 4) cena: přejmenování dílu u pomalejších modelů (synchronně) ===
+  examples/kryt.json: otevření (1 přepočet) 0.59 s
+  úprava „název dílu“: přepočtů dílu +1 (trval 0.62 s, celá úprava 0.62 s); nový objekt výsledku: True; otisk geometrie stejný: True; objem stejný: True
+  examples/drzak_loziska.json: otevření (1 přepočet) 0.22 s
+  úprava „název dílu“: přepočtů dílu +1 (trval 0.26 s, celá úprava 0.26 s); nový objekt výsledku: True; otisk geometrie stejný: True; objem stejný: True
+  blok 40×30×10 s vymodelovaným závitem M5: přidání díry 5.02 s
+  úprava „název dílu“: přepočtů dílu +1 (trval 3.29 s, celá úprava 3.30 s); nový objekt výsledku: True; otisk geometrie stejný: True; objem stejný: True
+
+real	0m36.523s
+user	0m35.207s
+sys	0m0.296s

@@ -128,7 +128,8 @@ def main(argv: list[str] | None = None) -> int:
     coverage.add_argument("--vlna", choices=("shear", "longitudinal"), default="shear")
     _library_arguments(coverage)
     coverage.add_argument("--tolerance", type=float, help="numerický poloměr zachycení [mm]")
-    coverage.add_argument("--rozevreni", type=float, default=0.0, help="poloviční úhel [°]")
+    coverage.add_argument("--rozevreni", type=float, default=0.0,
+                          help="poloviční úhel svazku [°]; místo ve stínu se nepočítá")
     coverage.add_argument("--konvergence", action="store_true", help="porovnej krok a 2× krok")
     coverage.add_argument("--csv", type=Path)
     coverage.add_argument("--set", dest="overrides", action="append", default=[])
@@ -146,7 +147,8 @@ def main(argv: list[str] | None = None) -> int:
     access.add_argument("--krok-cile", type=float,
                         help="krok sítě cíle [mm]; jinak u objemu doporučený, u ploch --krok")
     access.add_argument("--tolerance", type=float, help="numerický poloměr zachycení [mm]")
-    access.add_argument("--rozevreni", type=float, default=0.0, help="poloviční úhel [°]")
+    access.add_argument("--rozevreni", type=float, default=0.0,
+                        help="poloviční úhel svazku [°]; místo ve stínu se nepočítá")
     access.add_argument("--csv", type=Path)
     plan = commands.add_parser("draha", help="plán dráhy UT sondy: řádky cik-cak, přestavení, "
                                "nájezd, zakázané zóny a geometrické pokrytí")
@@ -171,7 +173,8 @@ def main(argv: list[str] | None = None) -> int:
     plan.add_argument("--krok-cile", type=float,
                       help="krok sítě cíle [mm]; jinak u objemu doporučený, u ploch rozteč")
     plan.add_argument("--tolerance", type=float, help="numerický poloměr zachycení [mm]")
-    plan.add_argument("--rozevreni", type=float, default=0.0, help="poloviční úhel [°]")
+    plan.add_argument("--rozevreni", type=float, default=0.0,
+                      help="poloviční úhel svazku [°]; místo ve stínu se nepočítá")
     plan.add_argument("--srovnani", action="store_true",
                       help="spočítej i pojezd po celých plochách průchodů")
     plan.add_argument("--odolnost", action="store_true",

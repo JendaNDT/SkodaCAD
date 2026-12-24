@@ -1355,6 +1355,17 @@ je stále odložená; nenahrazovat ji tvrzením o provedeném ručním ověřen�
   x0 = 22 mm (čelo 12 mm před výstupem naráží na převýšení), Y ±40 mm; průřez 15,18 %,
   celý svar 12,2 %.
 
+- **Stín při rozevřeném svazku** (rozhodnutí autora 24. 12. 2026, `ndt-ut-pokryti 3`): místo
+  v kuželu mimo osu se počítá jen s volnou cestou materiálem (`coverage._cone_path`: přímka,
+  u roviny zrcadlení, u zakřivené stěny dohledání bodu odrazu s krokem podle Aitkena – pevný
+  krok u vypuklé stěny kmital a za ohniskem vyduté se vzdaloval). Zastíněné místo smí ještě
+  zasáhnout osa z mezilehlé polohy (`_resolve_axis_hit`), jinak by pokrytí s rozevřením vyšlo
+  menší než bez něj. Důvod `SHADOW` se do `reasons` píše až na konci – neprázdný důvod během
+  výpočtu znamená „nejistý vzorek“. S rozevřením 0° se nic nezměnilo.
+- Rameno svazku končí tam, kde střední paprsek: osa do díry = hlubší místa z této polohy
+  nepokrytá a při hrubém kroku chybí proužek vedle stínu díry (čára po 8 mm: 40 % místo 56 %).
+  Jen podhodnocuje; testy s dírou proto volí krok, u kterého nejbližší poloha míří vedle díry.
+
 ## Známé pasti (NDT knihovna)
 
 - Úhel v jiném materiálu: $\sin\beta / c$ je při stejné předsádce stálé → stačí rychlost
@@ -1443,6 +1454,11 @@ je stále odložená; nenahrazovat ji tvrzením o provedeném ručním ověřen�
 - **Úsek bez přínosu** = žádný vzorek nemá první zásah z jeho polohy
   (`PlanCoverage.segment_hits`). Smazání všech takových úseků pokrytí nezmenší (první zásah
   každého vzorku zůstane) – `remove_ndt_useless_segments`, pak nový výpočet to ověří.
+- První zásah patří **průchodu, který vzorek pokryl** (`_first_positions` z map průchodů),
+  a úseku, v jehož pásu sonda stála – ne nejbližší poloze celého plánu: dva úhly z téže plochy
+  mají polohy na stejných místech a smazání „bez přínosu“ pak ubralo pokrytí (100 → 50 %).
+  Odolnost posouvá všechny řádky **stejným směrem** (`_region`, `side`): cik-cak řádky mají
+  opačný směr jízdy a napříč by mířilo střídavě (36,9 % místo 65,6 %). Algoritmus plánu 2.
 - Zóny platí jen pro plán: ruční přiložení v zóně panel jen upozorní
   (`ndt_placement_zone` přes sdílené `plan.zone_hit`), *Spočítat pokrytí* a návrh poloh je
   nezohledňují.

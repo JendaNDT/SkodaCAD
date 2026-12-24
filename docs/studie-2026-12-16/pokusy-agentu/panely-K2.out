@@ -1,0 +1,37 @@
+
+=== Sonda dialog (ndt/deska.json, studie s1) ===
+  (příprava: první OK uložil výchozí sondu do studie, 'device' in studie = True)
+  [výchozí stav] verified=None  dirty=True  kroků Zpět=1  stav studie=ok  panel: „Neověřeno.“
+  [neověřená, uloženo] verified=None  dirty=False  kroků Zpět=1  stav studie=ok  panel: „Neověřeno.“
+  [neověřená, po OK beze změny] verified=None  dirty=False  kroků Zpět=1  stav studie=ok  panel: „Neověřeno.“
+  dialog ProbeDialog: vrátil totožný záznam = True
+  → KONTROLA neověřené studie: změna = False
+  v souboru po uložení: verified={'by': 'Jan Novák', 'date': '2026-12-16', 'part': 'd2adca0f544474d6'}
+  [OVĚŘENÁ, uloženo] verified={'by': 'Jan Novák', 'date': '2026-12-16', 'part': 'd2adca0f544474d6'}  dirty=False  kroků Zpět=2  stav studie=ok  panel: „Ověřil(a) Jan Novák 16. 12. 2026.“
+  [OVĚŘENÁ, po OK beze změny] verified=None  dirty=True  kroků Zpět=3  stav studie=ok  panel: „Neověřeno.“
+  dialog ProbeDialog: vrátil totožný záznam = True
+  rozdíl záznamu studie: chybějící/přidané klíče=['verified'], změněné klíče=[]
+  okno: titulek „*NDT 1 – Deska (deska.json) – ŠkodaCAD“, Zpět povoleno=True
+  → OVĚŘENÁ studie: ověření zmizelo=True, nový krok Zpět=1, neuložené změny=True
+  [po Zpět] verified={'by': 'Jan Novák', 'date': '2026-12-16', 'part': 'd2adca0f544474d6'}  dirty=True  kroků Zpět=2  stav studie=ok  panel: „Ověřil(a) Jan Novák 16. 12. 2026.“
+
+=== Objem editor (ndt/cilove_objemy/tupy_svar_objem.json, studie s1) ===
+  [výchozí stav] verified=None  dirty=False  kroků Zpět=0  stav studie=ok  panel: „Neověřeno.“
+  [neověřená, uloženo] verified=None  dirty=False  kroků Zpět=0  stav studie=ok  panel: „Neověřeno.“
+  [neověřená, po OK beze změny] verified=None  dirty=False  kroků Zpět=0  stav studie=ok  panel: „Neověřeno.“
+  dialog TargetDialog: vrátil totožný záznam = True
+  → KONTROLA neověřené studie: změna = False
+  v souboru po uložení: verified={'by': 'Jan Novák', 'date': '2026-12-16', 'part': '650b773fdd7c1b67', 'target': '1350fbc051c1fa13'}
+  [OVĚŘENÁ, uloženo] verified={'by': 'Jan Novák', 'date': '2026-12-16', 'part': '650b773fdd7c1b67', 'target': '1350fbc051c1fa13'}  dirty=False  kroků Zpět=1  stav studie=ok  panel: „Ověřil(a) Jan Novák 16. 12. 2026.“
+  [OVĚŘENÁ, po OK beze změny] verified=None  dirty=True  kroků Zpět=2  stav studie=ok  panel: „Neověřeno.“
+  dialog TargetDialog: vrátil totožný záznam = True
+  rozdíl záznamu studie: chybějící/přidané klíče=['verified'], změněné klíče=[]
+  okno: titulek „*NDT 07A – Objem tupého svaru V (tupy_svar_objem.json) – ŠkodaCAD“, Zpět povoleno=True
+  → OVĚŘENÁ studie: ověření zmizelo=True, nový krok Zpět=1, neuložené změny=True
+  [po Zpět] verified={'by': 'Jan Novák', 'date': '2026-12-16', 'part': '650b773fdd7c1b67', 'target': '1350fbc051c1fa13'}  dirty=True  kroků Zpět=1  stav studie=ok  panel: „Ověřil(a) Jan Novák 16. 12. 2026.“
+
+SOUHRN:
+  Sonda…        : {'lost': True, 'undo': 1, 'dirty': True, 'same': True}
+  Cílový objem… : {'lost': True, 'undo': 1, 'dirty': True, 'same': True}
+  hlášky oken: []
+  chyby slotů: []

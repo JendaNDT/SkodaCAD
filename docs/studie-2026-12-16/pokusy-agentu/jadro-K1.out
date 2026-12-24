@@ -1,0 +1,34 @@
+=== A) měření, mapa tloušťky, popis, materiál ===
+PŘED: měření: ['m1', 'm2', 'm3'] | mapa: {'limit': 4} | materiál: hlinik | popis: 484 znaků | výkres: {'paper': 'A3', 'scale': 1, 'dimensions': []}
+PŘED: spočítaná měření: ['Jmenovitá tloušťka stěny: 6.00 mm', 'Zbytková tloušťka pod jamkou: 2.50 mm', 'Vnější průměr: 114.30 mm']
+AI dostane v modelu klíče: ['description', 'drawing', 'features', 'format', 'material', 'measurements', 'name', 'parameters', 'thickness_map', 'units', 'version']
+odpověď AI: Hotovo, trubka má 350 mm.
+události: [('tool', 'Skládám celý model znovu (4 prvků)'), ('result', '✓ Model nahrazen.')]
+výsledek nástroje pro Claude (1. řádek): Model nahrazen. | is_error: False
+zmínka o měření/mapě ve výsledku nástroje: False
+PO:   měření: [] | mapa: None | materiál: ocel | popis: '' | výkres: {'paper': 'A3', 'scale': 1, 'dimensions': []}
+PO:   přepočet ok: True | spočítaná měření: [] | L = 350
+ZTRACENO: {'measurements': True, 'thickness_map': True, 'description': True, 'material': True, 'drawing': False}
+PO ZPĚT: měření: ['m1', 'm2', 'm3'] | mapa: {'limit': 4} | materiál: hlinik | popis: 484 znaků | shodné s původním: True
+KONTROLA (AI vrátí celý model):  Model nahrazen. | měření: ['m1', 'm2', 'm3'] | mapa: {'limit': 4} | materiál: hlinik | popis: 484 znaků
+SROVNÁNÍ NDT: Model nahrazen. NDT studie uživatele zůstaly. | studií před: 2 | po: 2 | popis po: '' | materiál před/po: ocel / ocel
+
+=== B) díl s importem STEP ===
+PŘED: ok: True | objem: 24000.0 | klíče prvku: ['data', 'encoding', 'id', 'name', 'sha256', 'size_bytes', 'source_name', 'type']
+AI dostane prvek s klíči: ['encoding', 'id', 'name', 'sha256', 'size_bytes', 'source_name', 'type'] | obsahuje data: False
+odpověď AI: Hotovo.
+události: [('tool', 'Skládám celý model znovu (1 prvků)'), ('result', '✓ Model nahrazen.')]
+výsledek nástroje pro Claude:
+   Model nahrazen.
+   
+   Přepočet: NĚKTERÉ PRVKY MAJÍ CHYBU
+   Diagnostický náhled – Model není dokončený: prvek [step_import1] Import STEP „Importovaný díl“ má chybu – Údaje vloženého STEP jsou neúplné nebo neplatné. Zobrazené těleso je poslední dobrý mezistav. Oprav prvek nebo použij Zpět a potom operaci zopakuj.
+   Prvky:
+     ✕ [step_import1] Import STEP „Importovaný díl“ – CHYBA: Údaje vloženého STEP jsou neúplné nebo neplatné.
+   Díl zatím nemá žádné těleso.
+   is_error: False
+PO:   klíče prvku: ['encoding', 'id', 'name', 'sha256', 'size_bytes', 'source_name', 'type'] | obsahuje data: False
+PO:   přepočet ok: False | díl: None
+PO:   stav prvku: step_import1 error – Údaje vloženého STEP jsou neúplné nebo neplatné.
+PO:   model_problem: Model není dokončený: prvek [step_import1] Import STEP „Importovaný díl“ má chybu – Údaje vloženého STEP jsou neúplné nebo neplatné. Zobrazené těleso je poslední dobrý mezistav. Oprav prvek nebo použij Zpět a potom operaci zopakuj.
+PO ZPĚT: ok: True | objem: 24000.0 | obsahuje data: True

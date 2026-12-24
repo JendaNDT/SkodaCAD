@@ -1,0 +1,41 @@
+SIZES ve skriptu: ((960, 600), (1024, 700), (1280, 800), (1440, 900), (1920, 1080)) → pro pokus: ((1024, 700), (1280, 800)) | varianta: beze změny
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+✓ (1024, 700) 2a-model 
+✓ (1024, 700) 3a-nahled-prvku 
+✓ (1024, 700) 3b-mereni 
+✓ (1024, 700) 3c-rez 
+! (1024, 700) 2c-ndt-pruvodce ndt_dock: posuvník (obsah 712 px, karta 600 px)
+! (1024, 700) 3d-ndt-pokryti ndt_dock: posuvník (obsah 845 px, karta 600 px)
+✓ (1024, 700) 2d-skicar 
+✓ (1280, 800) 2a-model 
+✓ (1280, 800) 3a-nahled-prvku 
+✓ (1280, 800) 3b-mereni 
+✓ (1280, 800) 3c-rez 
+! (1280, 800) 2c-ndt-pruvodce ndt_dock: posuvník (obsah 754 px, karta 700 px)
+! (1280, 800) 3d-ndt-pokryti ndt_dock: posuvník (obsah 845 px, karta 700 px)
+✓ (1280, 800) 2d-skicar 
+volání Workspace.reset() – (šířka, výška okna, levá karta skrytá):
+   (1024, 700, True) × 4
+   (1280, 800, False) × 4
+   (1400, 800, False) × 1
+VELIKOST 1024x700
+  2a-model          levá karta NE   volno pro 3D  706 px  karty: command_palette, editor_dock, status_pill_card, view_switcher_card
+  3a-nahled-prvku   levá karta NE   volno pro 3D  706 px  karty: command_palette, editor_dock, status_pill_card, view_switcher_card
+  3b-mereni         levá karta NE   volno pro 3D  706 px  karty: command_palette, measure_dock, status_pill_card, view_switcher_card
+  3c-rez            levá karta NE   volno pro 3D  706 px  karty: command_palette, section_dock, status_pill_card, view_switcher_card
+  2c-ndt-pruvodce   levá karta NE   volno pro 3D  690 px  karty: command_palette, ndt_dock, status_pill_card, view_switcher_card
+      ! ndt_dock: posuvník (obsah 712 px, karta 600 px)
+  3d-ndt-pokryti    levá karta NE   volno pro 3D  690 px  karty: command_palette, ndt_dock, status_pill_card, view_switcher_card
+      ! ndt_dock: posuvník (obsah 845 px, karta 600 px)
+  2d-skicar         levá karta NE   volno pro 3D  706 px  karty: editor_dock, sketch_palette_card, sketch_view_card, status_pill_card
+VELIKOST 1280x800
+  2a-model          levá karta ANO  volno pro 3D  680 px  karty: command_palette, editor_dock, model_dock, status_pill_card, view_switcher_card
+  3a-nahled-prvku   levá karta ANO  volno pro 3D  680 px  karty: command_palette, editor_dock, model_dock, status_pill_card, view_switcher_card
+  3b-mereni         levá karta ANO  volno pro 3D  680 px  karty: command_palette, measure_dock, model_dock, status_pill_card, view_switcher_card
+  3c-rez            levá karta ANO  volno pro 3D  680 px  karty: command_palette, model_dock, section_dock, status_pill_card, view_switcher_card
+  2c-ndt-pruvodce   levá karta ANO  volno pro 3D  664 px  karty: command_palette, model_dock, ndt_dock, status_pill_card, view_switcher_card
+      ! ndt_dock: posuvník (obsah 754 px, karta 700 px)
+  3d-ndt-pokryti    levá karta ANO  volno pro 3D  664 px  karty: command_palette, model_dock, ndt_dock, status_pill_card, view_switcher_card
+      ! ndt_dock: posuvník (obsah 845 px, karta 700 px)
+  2d-skicar         levá karta ANO  volno pro 3D  680 px  karty: editor_dock, model_dock, sketch_palette_card, sketch_view_card, status_pill_card
+exit 0

@@ -1,0 +1,43 @@
+  gui     AssemblySession.open                                    existuje: ano   soukromé: ne  test_*.py se jménem: 53
+  gui     AssemblySession.preview_parameters                      existuje: ano   soukromé: ne  test_*.py se jménem: 2
+  gui     AssemblyWindow._fill_tree                               existuje: ano   soukromé: ano test_*.py se jménem: 1
+  gui     AssemblyWindow._refresh_tree_visibility                 existuje: ano   soukromé: ano test_*.py se jménem: 1
+  gui     AssemblyWindow._refresh                                 existuje: ano   soukromé: ano test_*.py se jménem: 8
+  gui     AssemblyWindow._show_visible                            existuje: ano   soukromé: ano test_*.py se jménem: 1
+  gui     AssemblyWindow._exec_dialog                             existuje: ano   soukromé: ano test_*.py se jménem: 11
+  gui     AssemblyWindow._exec_parameter_preview                  existuje: ano   soukromé: ano test_*.py se jménem: 1
+  gui     AssemblyParametersDialog.__init__                       existuje: ano   soukromé: ne  test_*.py se jménem: 5
+  gui     AssemblyParametersDialog._refresh_usage                 existuje: ano   soukromé: ano test_*.py se jménem: 0
+  gui     gui.assembly_parameters.parameter_usage                 existuje: ano   soukromé: ne  test_*.py se jménem: 2
+  gui     AssemblyParameterPreviewDialog.__init__                 existuje: ano   soukromé: ne  test_*.py se jménem: 5
+  gui     gui.assembly_parameter_preview.placement_changes        existuje: ano   soukromé: ne  test_*.py se jménem: 1
+  gui     AssemblyParameterPreviewDialog._show_model              existuje: ano   soukromé: ano test_*.py se jménem: 0
+  gui     AssemblyResult.compound                                 existuje: ano   soukromé: ne  test_*.py se jménem: 5
+  gui     assembly_session._source_hashes                         existuje: ano   soukromé: ano test_*.py se jménem: 0
+  gui     assembly_build.read_source                              existuje: ano   soukromé: ne  test_*.py se jménem: 0
+  gui     assembly_build.locate                                   existuje: ano   soukromé: ne  test_*.py se jménem: 0
+  gui     assembly_build._build_level                             existuje: ano   soukromé: ano test_*.py se jménem: 0
+  gui     OccViewer.show_part                                     existuje: ano   soukromé: ne  test_*.py se jménem: 6
+  gui     OccViewer._initialize                                   existuje: ano   soukromé: ano test_*.py se jménem: 1
+  gui     OccViewer._open_view                                    existuje: ano   soukromé: ano test_*.py se jménem: 0
+  gui     OccViewer._redraw                                       existuje: ano   soukromé: ano test_*.py se jménem: 2
+  gui     OccViewer.highlight                                     existuje: ano   soukromé: ne  test_*.py se jménem: 3
+  history rebuild._run_feature                                    existuje: ano   soukromé: ano test_*.py se jménem: 4
+  history rebuild.inspect_volume                                  existuje: ano   soukromé: ne  test_*.py se jménem: 5
+  history features.inspect_volume                                 existuje: ano   soukromé: ne  test_*.py se jménem: 5
+  history features.extrude                                        existuje: ano   soukromé: ne  test_*.py se jménem: 48
+  history BuildContext.apply                                      existuje: ano   soukromé: ne  test_*.py se jménem: 14
+  history BuildContext._fork_for_feature                          existuje: ano   soukromé: ano test_*.py se jménem: 1
+  history BuildContext._accept_feature                            existuje: ano   soukromé: ano test_*.py se jménem: 1
+  history worker._shape_bytes                                     existuje: ano   soukromé: ano test_*.py se jménem: 0
+  history worker._shape_from                                      existuje: ano   soukromé: ano test_*.py se jménem: 2
+Cílů profilu celkem: 33 (gui 24, historie 9); dnes existuje: 33
+Soukromá jména cílů, která nezmiňuje žádný tests/test_*.py: ['AssemblyParametersDialog._refresh_usage', 'AssemblyParameterPreviewDialog._show_model', 'assembly_session._source_hashes', 'assembly_build._build_level', 'OccViewer._open_view', 'worker._shape_bytes']
+BackgroundRebuilder: _active ano, _idle ano; worker_pids(runner) vrátil 1 pid
+  test_*.py se jménem _active: ['test_background.py']
+  test_*.py se jménem _idle: ['test_p33_step_task.py']
+Kdy se měřiče spouštějí (filtr cest ve workflow):
+  p81-performance.yml: cesty ['tests/benchmark_p8*.py', 'tests/test_p81_reference.py', '.github/workflows/p81-performance.yml'] | spouští ['benchmark_p8.py']
+  p82-profile.yml: cesty ['tests/profile_p8.py', 'tests/test_p82_profile.py', '.github/workflows/p82-profile.yml'] | spouští ['profile_p8.py']
+  p83-tree-appearance.yml: cesty ['src/skodacad/gui/assembly_window.py', 'tests/test_assembly_gui.py', 'tests/compare_p83.py', 'tests/test_p83_comparison.py', '.github/workflows/p83-tree-appearance.yml'] | spouští ['profile_p8.py']
+  p85-budgets.yml: cesty ['src/**', 'tests/budget_p8.py', 'tests/p85-budgets.json', 'tests/test_p85*.py', 'tests/soak_p8*.py', '.github/workflows/p85-budgets.yml'] | spouští ['budget_p8.py']

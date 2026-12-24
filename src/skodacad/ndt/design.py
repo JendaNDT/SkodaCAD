@@ -974,9 +974,11 @@ def _checks(base: Baseline, design: Design, session: Any, result: Any) -> list[C
 
         found = thickness(result.part, session.map_settings)
         minimum = found.minimum
+        value = "nejde změřit" if minimum is None else f"nejmenší změřená {_dec(minimum)} mm"
+        if minimum is not None and found.area_unmeasured:
+            value += f", nezměřeno {_dec(found.unmeasured_percent, 1)} % povrchu"
         checks.append(Check("thickness", "tloušťka stěny (mapa)",
-                            f"≥ {_num(base.limit)} mm",
-                            "nejde změřit" if minimum is None else f"nejmenší {_dec(minimum)} mm",
+                            f"≥ {_num(base.limit)} mm", value,
                             minimum is not None and minimum >= base.limit - 1e-9))
     return checks
 
@@ -1043,8 +1045,11 @@ def _compute(session: Any, sid: str, method: str, design: Design, half: bool,
 
     if design.ut == "check" and not half:
         return session.check_ndt_plan(sid, coverage=True, progress=staged)
-    options = PlanOptions.for_plan(plan, **({"row_step_mm": plan.row_step_mm / 2} if half
-                                            else {}))
+    changes: dict[str, float] = {}
+    if half:  # kontrolní krok nesmí být větší než rozteč řádků
+        row = plan.row_step_mm / 2
+        changes = {"row_step_mm": row, "check_step_mm": min(plan.check_step_mm, row)}
+    options = PlanOptions.for_plan(plan, **changes)
     passes = [{"face": p.face, "angle_deg": p.angle_deg, "beta": p.beta, "bounces": p.bounces}
               for p in plan.passes]
     return session._run_plan(sid, passes, options, staged)

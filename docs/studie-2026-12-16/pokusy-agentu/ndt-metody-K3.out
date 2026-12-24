@@ -1,0 +1,48 @@
+== 1) řádek předpokladů ze samotného nastavení (výchozí hodnoty)
+MT: Prohlídka: aspoň 30° k povrchu (šikmo aspoň 5°), oko do 600 mm, volný prostor pro oko Ø 50 mm (kontrola prohlídky PT).
+    -> zdroj ASME/BINDT: NE, označení „zvoleno pro výpočet“: NE
+PT: Prohlídka: aspoň 30° k povrchu (šikmo aspoň 5°), oko do 600 mm (ASME BPVC V čl. 9 a BINDT CP25, příloha A); volný prostor pro oko Ø 50 mm (zvoleno pro výpočet, ne z normy).
+    -> zdroj ASME/BINDT: ANO, označení „zvoleno pro výpočet“: ANO
+PT: šikmá mez 5 ° stojí před závorkou zdroje: ASME BPVC V čl. 9 a BINDT CP25, příloha A
+
+== 2) skutečný výpočet: díl True [('s1', 'ok'), ('s2', 'ok')]
+MT souhrn (míst 64, poloh jha 1244):
+    Prohlídka: aspoň 30° k povrchu (šikmo aspoň 5°), oko do 600 mm, volný prostor pro oko Ø 50 mm (kontrola prohlídky PT).
+    -> zdroj ASME/BINDT: NE, označení „zvoleno pro výpočet“: NE
+MT CSV hlavička: Prohlídka: aspoň 30° k povrchu (šikmo aspoň 5°), oko do 600 mm, volný prostor pro oko Ø 50 mm (kontrola prohlídky PT).
+    -> zdroj ASME/BINDT: NE, označení „zvoleno pro výpočet“: NE
+MT řádky předpokladů a jejich označení původu:
+   - Jho => ['zvoleno pro výpočet', 'ISO']
+   - Přiložení => ['zvoleno pro výpočet']
+   - Účinná oblast => ['ISO']
+   - Orientace vad => ['ISO']
+   - Směry jha => BEZ údaje o původu
+   - Nanesení detekčního prostředku => ['zvoleno pro výpočet']
+   - Prohlídka => BEZ údaje o původu
+PT souhrn: Prohlídka: aspoň 30° k povrchu (šikmo aspoň 5°), oko do 600 mm (ASME BPVC V čl. 9 a BINDT CP25, příloha A); volný prostor pro oko Ø 50 mm (zvoleno pro výpočet, ne z normy).
+    -> zdroj ASME/BINDT: ANO, označení „zvoleno pro výpočet“: ANO
+
+== 3) zpráva auditu (HTML) a podrobné CSV studie
+studie auditu: [('s1', 'MT', 'done'), ('s2', 'PT', 'done')]
+HTML: Prohlídka: aspoň 30° k povrchu (šikmo aspoň 5°), oko do 600 mm, volný prostor pro oko Ø 50 mm (kontrola prohlídky PT).
+    -> zdroj ASME/BINDT: NE, označení „zvoleno pro výpočet“: NE
+HTML: Prohlídka: aspoň 30° k povrchu (šikmo aspoň 5°), oko do 600 mm (ASME BPVC V čl. 9 a BINDT CP25, příloha A); volný prostor pro oko Ø 50 mm (zvoleno pro výpočet, ne z normy).
+    -> zdroj ASME/BINDT: ANO, označení „zvoleno pro výpočet“: ANO
+soubory zprávy: ['mista.csv', 'studie-s1-mt.csv', 'studie-s2-pt.csv', 'zprava.html']
+studie-s1-mt.csv: Prohlídka: aspoň 30° k povrchu (šikmo aspoň 5°), oko do 600 mm, volný prostor pro oko Ø 50 mm (kontrola prohlídky PT).
+    -> zdroj ASME/BINDT: NE, označení „zvoleno pro výpočet“: NE
+studie-s2-pt.csv: Prohlídka: aspoň 30° k povrchu (šikmo aspoň 5°), oko do 600 mm (ASME BPVC V čl. 9 a BINDT CP25, příloha A); volný prostor pro oko Ø 50 mm (zvoleno pro výpočet, ne z normy).
+    -> zdroj ASME/BINDT: ANO, označení „zvoleno pro výpočet“: ANO
+
+== 4) co ukazuje dialog nastavení (původ hodnoty u pole)
+dialog MT view_deg = 30: kontrola prohlídky PT (ASME BPVC V čl. 9 a BINDT CP25)
+dialog MT view_limit_deg = 5: zvoleno pro výpočet, ne z normy (zrcátko, šikmo)
+dialog MT view_distance_mm = 600: kontrola prohlídky PT (ASME BPVC V čl. 9 a BINDT CP25)
+dialog MT eye_mm = 50: zvoleno pro výpočet, ne z normy; 0 = oko jako bod
+dialog PT view_deg = 30: ASME BPVC V čl. 9 a BINDT CP25, příloha A
+dialog PT view_limit_deg = 5: zvoleno pro výpočet, ne z normy (zrcátko, šikmo)
+dialog PT view_distance_mm = 600: ASME BPVC V čl. 9 a BINDT CP25, příloha A
+dialog PT eye_mm = 50: zvoleno pro výpočet, ne z normy; 0 = oko jako bod
+
+== 5) požadavek vymezení MT (docs/ndt/22-vymezeni-mt.md, ř. 56–58)
+Uvádět rozměry jha, rozteče, meze, materiál a jeho potvrzení, počet směrů, krok sítě, verzi algoritmu a které hodnoty jsou zvolené pro výpočet (ne z normy). Procento pokryté plochy je jen geometrický podíl plochy, ne pravděpodobnost nalezení vady.

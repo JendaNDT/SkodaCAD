@@ -1,0 +1,16 @@
+== panely-K2: OK beze změny u ověřené studie
+metoda ověření: verify_ndt_study (study_id: 'str', by: 'str') -> 'BuildResult'
+verified před: {'by': 'J. N.', 'date': '2026-12-24', 'part': 'd2adca0f544474d6'}
+aktuální studie: s1
+po OK beze změny – verified: None | kroků Zpět + 1 | neuloženo: True
+== panely-K3: zaokrouhlení a rozsah
+PT 1234.567 → 1234,57 | RT → 1234,567 | PT 0.1234567 → 0,123457
+jádro 40:105:20 → (40.0, 60.0, 80.0, 100.0)
+dialog → DesignError Konec rozsahu musí odpovídat kroku, nejvýš 24 intervalů.
+== panely-K5: Enter v poli jen pro čtení
+prvek v kartě: zaobleni
+polí jen pro čtení: 3 | editingFinished: 3 | kroků Zpět + 1 | záznam změněn: True
+== prohlizec-selftest-K5: trvalá chyba v _poll
+hlášení otevřených za 1,2 s: 0
+== dokumentace-K6: přerušený zápis nastavení
+položka „jine“ po uložení nad poškozeným souborem: False

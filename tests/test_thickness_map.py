@@ -65,8 +65,34 @@ def test_tube_wall_is_the_same_everywhere():
     assert on_mantle and all(v == pytest.approx(5, abs=1e-6) for v in on_mantle)
     assert found.minimum == pytest.approx(5) and found.maximum == pytest.approx(100)
     assert found.nominal == pytest.approx(5) and found.area_below == 0
-    assert "vyhovuje" in found.summary()[2]
+    assert found.summary()[2] == "Pod minimem 4.50 mm: žádné změřené místo"
     assert found.total_area == pytest.approx(tube.area, rel=5e-3)  # tětivy místo oblouku
+    assert found.area_unmeasured == 0 and len(found.summary()) == 4  # nic navíc se nehlásí
+
+
+def test_summary_admits_places_that_cannot_be_measured():
+    """Deska 60 × 40 × 10 s ostrou V drážkou zespodu (hloubka 9, stěny 20° od svislice): nad
+    špičkou zbývá 1 mm, ale kolmý paprsek tam dopadá na stěnu drážky pod 70° – nezměřeno.
+
+    Nezměřený povrch: pruh nad drážkou 6,552 × 40 + obě stěny drážky 2 × 9,578 × 40 bez pásku
+    do výšky 0,241 mm, odkud paprsek dojde až na bok desky (kolmo do 60°)."""
+    slope = math.tan(math.radians(20))
+    half = 9 * slope
+    part = build_ok([
+        {"id": "s", "type": "sketch", "plane": "XZ", "elements": [{"shape": "polygon", "points": [
+            [-30, 0], [-half, 0], [0, 9], [half, 0], [30, 0], [30, 10], [-30, 10]]}]},
+        {"id": "e", "type": "extrude", "sketch": "s", "distance": 40}])
+    found = compute(part, MapSettings(limit=5, step=2))
+    reaches_side = (10 - (30 - half) * slope) / (1 + slope**2)
+    walls = 2 * 40 * (9 - reaches_side) / math.cos(math.radians(20))
+    assert found.area_below == 0  # nic ZMĚŘENÉHO pod mezí není, stěna 1 mm přesto existuje
+    assert found.area_unmeasured == pytest.approx(2 * half * 40 + walls, rel=0.02)
+    lines = found.summary()
+    assert lines[2] == "Pod minimem 5.00 mm: žádné změřené místo"
+    assert lines[3].startswith(f"Nešlo změřit: {found.unmeasured_percent:.2f} % povrchu (")
+    assert "vyhov" not in " ".join(lines).lower()
+    without = compute(part, MapSettings(step=4)).summary()  # přizná se i bez meze
+    assert any(line.startswith("Nešlo změřit:") for line in without)
 
 
 def test_mesh_is_fine_enough_on_the_surface_and_without_holes():

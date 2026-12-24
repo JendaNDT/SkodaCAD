@@ -1,0 +1,120 @@
+[
+ {
+  "id": "okno-R1",
+  "druh": "rozpor",
+  "oblast": "Hlavní okno: rám, plovoucí karty, lišta, paleta, strom, pilulka, hledání příkazů a stav okna",
+  "tvrzeni": "Řádek P7 tabulky Plán: „P7.78–P7.80 a P7.81–P7.82 v PR“, ve sloupci Co zbývá „P7.78–P7.82“. Řádek P6: „rozložení pro tisk (v38, P6.19, v PR)“.",
+  "zdroj_tvrzeni": "CLAUDE.md:2135–2136 (tabulka nadepsaná „Stav k 5. 11. 2026“)",
+  "skutecnost": "Všechny tři dávky jsou sloučené ve větvi main: P7.78–P7.80 jako 68df322 (#139), P7.81–P7.82 jako 69c9b5f (#142) a P6.19 jako 06de9f5 (#144, současný HEAD). Kód je obsahuje (např. `percent_text` v pilulce, `src/skodacad/gui/main_window.py:2796`). Nadpis tabulky uvádí stav k 5. 11., řádky ale popisují práci do 16. 11. Zda jsou dávky i „ověřeně vydané“, z repozitáře nepoznám.",
+  "dukaz": "`git log --oneline -14`: 06de9f5 (#144), 69c9b5f (#142), 68df322 (#139); CLAUDE.md:2135, 2136",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "okno-R2",
+  "druh": "rozpor",
+  "oblast": "Hlavní okno: rám, plovoucí karty, lišta, paleta, strom, pilulka, hledání příkazů a stav okna",
+  "tvrzeni": "„zbývající rozdíly proti návrhu v P7.58“ a v tom dokumentu „Rozdíly v tabulce výše zůstávají“.",
+  "zdroj_tvrzeni": "CLAUDE.md:2136; docs/p7-58-ulozeni-a-srovnani.md:37–46 a 69",
+  "skutecnost": "Tabulka P7.58 je z 8. 11. a většinu rozdílů pozdější kroky zavřely: pilulka „Vybráno: …“ (`src/skodacad/gui/main_window.py:2772–2782`), krátké řádky stromu (2568–2572), řádek „Osy: rovnoběžné“ a desetinná čárka (`src/skodacad/gui/tool_cards.py:53–65`), přepínač pohledů skicáře (`src/skodacad/gui/sketch_mode.py:433`), „Obvod horní plochy“ a skryté pole Název (commit 69c9b5f). Aktuální seznam šesti vědomých mezí je v `docs/p7-81-obvod-plochy.md:30–37`; částečně zastaralý je i seznam v `docs/p7-64-responzivita.md:76–83`.",
+  "dukaz": "docs/p7-58-ulozeni-a-srovnani.md:39, 42–44 proti src/skodacad/gui/main_window.py:2782 a src/skodacad/gui/tool_cards.py:53–65; docs/p7-81-obvod-plochy.md:30–37",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "okno-R3",
+  "druh": "rozpor",
+  "oblast": "Hlavní okno: rám, plovoucí karty, lišta, paleta, strom, pilulka, hledání příkazů a stav okna",
+  "tvrzeni": "„Nové hlavní okno (P7 – nativní prototyp): Pás činností nahoře, strom dílu vlevo a jeden panel po celé výšce vpravo.“",
+  "zdroj_tvrzeni": "README.md:54–61",
+  "skutecnost": "Od P7.48–P7.53 jsou panely plovoucí karty nad 3D. Pravá karta má výšku svého obsahu, ne celou výšku okna, levá karta má záložky Prvky | Parametry | Díl, příkazy jsou v plovoucí paletě pod lištou 52 px a zprávy ve stavové pilulce. Slova „plovoucí“, „pilulka“ ani „paleta“ README neobsahuje (hledáno grepem).",
+  "dukaz": "README.md:56 proti src/skodacad/gui/floating.py:306–312 a src/skodacad/gui/main_window.py:254–255, 1446–1460, 2338–2363",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "okno-R4",
+  "druh": "rozpor",
+  "oblast": "Hlavní okno: rám, plovoucí karty, lišta, paleta, strom, pilulka, hledání příkazů a stav okna",
+  "tvrzeni": "„P7.48, P7.49 a P7.50 jsou implementované (vydání A), další kroky čekají.“",
+  "zdroj_tvrzeni": "docs/p7-48-plan-noveho-okna.md:3–6",
+  "skutecnost": "Tentýž dokument má na ř. 211–223 odškrtnuté všechny kroky P7.48–P7.58 a git je má sloučené (#128 ad7fb19, #130 0a0683e, #131 0a2f37b). Zastaralá je jen úvodní věta.",
+  "dukaz": "docs/p7-48-plan-noveho-okna.md:211–223; `git log`: ad7fb19, 0a0683e, 0a2f37b",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "okno-R5",
+  "druh": "rozpor",
+  "oblast": "Hlavní okno: rám, plovoucí karty, lišta, paleta, strom, pilulka, hledání příkazů a stav okna",
+  "tvrzeni": "Plán: ikony Duo jako soubory `gui/icons/duo/*.svg` načtené přes `QSvgRenderer`, přibalené ve spec; „Testy skicáře přejdou z dialogu na režim (`_exec_dialog` odpadne).“",
+  "zdroj_tvrzeni": "docs/p7-48-plan-noveho-okna.md:84–86 a 176–177",
+  "skutecnost": "Ikony jsou slovník `DUO` v `src/skodacad/gui/duo_icons.py` (41 klíčů), složka `src/skodacad/gui/icons` neexistuje. `_exec_dialog` zůstal: pro `SketcherDialog` spouští `SketchMode` a testy ho dál nahrazují. CLAUDE.md (P7.48 a P7.57) to popisuje správně, liší se jen plán.",
+  "dukaz": "src/skodacad/gui/main_window.py:2085–2089; tests/test_gui.py:747; src/skodacad/gui/cad_icons.py:24",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "okno-R6",
+  "druh": "rozpor",
+  "oblast": "Hlavní okno: rám, plovoucí karty, lišta, paleta, strom, pilulka, hledání příkazů a stav okna",
+  "tvrzeni": "„levá karta = `model_card.ModelTabs` (features / parameters / part, `sidebar_tab` v `okno.json`)“",
+  "zdroj_tvrzeni": "CLAUDE.md:822",
+  "skutecnost": "Od verze 2 se klíč jmenuje `left_tab`. `sidebar_tab` je jen jméno z verze 1, které se při čtení převádí.",
+  "dukaz": "src/skodacad/gui/window_state.py:24–26 a 54–55; src/skodacad/gui/workspace.py:426",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "okno-R7",
+  "druh": "rozpor",
+  "oblast": "Hlavní okno: rám, plovoucí karty, lišta, paleta, strom, pilulka, hledání příkazů a stav okna",
+  "tvrzeni": "„klikni na Připnout do lišty. Řádek Oblíbené nabídne až šest tlačítek.“ a text v okně „Upraví horní lištu bez spuštění příkazu.“",
+  "zdroj_tvrzeni": "README.md:95–96; src/skodacad/gui/command_search.py:108 a 245",
+  "skutecnost": "V okně dílu nejsou oblíbené v horní liště ani v řádku s nápisem: `FavoriteBar` je vložený na konec plovoucí palety a popisek „Oblíbené:“ je skrytý. Řádek pod lištou zůstal jen v okně sestavy, kde se `host` nepředává.",
+  "dukaz": "src/skodacad/gui/favorite_commands.py:247–252; src/skodacad/gui/main_window.py:285–288; src/skodacad/gui/assembly_window.py:1144",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "okno-K1",
+  "druh": "riziko",
+  "oblast": "Hlavní okno: rám, plovoucí karty, lišta, paleta, strom, pilulka, hledání příkazů a stav okna",
+  "popis": "Tmavý vzhled: neplatná hodnota v poli parametru, kroku mapy nebo polohy řezu dostane pevný světlý podklad #fdecea, ale barvu písma dál určuje styl okna z tokenu `fg` (v tmavém vzhledu #f2f2f4). Text je pak na podkladu téměř neviditelný (kontrast asi 1,02 : 1, můj výpočet z hodnot barev). Pevnou barvu #c0392b má i hláška chyby modelu v levé kartě a chybné řádky seznamu kót (na tmavé kartě asi 2,5 : 1). Odporuje to pravidlu „barvy jen přes ui_theme“. Odvozeno z kódu a z pravidla Qt, že vlastní styl widgetu přebíjí jen vlastnosti, které sám nastavuje; okno jsem nespouštěl.",
+  "dukaz": "src/skodacad/gui/main_window.py:171 (použití 2271, 3574, 3727), 168, 572, 3226; src/skodacad/gui/workspace.py:296–298; src/skodacad/gui/ui_theme.py:28–37; test kontrastu hlídá jen tokeny (tests/test_ui_theme.py:79–88), testy okna jen řetězec „c0392b“ (tests/test_gui.py:675)",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "okno-K2",
+  "druh": "riziko",
+  "oblast": "Hlavní okno: rám, plovoucí karty, lišta, paleta, strom, pilulka, hledání příkazů a stav okna",
+  "popis": "Připnuté oblíbené se v paletě nezmenšují. `fit_width` kvůli jejich šířce schová tlačítka stránky až na první, ale tlačítka oblíbených (až 6 kusů po nejvýš 124 px a tlačítko „Upravit…“) zůstávají. Když se nevejdou ani pak, karta dostane jen volné místo (při 960 px s oběma bočními kartami asi 356 px) a obsah je širší než karta. Tento stav nehlídá skript responzivity (čistý dočasný profil), self-test responzivity (běží dřív, než se něco připne, a pak je připnuté jedno tlačítko) ani testy šířky palety. Odvozeno z kódu, neměřeno.",
+  "dukaz": "src/skodacad/gui/ribbon.py:189–200 a 234–243; src/skodacad/gui/favorite_commands.py:23, 111, 241–245; src/skodacad/gui/floating.py:296–303; docs/p7-64-responzivita.py:38–41; src/skodacad/gui/app.py:299, 307, 433; `fit_width` v testech jen tests/test_gui.py:3453 a tests/test_tool_cards.py:285–309",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "okno-K3",
+  "druh": "riziko",
+  "oblast": "Hlavní okno: rám, plovoucí karty, lišta, paleta, strom, pilulka, hledání příkazů a stav okna",
+  "popis": "Hlídání responzivity má mezery. Skript není v CI ani v balíčku (ruční běh pod Xvfb na Linuxu) a po každé změně velikosti volá `workspace.reset()`, který pod 1180 px skryje levou kartu – všechny rámy v 960 × 600 a 1024 × 700 tak měří bez levé karty. Nativní self-test kontroluje jen 960 × 600 a 1280 × 800 pro model a kartu NDT v 960 × 600 opět po `reset()`. Kombinaci levá karta + karta NDT 320 px v nejmenším okně a škálování 125–150 % na skutečných Windows nehlídá nic.",
+  "dukaz": "docs/p7-64-responzivita.py:141–146, 195–199, 229; src/skodacad/gui/workspace.py:377–378; src/skodacad/gui/app.py:1515–1527; grep „p7-64-responzivita“ v .github/workflows a packaging bez nálezu",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "okno-K4",
+  "druh": "riziko",
+  "oblast": "Hlavní okno: rám, plovoucí karty, lišta, paleta, strom, pilulka, hledání příkazů a stav okna",
+  "popis": "Seznamy Měření, Uložená měření a Kóty výkresu se při každé obnově vymažou a naplní znovu, přitom dva z nich se obnovují v každém `_refresh_all`. Strom prvků a seznam NDT studií řádky kvůli pádům přístupnosti macOS používají znovu podle id; tyto seznamy pravidlo nedodržují a na Macu spoléhají jen na opravnou knihovnu vázanou na Qt 6.11.3.",
+  "dukaz": "src/skodacad/gui/main_window.py:3089, 3168, 3207 (volání 2321–2322) proti 2525–2527",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "okno-K5",
+  "druh": "riziko",
+  "oblast": "Hlavní okno: rám, plovoucí karty, lišta, paleta, strom, pilulka, hledání příkazů a stav okna",
+  "popis": "`closeEvent` nejdřív zavře okna sestav (každé se zeptá na své změny) a teprve potom se ptá na neuložený díl. Když uživatel zavření u dílu zruší, díl zůstane otevřený, ale sestavy už jsou zavřené.",
+  "dukaz": "src/skodacad/gui/main_window.py:3903–3907",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "okno-K6",
+  "druh": "riziko",
+  "oblast": "Hlavní okno: rám, plovoucí karty, lišta, paleta, strom, pilulka, hledání příkazů a stav okna",
+  "popis": "Bublina textu pilulky má dva zapisovatele. `_status_message` do ní zvenku zapisuje dlouhou nápovědu `HELP_HINT` nebo celý popis výběru, ale každé `StatusPill._refresh` (po `set_state`, `set_focus`, změně šířky nebo vzhledu) ji přepíše. Po cestách bez nové zprávy (například odemčení po práci AI nebo změna šířky v úzkém okně) bublina zmizí a celý popis výběru u přiložené sondy pak není nikde vidět. Žádný test tuto bublinu nehlídá.",
+  "dukaz": "src/skodacad/gui/main_window.py:2735, 2739, 1213, 2838; src/skodacad/gui/status_pill.py:77–80, 122, 140–142; testy jen zkrácení textu (tests/test_status_pill.py:46, tests/test_tool_cards.py:356)",
+  "zavaznost": "nizka"
+ }
+]

@@ -1,0 +1,19 @@
+== K2 okno: pole polohy 'round(H, 1)'
+apply_form -> UNIKLA VÝJIMKA TypeError: 'float' object cannot be interpreted as an integer | dialogy: []
+   can_undo: False
+== K3 okno: pole polohy 'H + neznamy'
+apply_form -> vrátilo None | dialogy: []
+   stav víčka: error | poloha: Ve výrazu „H + neznamy“ je neznámý parametr „neznamy“. | complete: False | can_undo: True | undo_action enabled: True
+   objem zobrazený ve 3D: 21987.88 | souhrn: Komponent: 6, dílů ve 3D: 5 / Objem: 21987,88 mm³, hmotnost: 27,92 g / NEÚPLNÁ sestava – součty platí jen pro nalezené díly a splněné vazby. / ✕ Víčko (dily/vic
+== K4a okno: hromadný posun komponenty s polohou '(D) + (E)'
+   move_button enabled: True
+apply_batch_move -> UNIKLA VÝJIMKA ValueError: could not convert string to float: 'E' | dialogy: []
+== K4b okno: otevření souboru v cp1250
+open_assembly(cp1250.json) -> UNIKLA VÝJIMKA UnicodeDecodeError: 'utf-8' codec can't decode byte 0xe8 in position 81: invalid continuation byte | dialogy: []
+== K4c okno: session.rebuild() mimo _run (changeEvent při aktivaci okna)
+open_assembly(horni.json) -> vrátilo True | dialogy: []
+   stav podsestavy: [(('pod',), 'ok', ''), (('pod', 'krabicka'), 'ok', '')]
+Error calling Python override of QMainWindow::changeEvent():    isActiveWindow: True | computing: False | checking: False
+   changeEvent přímo -> UNIKLA VÝJIMKA TypeError: 'float' object cannot be interpreted as an integer
+   přes Qt sendEvent -> UNIKLA VÝJIMKA TypeError: Error calling Python override of QMainWindow::changeEvent(): 'float' object cannot be interpreted as an integer
+reload() (Načíst díly znovu, uvnitř _run) -> UNIKLA VÝJIMKA TypeError: 'float' object cannot be interpreted as an integer | dialogy: []

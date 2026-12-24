@@ -1,0 +1,49 @@
+== 1) Jak se soubory zapisují (audit událostí Pythonu, cesty vůči složce pokusu) ==
+-- nastaveni: druhé uložení přes existující soubor
+    open: nastaveni.json, r, 524288
+    os.mkdir: /tmp/claude-0/s/881969570313/scratchpad/pokusy/home/dokumentace-K6, 511, -1
+    open: nastaveni.json, w, 524865
+    os.chmod: nastaveni.json, 384, -1
+    inode před 779167, po 779167 → STEJNÝ soubor přepsán na místě
+-- model: druhé uložení přes existující soubor
+    open: /tmp/claude-0/s/881969570313/scratchpad/pokusy/home/dokumentace-K6, w, 524865
+    tempfile.mkstemp: tmpl1vmz6z9
+    open: tmpl1vmz6z9, 655554
+    os.chmod: tmpl1vmz6z9, 384, -1
+    os.rename: tmpl1vmz6z9, model.json, -1, -1
+    os.remove: tmpl1vmz6z9, -1
+    inode před 779196, po 779119 → soubor vyměněn za nový
+-- knihovna: druhé uložení přes existující soubor
+    open: ndt-knihovna.json, r, 524288
+    os.mkdir: /tmp/claude-0/s/881969570313/scratchpad/pokusy/home/dokumentace-K6, 511, -1
+    open: ndt-knihovna.tmp, w, 524865
+    os.rename: ndt-knihovna.tmp, ndt-knihovna.json, -1, -1
+    inode před 779161, po 779198 → soubor vyměněn za nový
+
+== 2) Přerušený zápis (RLIMIT_FSIZE = 60 B v podprocesu: zápis skončí po 60 bajtech) ==
+-- nastaveni před: 205 B, inode 779167, platný JSON
+   uložení s limitem → {'vyjimka': 'OSError: [Errno 27] File too large'}
+   nastaveni po:   60 B, inode 779167, NEPLATNÝ JSON (Unterminated string starting at: line 3 column 16 (char 27))
+   původní obsah zachován: False
+   obsah souboru teď: '{\n  "ai": {\n    "api_key": "sk-pokus-NENI-SKUTECNY-KLIC-0123'
+-- model před: 506 B, inode 779119, platný JSON
+   uložení s limitem → {'vyjimka': 'OSError: [Errno 27] File too large'}
+   model po:   506 B, inode 779119, platný JSON
+   původní obsah zachován: True
+-- knihovna před: 396 B, inode 779198, platný JSON
+   uložení s limitem → {'vyjimka': 'OSError: [Errno 27] File too large'}
+   knihovna po:   396 B, inode 779198, platný JSON
+   původní obsah zachován: True
+   složka po pokusech: model.json, nastaveni.json, ndt-knihovna.json, ndt-knihovna.tmp
+
+== 3) Co udělá aplikace s poškozeným nastaveni.json ==
+   načtení (AssistantSettings.load + make_client): {'cesta': '/tmp/claude-0/s/881969570313/scratchpad/pokusy/home/dokumentace-K6/nastaveni.json', 'api_key': '', 'model': 'claude-opus-5-5', 'effort': 'high', 'key()': '', 'make_client': 'AssistantError: Chybí API klíč Claude. Vytvoř ho na console.anthropic.com (S…'}
+   další uložení (jako po potvrzení dialogu Nastavení AI): {'vyjimka': None, 'varovani': []}
+   nastaveni.json po dalším uložení: 91 B, inode 779167, platný JSON
+   klíče v souboru: ['ai'] | api_key: ''
+   položka 'jina_polozka' přežila: False
+   smyšlený klíč přežil: False
+   záloha poškozeného souboru ve složce: model.json, nastaveni.json, ndt-knihovna.json, ndt-knihovna.tmp
+
+== 4) Kontrola: platný soubor s jinou položkou se při uložení zachová ==
+   klíče v souboru: ['ai', 'jina_polozka'] | model: claude-sonnet-5-5 | klíč zachován: True

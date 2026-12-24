@@ -1,0 +1,110 @@
+[
+ {
+  "id": "prohlizec-selftest-R1",
+  "druh": "rozpor",
+  "oblast": "3D prohlížeč OCCT, spuštění aplikace a self-test",
+  "tvrzeni": "V tabulce Plán (nadpis „Stav k 5. 11. 2026“) je u P6 „rozložení pro tisk (v38, P6.19, v PR)“ a u P7 „P7.78–P7.80 a P7.81–P7.82 v PR“.",
+  "zdroj_tvrzeni": "CLAUDE.md:2125, 2135, 2136",
+  "skutecnost": "Všechny tři dávky jsou sloučené v main: P7.78–P7.80 jako `68df322` (#139), P7.81–P7.82 s P6.16 jako `69c9b5f` (#142) a P6.19 jako `06de9f5` (#144), což je současný HEAD.",
+  "dukaz": "`git log --oneline -6`: 06de9f5 (#144), 42e2db0 (#143), 69c9b5f (#142), c53a0da (#141), 7e9a95a (#140), 68df322 (#139)",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "prohlizec-selftest-R2",
+  "druh": "rozpor",
+  "oblast": "3D prohlížeč OCCT, spuštění aplikace a self-test",
+  "tvrzeni": "macOS Apple Silicon – „prohlížeč přes `Cocoa_Window`“.",
+  "zdroj_tvrzeni": "CLAUDE.md:2401-2402 (oddíl Plán)",
+  "skutecnost": "Na Macu se používá `Aspect_NeutralWindow` s půjčeným NSView; `Cocoa_Window` se nepoužívá (totéž říká sám CLAUDE.md:1737-1738). Stejně zastaralý je docstring `_as_capsule` „Windows HWND / macOS NSView jako PyCapsule“ – kapsle se tvoří jen ve větvi Windows.",
+  "dukaz": "src/skodacad/gui/viewer.py:1833-1841 (větev darwin), :1829-1832 (jediné volání `_as_capsule`), :271-272 (docstring)",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prohlizec-selftest-R3",
+  "druh": "rozpor",
+  "oblast": "3D prohlížeč OCCT, spuštění aplikace a self-test",
+  "tvrzeni": "Ruční příprava prostředí: `uv venv .venv && uv pip install --python .venv/bin/python -e \".[dev]\"`.",
+  "zdroj_tvrzeni": "CLAUDE.md:757",
+  "skutecnost": "Extra `dev` obsahuje jen pytest a ruff; PySide6 je v extra `gui`. Hook cloudové session i README instalují `.[dev,gui]` – s příkazem z CLAUDE.md by nešlo okno, self-test ani testy okna.",
+  "dukaz": "pyproject.toml:15-18; .claude/hooks/session-start.sh:27, :30; README.md:1904",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prohlizec-selftest-R4",
+  "druh": "rozpor",
+  "oblast": "3D prohlížeč OCCT, spuštění aplikace a self-test",
+  "tvrzeni": "Text vydání pro Mac: „Zatím neověřeno na skutečném Macu.“",
+  "zdroj_tvrzeni": ".github/workflows/macos.yml:179 (poznámka vydání `nejnovejsi-mac`)",
+  "skutecnost": "README i CLAUDE.md uvádějí, že autor 20. 10. 2026 potvrdil ruční funkční průchod na Apple M4 / macOS 27.0.1; poznámka vydání se od té doby nezměnila.",
+  "dukaz": "README.md:25-27; CLAUDE.md:2403 („[x] funkční průchod na M4“) proti .github/workflows/macos.yml:179",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prohlizec-selftest-R5",
+  "druh": "rozpor",
+  "oblast": "3D prohlížeč OCCT, spuštění aplikace a self-test",
+  "tvrzeni": "`gui/viewer.py` je „jediné místo GUI, které sahá na OCCT“ (pravidlo 8 a hlavička modulu).",
+  "zdroj_tvrzeni": "CLAUDE.md:719; src/skodacad/gui/viewer.py:1-12",
+  "skutecnost": "Self-test v `gui/app.py` importuje OCP a build123d na 16 řádcích (kontroly kamery, materiálu a výběru přímo nad OCCT) a `gui/drawing_preview.py` importuje `build123d.GeomType`. Nejde o modelování v produkčních cestách, ale věta doslova neplatí.",
+  "dukaz": "src/skodacad/gui/app.py:163-164, 220, 1615, 1699, 1736, 2826, 2891, 2977-2978, 3092, 3188, 3311, 3615, 3808, 3951; src/skodacad/gui/drawing_preview.py:4",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prohlizec-selftest-R6",
+  "druh": "rozpor",
+  "oblast": "3D prohlížeč OCCT, spuštění aplikace a self-test",
+  "tvrzeni": "Docstring `_self_test_window`: „Selhání OpenGL není chyba aplikace.“",
+  "zdroj_tvrzeni": "src/skodacad/gui/app.py:245-246",
+  "skutecnost": "Platí jen pro většinu scénářů. Čtyři scénáře parametrů sestavy čtou `viewer._view.Proj()` bez kontroly `viewer.ready`; bez 3D by skončily řádkem ✕ a celkovým „VÝSLEDEK: CHYBA“. Cesta bez OpenGL se na GitHubu netestuje, takže to není ověřené během.",
+  "dukaz": "src/skodacad/gui/app.py:4285, 4397, 4527, 4652 (bez strážce) proti :272-274 a :1027 (strážce s řádkem „!“)",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prohlizec-selftest-K1",
+  "druh": "riziko",
+  "oblast": "3D prohlížeč OCCT, spuštění aplikace a self-test",
+  "popis": "V běžném provozu chybí záchyt nativního pádu: `faulthandler` se zapíná jen v self-testu, aplikace je sestavená bez konzole a `sys.excepthook` chytí jen výjimky Pythonu. Pád OCCT nebo Qt (CLAUDE.md jich popisuje několik) tak u uživatele nezanechá v `skodacad.log` žádnou stopu.",
+  "dukaz": "src/skodacad/gui/app.py:153 (jediné použití `faulthandler` v src i packaging), app.py:58-68 a :89; packaging/skodacad.spec:66 (`console=False`)",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "prohlizec-selftest-K2",
+  "druh": "riziko",
+  "oblast": "3D prohlížeč OCCT, spuštění aplikace a self-test",
+  "popis": "Self-test je pevně svázán se soukromými atributy prohlížeče (308 přístupů `viewer._…`, z toho 100× `_view`, 71× `_surface`, 36× `_ais`) a pytest volá jen 9 z 64 funkcí scénářů. Změna vnitřku `OccViewer` nebo okna tak projde místními testy i krokem „Testy“ a selže až v úloze `kontrola-stazeni` po sestavení balíčku (nebo při místním běhu pod Xvfb).",
+  "dukaz": "počty z grepu nad src/skodacad/gui/app.py (308 přístupů, 64 definic `_self_test_`); v tests/ je volaných 9 různých funkcí (např. tests/test_native_lifecycle_wait.py); .github/workflows/windows.yml:103-130",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "prohlizec-selftest-K3",
+  "druh": "riziko",
+  "oblast": "3D prohlížeč OCCT, spuštění aplikace a self-test",
+  "popis": "Jedna nesplněná kontrola v jádru 3D části zahodí zbytek zprávy: `_check_render_size` a řetěz kreslení / výběr / mapa / řez nemají vlastní `try/except`, takže skončí v obecném záchytu a neproběhne 34 scénářů okna, pomocný proces ani import STEP. Dalších 21 scénářů hlásí chybu jen typem a textem bez výpisu zásobníku (u Řízeného přechodu navíc jiným znakem ✗) a chyba importu balíčku se loguje do `~/SkodaCAD` bez ohledu na `SKODACAD_HOME`, které CI vypisuje.",
+  "dukaz": "src/skodacad/gui/app.py:264, :270-271, :207-212, :2491; bez výpisu např. :1013, :1057, :1155, :1540, :1979, :4815, :5125; :2269; packaging/skodacad-gui.py:20 proti .github/workflows/windows.yml:128",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prohlizec-selftest-K4",
+  "druh": "riziko",
+  "oblast": "3D prohlížeč OCCT, spuštění aplikace a self-test",
+  "popis": "Některé řádky „OK“ nic nekontrolují: výsledek `viewer.dump` se jen vypíše (✓ i při False), stejně tak „čára ve 3D“ u měření, a `probe_drawing` neznámou variantu tiše nakreslí jako bod. Překlep nebo zapomenutá větev nového druhu kreslení proto projde jako „✓ Kreslení značek měření“.",
+  "dukaz": "src/skodacad/gui/app.py:266-269, :5164-5166, :5184-5185, :5208-5210, :5142-5148; src/skodacad/gui/viewer.py:1486-1490 a :1555-1570 (chybí větev pro neznámou variantu)",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prohlizec-selftest-K5",
+  "druh": "riziko",
+  "oblast": "3D prohlížeč OCCT, spuštění aplikace a self-test",
+  "popis": "Hlášení neočekávané chyby nemá pojistku proti opakování: obsluha otevře modální `QMessageBox.critical`, při něm dál běží časovač `_poll` (50 ms), který nemá `try/except`. Trvalá chyba při přebírání přepočtu by tak otevírala další a další dialogy. Odvozeno z kódu, nespouštěno.",
+  "dukaz": "src/skodacad/gui/app.py:58-68; src/skodacad/gui/main_window.py:297-300, :2365-2391",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prohlizec-selftest-K6",
+  "druh": "riziko",
+  "oblast": "3D prohlížeč OCCT, spuštění aplikace a self-test",
+  "popis": "Filtry cest obou workflow neobsahují `README.md` ani `docs/ndt/*.md`, přestože je balíček přibaluje (README jako popis formátu pro AI asistenta, čtyři vymezení NDT pro „Celé upozornění“). Změna jen těchto souborů nespustí testy, sestavení ani nové vydání – stažená aplikace si ponechá staré texty do příští změny v `src/`.",
+  "dukaz": ".github/workflows/windows.yml:11-17 a :20-26; .github/workflows/macos.yml:13-19 a :22-28; packaging/skodacad.spec:23-26",
+  "zavaznost": "nizka"
+ }
+]

@@ -1,0 +1,16 @@
+session.PREVIEW_REACH = {'faces': 0.45, 'volume': 0.75}
+čísla natvrdo v AuditResult.rt_previews: ['0.45', '0.75'] | odkaz na PREVIEW_REACH v audit.py: False
+díl: True objem 59214.6 [('s1', 'ok'), ('s2', 'ok')]
+audit: [('s1', 'done', 'faces', 3162), ('s2', 'done', 'volume', 32)]
+
+--- s1: druh faces, krok 6 mm, míst 3162, na detektoru 3162, náhled 30 x 20 buněk, měřítko 16
+dnes: PNG z panelu == PNG ze zprávy auditu: True
+po změně PREVIEW_REACH na dvojnásobek (jen v paměti): panel se změnil v 2016 z 153600 bodů (1.3 %)
+obrázek zprávy auditu se změnil: False
+panel == zpráva auditu po změně: False
+
+--- s2: druh volume, krok 5 mm, míst 32, na detektoru 32, náhled 30 x 20 buněk, měřítko 16
+dnes: PNG z panelu == PNG ze zprávy auditu: True
+po změně PREVIEW_REACH na dvojnásobek (jen v paměti): panel se změnil v 29480 z 153600 bodů (19.2 %)
+obrázek zprávy auditu se změnil: False
+panel == zpráva auditu po změně: False

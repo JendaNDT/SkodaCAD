@@ -1,0 +1,10 @@
+B0 otevření na pozadí: 6.07 s, computing=False, ok=True
+B1 přidaná kóta d1 – čekání na přepočet: 3.69 s; kóty: [('d1', 40.0)]
+B2 změna jen popisového pole: volání trvalo 0.000 s, computing=True, model_problem='Model se ještě přepočítává. Zobrazená geometrie patří předchozímu stavu – počkej na dokončení nebo přepočet zastav.'
+   vyhodnocení kót: ODMÍTNUTO: Model se ještě přepočítává – vyhodnocení kót půjde, až bude hotovo (nebo přepočet zastav).
+   přidání kóty Y: ODMÍTNUTO: Model se ještě přepočítává – uložení kóty půjde, až bude hotovo (nebo přepočet zastav).
+   uložení měření: ODMÍTNUTO: Model se ještě přepočítává – uložení měření půjde, až bude hotovo (nebo přepočet zastav).
+B3 přepočet po změně popisového pole doběhl za 2.37 s; nový výsledek: True; stejný otisk geometrie: True; objem 12662.38 -> 12662.38
+   teď kóty: [('d1', 40.0)]
+B4 dva posuny kóty hned po sobě: druhý přijato (předchozí přepočet se zrušil a začal nový); computing=True
+   oba posuny doběhly za 3.09 s

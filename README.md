@@ -610,7 +610,8 @@ Ukázka: *Soubor → Otevřít ukázku → trubka* a pak **Model → Mapa tlouš
 * Panel **Mapa tloušťky** (záložka vedle *Měření*): minimální tloušťka, krok bodů (prázdné
   = automaticky, asi 30 000 bodů) a horní mez škály. Nastavení se **ukládá do modelu**
   (Zpět/Znovu funguje). Pod nimi legenda a souhrn: nejtenčí místo se souřadnicemi,
-  nejčastější tloušťka, kolik procent povrchu je pod minimem.
+  nejčastější tloušťka, kolik procent povrchu je pod minimem a kolik nešlo změřit. O šedých
+  místech mapa nic neříká – stěna tam může být i pod minimem, proto souhrn díl nehodnotí.
 * Zapnutá mapa se **přepočítá s modelem** – změníš tloušťku stěny nebo hloubku jamky a mapa
   se na pozadí spočítá znovu (okno nezamrzne, výpočet trvá pár sekund).
 * **Export CSV…** uloží body mapy (x, y, z, tloušťka, pod minimem) pro Excel – se
@@ -724,7 +725,10 @@ materiálu (útlum, struktura, akustická vazba) ani detekovatelnost vad. V okn�
   Numerická tolerance sama neospravedlňuje kolidující polohu sondy: na rovinném pojezdu se
   mezilehlé polohy znovu ověřují. Procento je geometrický podíl, nikoli pravděpodobnost nálezu
   vady. Na ploše, kde sonda stojí, se nepočítá místo, odkud paprsek jen vychází (první
-  rameno); odražený paprsek, který se na plochu vrátí (celý krok), se počítá. Krok zjemni
+  rameno); odražený paprsek, který se na plochu vrátí (celý krok), se počítá. Při zadaném
+  **rozevření svazku** se místo mimo osu paprsku počítá, jen když k němu od sondy vede cesta
+  samým materiálem; místo za dírou nebo kapsou je „ve stínu“ (nepokryto, s důvodem v souhrnu
+  a CSV), cesta, která se hrany nebo díry jen dotkne, je nejistá. Krok zjemni
   a porovnej výsledky; u bodových dotazů jde o podíl bodů, nikoli plochu.
   Zaškrtnuté **Ověřit citlivost na krok** (výchozí, výpočet trvá zhruba o polovinu déle)
   nebo `--konvergence` porovná krok a 2× krok a nahoře v souhrnu napíše zeleně nízkou
@@ -1209,6 +1213,7 @@ Mapa tloušťky stěny:
   Nejtenčí místo: 2.00 mm (X 49.24  Y 0.00  Z 53.15)
   Nejčastější tloušťka: 6.00 mm, největší: 300.00 mm
   Pod minimem 4.00 mm: 0.30 % povrchu (619 mm²)
+  Nešlo změřit: 0.10 % povrchu (203 mm²) – o tloušťce tam mapa nic neříká (šedá místa)
   27940 bodů po 12.4 mm, výpočet 3.9 s
 ```
 

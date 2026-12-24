@@ -1,0 +1,29 @@
+Testové moduly tests/test_*.py: 154
+Moduly s importem PySide6/shiboken6 na úrovni modulu BEZ předchozího importorskip: 22
+   test_assembly_motion_panel.py:3
+   test_assembly_parameter_navigation.py:7
+   test_assembly_parameter_preview.py:6
+   test_assembly_parameter_rename.py:6
+   test_assembly_parameter_usage.py:6
+   test_assembly_parameters.py:6
+   test_command_search.py:7
+   test_cylinder_rotation_axis.py:10
+   test_favorite_commands.py:7
+   test_guide_drag.py:7
+   test_line_rotation_axis.py:14
+   test_native_lifecycle_wait.py:6
+   test_p84_windows.py:2
+   test_p85_icon_startup.py:5
+   test_p85_retained_presentation.py:5
+   test_p85_viewer_startup.py:6
+   test_plane_rotation_axis.py:11
+   test_rotation_center_pick.py:12
+   test_rotation_drag.py:8
+   test_selection_drag.py:9
+   test_vertex_rotation_axis.py:11
+   test_viewer_surface.py:7
+Volání importorskip celkem: 30, z toho BEZ exc_type: 4
+   test_assembly_access.py:7  importorskip('PySide6.QtWidgets')
+   test_assembly_gui.py:9  importorskip('PySide6.QtWidgets')
+   test_ndt_design_gui.py:8  importorskip('PySide6.QtWidgets')
+   test_window_state.py:8  importorskip('PySide6')

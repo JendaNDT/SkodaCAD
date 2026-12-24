@@ -1,0 +1,120 @@
+[
+ {
+  "id": "jadro-R1",
+  "druh": "rozpor",
+  "oblast": "Jádro dílu, formát souboru, příkazová řádka a AI asistent",
+  "tvrzeni": "Rozložení pro tisk (formát 38, P6.19) je „v PR“.",
+  "zdroj_tvrzeni": "CLAUDE.md:2135 (tabulka Plán, řádek P6; tabulka je nadepsaná „Stav k 5. 11. 2026“, CLAUDE.md:2125)",
+  "skutecnost": "P6.19 je sloučené v main jako commit 06de9f5 (PR #144), což je i HEAD pracovní větve; VERSION je už 38. Datum v nadpisu tabulky je starší než její obsah (P6.17–P6.19 jsou z 15.–16. 11.).",
+  "dukaz": "git log --oneline: „06de9f5 P6.19: rozložení pro tisk u rozříznutí (formát 38) (#144)“; src/skodacad/document.py:74; git status čistý",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "jadro-R2",
+  "druh": "rozpor",
+  "oblast": "Jádro dílu, formát souboru, příkazová řádka a AI asistent",
+  "tvrzeni": "P7.78–P7.80 a P7.81–P7.82 jsou „v PR“ a vedené jako zbývající práce P7.",
+  "zdroj_tvrzeni": "CLAUDE.md:2136 (tabulka Plán, řádek P7)",
+  "skutecnost": "Obě dávky jsou sloučené v main: P7.78–P7.80 jako 68df322 (PR #139), P7.81–P7.82 spolu s P6.16 jako 69c9b5f (PR #142).",
+  "dukaz": "git log --oneline: „68df322 P7.78–P7.80: karta Geometrické pokrytí UT podle rámu 3d (#139)“ a „69c9b5f P6.16 + P7.81–P7.82: uzavření P6 a poslední rozdíly okna (rám 3a) (#142)“",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "jadro-R3",
+  "druh": "rozpor",
+  "oblast": "Jádro dílu, formát souboru, příkazová řádka a AI asistent",
+  "tvrzeni": "cli.py: příkazová řádka skodacad build, ai, paprsek, sonda, pokryti, polohy, draha, kapilarni, magneticka, radiografie, audit a sestava (12 příkazů).",
+  "zdroj_tvrzeni": "CLAUDE.md:669 (tabulka Architektura, řádek cli.py)",
+  "skutecnost": "CLI má 13 příkazů – navíc navrh (konstrukční návrh pro NDT, etapa 15). CLAUDE.md ho zmiňuje jen v textu etapy 15, v tabulce architektury chybí.",
+  "dukaz": "src/skodacad/cli.py:243–268 (parser navrh) a 301–302 (volání _navrh); README.md:1931",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "jadro-R4",
+  "druh": "rozpor",
+  "oblast": "Jádro dílu, formát souboru, příkazová řádka a AI asistent",
+  "tvrzeni": "„Uložení novou aplikací zapisuje verzi 21.“",
+  "zdroj_tvrzeni": "README.md:1577 (oddíl Formát modelu, odstavec o verzích NDT)",
+  "skutecnost": "Ukládá se nejnižší potřebná verze 24–38, nikdy 21; i soubor verze 1 se uloží jako 24. Věta je navíc součástí systémového pokynu AI.",
+  "dukaz": "src/skodacad/document.py:306–319; tests/test_document.py:62–67; src/skodacad/assistant.py:577–590 (oddíl README jde do pokynu AI)",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "jadro-R5",
+  "druh": "rozpor",
+  "oblast": "Jádro dílu, formát souboru, příkazová řádka a AI asistent",
+  "tvrzeni": "„Díly zůstávají ve své verzi (24–28).“",
+  "zdroj_tvrzeni": "README.md:1746 (popis sestav ve formátu modelu)",
+  "skutecnost": "Díl se uloží i ve verzi 32–38 podle použitých prvků: proměnné zaoblení 32, wall_mode 33, řízený přechod 34, úkos 35, žebro a sloupek 36, rozříznutí 37, rozložení pro tisk 38.",
+  "dukaz": "src/skodacad/document.py:306–314",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "jadro-R6",
+  "druh": "rozpor",
+  "oblast": "Jádro dílu, formát souboru, příkazová řádka a AI asistent",
+  "tvrzeni": "„Výrazy umí + - * / **, závorky, sqrt, sin, cos, tan (ve stupních), min, max, pi.“",
+  "zdroj_tvrzeni": "README.md:1239",
+  "skutecnost": "Jádro umí navíc // a %, asin, acos, atan (výsledek ve stupních), abs a round. Seznam v README, který čte i AI, je neúplný.",
+  "dukaz": "src/skodacad/expressions.py:22–30 (operátory) a 34–46 (funkce)",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "jadro-R7",
+  "druh": "rozpor",
+  "oblast": "Jádro dílu, formát souboru, příkazová řádka a AI asistent",
+  "tvrzeni": "Prvek revolve má hodnoty sketch, axis, angle.",
+  "zdroj_tvrzeni": "README.md:1251 (tabulka prvků)",
+  "skutecnost": "Rotace bere i operation (new / add / cut) a formulář okna ho nabízí; v tabulce README chybí, takže AI se z ní nedozví, že rotací jde ubírat.",
+  "dukaz": "src/skodacad/features.py:499–501; src/skodacad/schema.py:173",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "jadro-K1",
+  "druh": "riziko",
+  "oblast": "Jádro dílu, formát souboru, příkazová řádka a AI asistent",
+  "popis": "AI nástroj replace_model tiše zahodí práci uživatele, kterou model v odpovědi neuvede: zachovává jen NDT studie a výkres, ale replace_document přepíše všechna pole dokumentu – uložená měření, nastavení mapy tloušťky, popis i materiál spadnou na výchozí hodnoty. U dílu s importem STEP navíc AI vložená data nikdy nedostane (odstraňuje je _ai_document), takže je vrátit nemůže a prvek step_import po náhradě skončí chybou, dokud uživatel nedá Zpět.",
+  "dukaz": "src/skodacad/assistant.py:412–432 (zachování jen ndt 422–424 a drawing 426–429), 463–469 (_ai_document maže data); src/skodacad/session.py:733–744; src/skodacad/step_source.py (chybějící data = „Údaje vloženého STEP jsou neúplné nebo neplatné“). Testy kryjí jen NDT (tests/test_assistant.py – slova measurements ani thickness_map v něm nejsou) a výkres (tests/test_drawing_dimensions.py:100–119). Ověřeno čtením, nespuštěno.",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "jadro-K2",
+  "druh": "riziko",
+  "oblast": "Jádro dílu, formát souboru, příkazová řádka a AI asistent",
+  "popis": "Funkce ve výrazech volané se špatným počtem nebo typem argumentů vyhodí TypeError, kterou evaluate nepřevádí na ExpressionError. Týká se i běžného zápisu round(x, 2): každé číslo ve výrazu je float, takže druhý argument round selže vždy; stejně min(3) nebo sqrt(). U hodnoty prvku to skončí hláškou „Neočekávaná chyba jádra (TypeError…)“, u parametru ale syrová výjimka projde přes resolve_parameters, rebuild, ModelSession._change, CLI (build i --set) i nástroje AI.",
+  "dukaz": "src/skodacad/expressions.py:65–70 (chytá jen ZeroDivisionError, ValueError, OverflowError), 80 (literál → float), 99–100 (volání funkce), 119–122; src/skodacad/rebuild.py:105–108; src/skodacad/session.py:702–705; src/skodacad/cli.py:306 a 1043; src/skodacad/assistant.py:313–316. tests/test_expressions.py nemá test na round ani na počet argumentů. Semantika ověřena čistým Pythonem (round(2.567, 2.0) → TypeError), kód projektu nespuštěn.",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "jadro-K3",
+  "druh": "riziko",
+  "oblast": "Jádro dílu, formát souboru, příkazová řádka a AI asistent",
+  "popis": "AI nástroj set_parameters není atomický: parametry zapisuje po jednom, takže když pozdější selže (chybný výraz, neznámý název), dřívější už zůstanou změněné, přestože nástroj Claudovi odpoví „Změna se nepřijala, model je beze změny“. Souhrn přepočtu se nepřipojí a po tahu se self.seen nastaví na aktuální stav, takže se změněný model AI znovu nepošle. Pořadí v objektu také rozhoduje, zda projde dvojice parametrů, které na sebe odkazují.",
+  "dukaz": "src/skodacad/assistant.py:339–343 (smyčka set_parameter / add_parameter), 315–316 (text chyby), 318–324 (souhrn jen při changed), 733–734 (seen); src/skodacad/session.py:748–769. Test částečného selhání v tests/test_assistant.py není. Ověřeno čtením, nespuštěno.",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "jadro-K4",
+  "druh": "riziko",
+  "oblast": "Jádro dílu, formát souboru, příkazová řádka a AI asistent",
+  "popis": "Popis prvku do stromu (describe) se v rebuild volá mimo ochranu _run_feature. U ručně psaného nebo AI vytvořeného receptu se špatným typem pole (positions jako číslo, section jako seznam) vyhodí TypeError, takže místo chyby u jednoho prvku spadne celý přepočet; synchronní ModelSession.rebuild ji nechytá a _change v tu chvíli už nový dokument přijal.",
+  "dukaz": "src/skodacad/rebuild.py:115 (describe před _run_feature); src/skodacad/features.py:1345 a 1379 (len(positions)), 1370 (sizes.get(section)); src/skodacad/session.py:398–401 a 715–722; Document.from_dict typ těchto polí nekontroluje (src/skodacad/document.py:150–222). Ověřeno čtením a semantikou Pythonu (len(5) → TypeError), nespuštěno.",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "jadro-K5",
+  "druh": "riziko",
+  "oblast": "Jádro dílu, formát souboru, příkazová řádka a AI asistent",
+  "popis": "REPEATABLE_FEATURES jádro nevynucuje: pole a zrcadlení přijmou jakýkoli prvek, který má záznam operací. Ručně psaný nebo AI recept tak může opakovat i import STEP (má záznam z ctx.apply), přestože v seznamu není; seznam používá jen schéma a okno. Chybová hláška navíc jmenuje jen „vysunutí, rotace, díry, pole a zrcadlení“, i když opakovat jde i tažení, přechod, řízený přechod, normalizovaný díl, žebro a sloupek.",
+  "dukaz": "src/skodacad/features.py:1134–1136 (komentář „jen ty jde opakovat“), 1152–1170 (_source_operations seznam nečte), 1263 (step_import volá ctx.apply), 1164–1167 (text hlášky); seznam čtou jen src/skodacad/schema.py:615, src/skodacad/gui/feature_preview.py:55 a src/skodacad/gui/main_window.py:2933. Ověřeno čtením, nespuštěno.",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "jadro-K6",
+  "druh": "riziko",
+  "oblast": "Jádro dílu, formát souboru, příkazová řádka a AI asistent",
+  "popis": "V cli.py stojí blok if __name__ == __main__ uprostřed souboru, před definicí _ai a _examples_dir. Spuštění python -m skodacad.cli ai … by skončilo NameError; běžné vstupy (skript skodacad a python -m skodacad) fungují, protože main volají až po načtení celého modulu.",
+  "dukaz": "src/skodacad/cli.py:1129–1130 (raise SystemExit(main())), 1133 (def _ai), 1179 (def _examples_dir), 305 (volání _ai). Tvar python -m skodacad.cli se v docs ani ve workflow nepoužívá (grep). Ověřeno jen staticky.",
+  "zavaznost": "nizka"
+ }
+]

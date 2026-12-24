@@ -1,0 +1,6 @@
+režim: bez pomocného procesu
+   po otevření druhého modelu: tlačítko Řez zapnuté=True, nastavení řezu stejné=True (SectionSettings(axis='Y', position=0.0, flipped=False, base=None, target=None)); celý nový díl 40000.0 mm3, okno ukazuje 20000.0 mm3
+deska se 3 dírami -> deska: pokusů 8, stejné id 0x, okno ukázalo špatný řez 0x (z toho řez starého dílu 0x)
+deska -> deska se 3 dírami: pokusů 8, stejné id 0x, okno ukázalo špatný řez 0x (z toho řez starého dílu 0x)
+stejná stavba, jiné rozměry: pokusů 8, stejné id 0x, okno ukázalo špatný řez 0x (z toho řez starého dílu 0x)
+okna s chybou: []

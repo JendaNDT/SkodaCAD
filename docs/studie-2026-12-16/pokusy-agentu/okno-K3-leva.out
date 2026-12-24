@@ -1,0 +1,45 @@
+SIZES ve skriptu: ((960, 600), (1024, 700), (1280, 800), (1440, 900), (1920, 1080)) → pro pokus: ((960, 600), (1024, 700)) | varianta: leva
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+✓ (960, 600) 2a-model 
+✓ (960, 600) 3a-nahled-prvku 
+✓ (960, 600) 3b-mereni 
+✓ (960, 600) 3c-rez 
+! (960, 600) 2c-ndt-pruvodce ndt_dock: posuvník (obsah 712 px, karta 500 px)
+! (960, 600) 3d-ndt-pokryti ndt_dock: posuvník (obsah 845 px, karta 500 px)
+! (960, 600) 2d-skicar sketch_palette_card: obsah 445 px širší než karta 354 px; sketch_palette_card: paleta zúžená 356 < 447 px
+✓ (1024, 700) 2a-model 
+✓ (1024, 700) 3a-nahled-prvku 
+✓ (1024, 700) 3b-mereni 
+✓ (1024, 700) 3c-rez 
+! (1024, 700) 2c-ndt-pruvodce ndt_dock: posuvník (obsah 754 px, karta 600 px)
+! (1024, 700) 3d-ndt-pokryti ndt_dock: posuvník (obsah 845 px, karta 600 px)
+! (1024, 700) 2d-skicar sketch_palette_card: obsah 445 px širší než karta 418 px; sketch_palette_card: paleta zúžená 420 < 447 px
+volání Workspace.reset() – (šířka, výška okna, levá karta skrytá):
+   (960, 600, True) × 4
+   (1024, 700, True) × 4
+   (1400, 800, False) × 1
+VELIKOST 960x600
+  2a-model          levá karta ANO  volno pro 3D  360 px  karty: command_palette, editor_dock, model_dock, status_pill_card, view_switcher_card
+  3a-nahled-prvku   levá karta ANO  volno pro 3D  360 px  karty: command_palette, editor_dock, model_dock, status_pill_card, view_switcher_card
+  3b-mereni         levá karta ANO  volno pro 3D  360 px  karty: command_palette, measure_dock, model_dock, status_pill_card, view_switcher_card
+  3c-rez            levá karta ANO  volno pro 3D  360 px  karty: command_palette, model_dock, section_dock, status_pill_card, view_switcher_card
+  2c-ndt-pruvodce   levá karta ANO  volno pro 3D  344 px  karty: command_palette, model_dock, ndt_dock, status_pill_card, view_switcher_card
+      ! ndt_dock: posuvník (obsah 712 px, karta 500 px)
+  3d-ndt-pokryti    levá karta ANO  volno pro 3D  344 px  karty: command_palette, model_dock, ndt_dock, status_pill_card, view_switcher_card
+      ! ndt_dock: posuvník (obsah 845 px, karta 500 px)
+  2d-skicar         levá karta ANO  volno pro 3D  360 px  karty: editor_dock, model_dock, sketch_palette_card, sketch_view_card, status_pill_card
+      ! sketch_palette_card: obsah 445 px širší než karta 354 px
+      ! sketch_palette_card: paleta zúžená 356 < 447 px
+VELIKOST 1024x700
+  2a-model          levá karta ANO  volno pro 3D  424 px  karty: command_palette, editor_dock, model_dock, status_pill_card, view_switcher_card
+  3a-nahled-prvku   levá karta ANO  volno pro 3D  424 px  karty: command_palette, editor_dock, model_dock, status_pill_card, view_switcher_card
+  3b-mereni         levá karta ANO  volno pro 3D  424 px  karty: command_palette, measure_dock, model_dock, status_pill_card, view_switcher_card
+  3c-rez            levá karta ANO  volno pro 3D  424 px  karty: command_palette, model_dock, section_dock, status_pill_card, view_switcher_card
+  2c-ndt-pruvodce   levá karta ANO  volno pro 3D  408 px  karty: command_palette, model_dock, ndt_dock, status_pill_card, view_switcher_card
+      ! ndt_dock: posuvník (obsah 754 px, karta 600 px)
+  3d-ndt-pokryti    levá karta ANO  volno pro 3D  408 px  karty: command_palette, model_dock, ndt_dock, status_pill_card, view_switcher_card
+      ! ndt_dock: posuvník (obsah 845 px, karta 600 px)
+  2d-skicar         levá karta ANO  volno pro 3D  424 px  karty: editor_dock, model_dock, sketch_palette_card, sketch_view_card, status_pill_card
+      ! sketch_palette_card: obsah 445 px širší než karta 418 px
+      ! sketch_palette_card: paleta zúžená 420 < 447 px
+exit 0

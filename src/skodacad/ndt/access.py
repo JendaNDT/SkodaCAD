@@ -382,7 +382,8 @@ def union(maps: list[CoverageMap | VolumeCoverageMap],
         source = covered or unsure or first
         states.append(source.states[k])
         hits.append(source.hits[k])
-        reasons.append("" if covered else source.reasons[k])
+        reasons.append("" if covered else source.reasons[k] or next(
+            (m.reasons[k] for m in maps if m.reasons[k]), ""))
     assumptions = {**first.assumptions, "access_algorithm": ALGORITHM,
                    "combination": list(labels or [])}
     return replace(first, states=states, hits=hits, reasons=reasons,

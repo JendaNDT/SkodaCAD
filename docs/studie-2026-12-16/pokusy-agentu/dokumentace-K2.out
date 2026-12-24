@@ -1,0 +1,45 @@
+== A) Simulace filtru cest (workflow soubory z repozitáře, GitHub se nevolá) ==
+   macos.yml [push] branches=['main'] paths=['src/**', 'tests/**', 'examples/**', 'packaging/**', 'pyproject.toml', '.github/workflows/macos.yml']
+   macos.yml [pull_request] branches=None paths=['src/**', 'tests/**', 'examples/**', 'packaging/**', 'pyproject.toml', '.github/workflows/macos.yml']
+   windows.yml [push] branches=['main'] paths=['src/**', 'tests/**', 'examples/**', 'packaging/**', 'pyproject.toml', '.github/workflows/windows.yml']
+   windows.yml [pull_request] branches=None paths=['src/**', 'tests/**', 'examples/**', 'packaging/**', 'pyproject.toml', '.github/workflows/windows.yml']
+-- změna: jen README.md
+   PR  → spustí se: NIC
+   push do main → spustí se: NIC (žádné sestavení ani vydání)
+-- změna: jen CLAUDE.md
+   PR  → spustí se: NIC
+   push do main → spustí se: NIC (žádné sestavení ani vydání)
+-- změna: jen docs/ndt/04-zavazne-vymezeni-ut.md (přibalený, hlídá ho test)
+   PR  → spustí se: NIC
+   push do main → spustí se: NIC (žádné sestavení ani vydání)
+-- změna: README.md + CLAUDE.md + docs/roadmapa-vyvoje.md
+   PR  → spustí se: NIC
+   push do main → spustí se: NIC (žádné sestavení ani vydání)
+-- změna: jen docs/p7-48-navrh-okna/README.md (čte ho test_ui_theme)
+   PR  → spustí se: NIC
+   push do main → spustí se: NIC (žádné sestavení ani vydání)
+-- změna: jen docs/baselines/p8-5-macos-arm64.json (čte ho test_p85_budgets)
+   PR  → spustí se: NIC
+   push do main → spustí se: NIC (žádné sestavení ani vydání)
+-- změna: jen docs/p6-6-pruzkum-voditek.py
+   PR  → spustí se: ['P6 průzkum vodicích křivek']
+   push do main → spustí se: NIC (žádné sestavení ani vydání)
+-- změna: KONTROLA: src/skodacad/document.py
+   PR  → spustí se: ['macOS aplikace', 'P3 STEP přenos mezi systémy', 'P6 průzkum skořepin', 'P8.5 rozpočty paměti a odezvy', 'Windows aplikace']
+   push do main → spustí se: ['macOS aplikace', 'P8.5 rozpočty paměti a odezvy', 'Windows aplikace']
+-- změna: KONTROLA: README.md + tests/test_assistant.py
+   PR  → spustí se: ['macOS aplikace', 'P3 STEP přenos mezi systémy', 'Windows aplikace']
+   push do main → spustí se: ['macOS aplikace', 'Windows aplikace']
+
+== B) Skutečné commity větve main (místní mělká historie), filtr z workflow v daném commitu ==
+   mělká kopie: True; vyhodnoceno commitů: 49; spustily by obě sestavení: 49
+   commity main, které by sestavení NEspustily: 0
+   z toho čistě dokumentační commity (jen README/CLAUDE/docs): 0; commity měnící README.md: 29
+
+== C) Důsledky – skutečné běhy ==
+C1 přibalené dokumenty podle packaging/skodacad.spec (48 datových souborů celkem): ['README.md', 'docs/ndt/04-zavazne-vymezeni-ut.md', 'docs/ndt/20-vymezeni-pt.md', 'docs/ndt/22-vymezeni-mt.md', 'docs/ndt/24-vymezeni-rt.md']
+C2 oddíl README „Formát modelu“: 38203 znaků, 627 řádků; je celý v systémovém pokynu AI: True (73 % pokynu o 52048 znacích)
+C3 test_ut_disclaimer_is_word_for_word_from_binding_document, dokument z repozitáře: prošel
+   tentýž test, v KOPII dokumentu změněno jedno slovo citace (kód beze změny): SELHAL (AssertionError)
+   test_no_misleading_ut_wording_in_program['mapa prozvučitelnosti'], README z repozitáře: prošel
+   tentýž test, do KOPIE README přidána zakázaná věta (kód beze změny): SELHAL (AssertionError)

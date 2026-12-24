@@ -22,6 +22,7 @@ from skodacad.ndt.coverage import (
 from skodacad.ndt.coverage import (
     MAX_COMPARISONS,
     PERCENT_NOTE,
+    SPREAD_NOTE,
     STATES,
     CoverageError,
     CoverageHit,
@@ -116,9 +117,10 @@ class VolumeCoverageMap:
                   f"tolerance {a['tolerance_mm']:g} mm, rozevření {a['spread_deg']:g}°.",
                   *a.get("device_lines", []),
                   APPROXIMATION,
+                  *([SPREAD_NOTE] if a.get("spread_deg") else []),
                   *([a["tolerance_warning"]] if a.get("tolerance_warning") else []),
                   a.get("convergence_text", "Citlivost na krok neověřena."),
-                  f"Výpočet {self.seconds:.1f} s; algoritmus {ALGORITHM}."]
+                  f"Výpočet {self.seconds:.1f} s; algoritmus {ALGORITHM}, zásahy {HIT_ALGORITHM}."]
         lines.extend(dict.fromkeys(r for r in self.reasons if r))
         return lines
 

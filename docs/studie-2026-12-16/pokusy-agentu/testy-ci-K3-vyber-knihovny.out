@@ -1,0 +1,8 @@
+$ K3_REZIM=knihovny pytest -q -p no:cacheprovider -p testy_ci_k3_blok tests/test_expressions.py tests/test_command_search.py tests/test_assembly_gui.py tests/test_window_state.py tests/test_ndt_wizard.py
+návratový kód pytest: 2   (4.3 s)   celý výpis: /tmp/claude-0/s/881969570313/scratchpad/pokusy/testy-ci-K3-vyber-knihovny.log
+   ERROR tests/test_command_search.py
+   ERROR tests/test_assembly_gui.py
+   ERROR tests/test_window_state.py
+   !!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+   poslední řádek: 1 skipped, 3 errors in 0.58s
+   spuštěné a úspěšné testy: 0

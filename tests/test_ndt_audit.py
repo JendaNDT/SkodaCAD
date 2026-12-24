@@ -94,6 +94,17 @@ def test_thickness_below_limit_top_and_bottom(maps):
         layer_of(dataclasses.replace(maps["tl"], settings=MapSettings()))
 
 
+def test_report_never_says_that_the_thickness_is_acceptable(maps):
+    """Splněná mez mapy tloušťky nesmí ve zprávě vypadat jako „vyhovuje“ (etapa 14)."""
+    within = dataclasses.replace(maps["tl"], settings=MapSettings(limit=5, step=10))
+    assert within.area_below == 0
+    entry = AuditEntry("tl", "Mapa tloušťky stěny", "TL", "done", result=within)
+    page = AuditResult("Deska", "otvor.json", "30081f12af1d9d7b", "ocel", "2026-12-24 10:00",
+                       build_text(), libraries_text(), [entry]).html()
+    assert "Pod minimem 5.00 mm: žádné změřené místo" in page
+    assert "vyhov" not in page.lower()
+
+
 def test_ut_coverage_and_clusters():
     centers = [(0, 0, 0), (10, 0, 0), (20, 0, 0), (100, 0, 0), (50, 50, 0), (0, 50, 0)]
     states = ["uncovered", "uncovered", "uncovered", "uncovered", "uncertain", "covered"]

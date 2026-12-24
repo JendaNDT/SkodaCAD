@@ -1,0 +1,61 @@
+OBLAST: NDT: geometrie, sonda, UT paprsek, pokrytí, návrh poloh, plán dráhy
+
+SHRNUTÍ: Dvanáct modulů v src/skodacad/ndt (asi 5 800 řádků) počítá čistou geometrii nad přesným tělesem: kudy vede paprsek, kam jde přiložit sonda, co paprsek z platných poloh zasáhne, odkud je nejlepší zkoušet a jak má sonda jet. Výsledky jsou jen pohled; do modelu jde studie (oblast, sonda, materiál), zakázané zóny a plán dráhy. Při čtení se našly dvě chyby plánu dráhy (opraveno ve f7d7244) a jeden předpoklad, který mohl pokrytí nadhodnotit (rozevření svazku nevidělo stín za dírou) – opraveno 24. 12. 2026 po rozhodnutí autora.
+
+JAK_TO_FUNGUJE:
+ • Studie (study.py): záznam v sekci ndt modelu. Otisk dílu part_fingerprint (181-190) je z receptu (parametry, prvky bez názvů, materiál), ne z tvaru. evaluate (243-297) dá stav: neplatná vazba > zastaralá > neúplná > platná; otisk smí změnit jen založení a potvrzení studie. Ověření nese otisk dílu a u objemu i otisk cíle (300-317).
+ • Geometrické jádro (geometry.py): cast (232) najde průsečíky, každý úsek mezi nimi ověří bodem uprostřed (uvnitř / vně / na povrchu) a hraniční případy (po povrchu, přes hranu, tečně) označí jako nejisté s českým důvodem. collision a overlap jdou přes _common (163) s SetNonDestructive, aby se výpočet opakováním nezpomaloval.
+ • Sonda (devices.py): place (279-366) přiloží sondu do tečné roviny, 45 (úhlová) nebo 25 (přímá) paprsky změří mezeru a přesah, přesný průnik najde kolizi a vůle se měří jen nad rovinou přiložení. Pořadí stavů: kolize > přesah > mezera > těsno > nejisté > přiloženo. aim (405) je levné zamíření bez kontrol a nikdy nenahrazuje place.
+ • Paprsek (ut.py): trace_beam (256-377) vede střední paprsek jako lomenou čáru se zrcadlovými odrazy (0–10); nejistý dopad další odraz zastaví. Lom (refract, 82) jen s výslovně zadanými rychlostmi.
+ • Pokrytí ploch a bodů (coverage.py): polohy sondy po mřížce plochy nebo po čáře, v každé platné poloze se trasuje paprsek a hledají se vzorky blízko osy. Tolerance je jen poloměr hledání: na rovině _resolve_axis_hit (220-287) dopočítá přesnou mezipolohu, sondu v ní znovu přiloží a paprsek znovu trasuje. Na zakřivené ploše je takový zásah nejvýš nejistý. První rameno na ploše přiložení se nepočítá (_on_contact, 421).
+ • Pokrytí objemu (volume_coverage.py): cíl se rozřeže na buňky přesným průnikem, každý kus zastupuje jeden vnitřní bod a jeho objem v mm³; součet vah se kontroluje bez přenormování (_check_volume, 198). Výchozí krok = šestina menšího rozměru průřezu (54).
+ • Citlivost na krok: check_convergence (547) a check_volume_convergence (373) porovnají krok a dvojnásobek; hrubý běh hledá aspoň tak hustě jako jemný. Je to zkouška, ne důkaz přesnosti.
+ • Návrh poloh (access.py): varianta = rovinná plocha × směr × úhel × odrazy. 1. a 2. kolo vyřadí varianty, kde paprsek k cíli nemíří nebo se sonda nevejde, 3. kolo spočítá pokrytí stávajícím výpočtem (nejvýš 40 variant). rank (462) řadí podle pokrytí, v rozdílu do 1 p. b. podle počtu platných poloh; finish (479) složí kombinaci nejvýš tří a union (361) sjednotí mapy vzorek po vzorku.
+ • Plán dráhy (plan.py): Planner.build (1015) sestaví úseky cik-cak jen tam, kde se sonda vejde a paprsek míří k cíli, a opraví je po 1 mm; check (1212) ověří každou polohu, nájezd a přesuny; coverage (1380) počítá pokrytí z poloh plánu a pásů jeho úseků (PlanRegion). Souřadnice jsou zaokrouhlené na 1 nm, aby uložený plán dal totéž.
+ • Pohled × uložené: mapa pokrytí, návrh poloh, přiložení a přehrávání jsou jen pohled v ModelSession (platí pro daný díl, sondu a cíl). Ukládá se sonda (v14, úhel a odrazy v15), cílový objem (v16), materiál a původ hodnot (v17), plán a zóny (v18). Použít variantu a uložení plánu = jeden krok Zpět.
+ • Vymezení UT: povinné upozornění je konstanta UT_DISCLAIMER v ndt/__init__.py; na začátku souhrnu i CSV ho mají coverage.py:120 a 149, volume_coverage.py:105 a 129, access.py:282 a 334, plan.py (summary), dále cli.py:487 a 1083, audit a návrh; v okně ndt_panel.py:296. test_ndt_scope.py porovnává text s citací v dokumentu a hledá 12 zakázaných označení v src a README.
+
+VSTUPNI_BODY:
+ • ModelSession: add_ndt_study, confirm_ndt_study, verify_ndt_study (session.py:1816, 1860, 1984)
+ • ModelSession: place_ndt_probe, move_ndt_probe, shift_ndt_probe (2094, 2122, 2143)
+ • ModelSession: compute_ndt_coverage / start_ndt_coverage (2322, 2410)
+ • ModelSession: compute_ndt_access / show_ndt_access_variant / apply_ndt_access_variant (3859, 3958, 3975)
+ • ModelSession: compute_ndt_plan / check_ndt_plan / remove_ndt_useless_segments (4253, 4270, 4478)
+ • Příkazy: skodacad paprsek, sonda, pokryti, polohy, draha
+
+INVARIANTY_A_PASTI:
+ • Procento pokrytí platí pro zvolený krok, toleranci a rozevření; samo o sobě nic neříká o nálezu vady.
+ • Dva průchody plánu na téže ploše mají polohy na stejných místech – zásah nelze přiřadit jen podle blízkosti (proto oprava K1).
+ • Řádky cik-cak mají opačný směr jízdy; cokoli „napříč“ se musí srovnat na společnou stranu (proto oprava K2).
+ • Mapy jdou sjednotit jen se stejnou mřížkou cíle; váhy se nepřenormovávají.
+ • Paměť přiložení (reuse_placements) smí žít jen po dobu jedné analýzy.
+
+OTEVRENE_BODY:
+ • Zakřivené kontaktní plochy se v návrhu poloh nezkoušejí a zásahy z nich jsou nejvýš nejisté (schválené omezení).
+ • Tvarovaná předsádka (08C) odložena; odborná validace NDT-17 nezahájena.
+
+DOPORUCENI:
+ • Doplnit verzi geometrického jádra do CSV pokrytí, návrhu poloh a plánu (R2) – malá úprava.
+
+NEPRECTENO:
+ • devices.py ř. 1–149 a 500–594, ut.py ř. 1–59, welds.py mimo resolve_target, volume_drawing.py – jen seznam funkcí nebo úryvky
+ • Testy oblasti: celé jen test_ndt_scope.py, u ostatních názvy a úryvky
+ • ndt_panel.py a session.py patří do jiných oblastí, zde jen odkazy
+
+TESTY: 16 souborů, asi 4 100 řádků (test_ndt_scope, study, geometry, devices, ut, coverage, volume_*, welds, library, access, plan, examples, session). Ověřují ručně spočítané výsledky referenčních dílů, ne jen běh. Úplná sada na 06de9f5 prošla; po opravě f7d7244 znovu test_ndt_plan (17), test_ndt_design a test_ndt_scope (28) a vybrané testy okna a auditu (12). Mezery nalezené při studii: odolnost plánu a dva úhly z jedné plochy (nově pokryto).
+
+KLÍČOVÉ SOUBORY:
+ • src/skodacad/ndt/__init__.py [cele] – Povinná upozornění a doporučené názvy.
+ • src/skodacad/ndt/study.py [cele] – Záznam studie, otisky, stav po přepočtu, založení a znovuukotvení.
+ • src/skodacad/ndt/geometry.py [cele] – Paprsek, bod uvnitř/vně, plocha, viditelnost, kolize.
+ • src/skodacad/ndt/devices.py [ř. 150–500 celé, zbytek zčásti] – Virtuální sonda, přiložení, zamíření, posun po přímce.
+ • src/skodacad/ndt/ut.py [ř. 60–401] – Snellův zákon a dráha paprsku s odrazy.
+ • src/skodacad/ndt/coverage.py [cele] – Pokrytí ploch a bodů, tolerance, citlivost.
+ • src/skodacad/ndt/volume_coverage.py [cele] – Pokrytí objemu po buňkách v mm³.
+ • src/skodacad/ndt/welds.py [zčásti (resolve_target)] – Cílové objemy a svary, kontrola v materiálu.
+ • src/skodacad/ndt/library.py [cele] – Obecné sondy, materiály, Moje sondy, přepočet úhlu.
+ • src/skodacad/ndt/access.py [cele] – Návrh poloh, pořadí, kombinace, sjednocení map.
+ • src/skodacad/ndt/plan.py [cele] – Plán dráhy, ověření, pokrytí, zóny.
+ • src/skodacad/ndt/volume_drawing.py [jen seznam funkcí] – Obarvený povrch cíle podle buněk.
+
+ROZPORY A RIZIKA: viz nalezy.md

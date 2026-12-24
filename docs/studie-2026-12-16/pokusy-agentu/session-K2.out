@@ -1,0 +1,31 @@
+=== 1) stav historie po: Zpět → Zastavit ===
+  [výchozí: D0→D1→D2 hotovo] dokument=D2  _undo=['D0', 'D1']  _redo=[]  spočítaný=D2  těleso má t=24  computing=False
+  [po Zpět (přepočet běží)] dokument=D1  _undo=['D0']  _redo=['D2']  spočítaný=D2  těleso má t=24  computing=True
+  [po Zastavit (cancel vrátil True)] dokument=D2  _undo=['D0']  _redo=['D2', 'D1']  spočítaný=D2  těleso má t=24  computing=False
+  očekávané při správné historii: dokument=D2, _undo=[D0, D1], _redo=[] (nebo dokument=D1 dopočítaný)
+
+=== 2) další Zpět (má vést na D1) ===
+  [po dalším Zpět] dokument=D0  _undo=[]  _redo=['D2', 'D1', 'D2']  spočítaný=D0  těleso má t=18  computing=False
+  → další Zpět skončil na D0 (D1 PŘESKOČENO)
+
+=== 3) místo toho Znovu, Znovu (kam vede) ===
+  [výchozí: D0→D1→D2 hotovo] dokument=D2  _undo=['D0', 'D1']  _redo=[]  spočítaný=D2  těleso má t=24  computing=False
+  [po Zpět (přepočet běží)] dokument=D1  _undo=['D0']  _redo=['D2']  spočítaný=D2  těleso má t=24  computing=True
+  [po Zastavit (cancel vrátil True)] dokument=D2  _undo=['D0']  _redo=['D2', 'D1']  spočítaný=D2  těleso má t=24  computing=False
+  [po 1. Znovu] dokument=D1  _undo=['D0', 'D2']  _redo=['D2']  spočítaný=D1  těleso má t=20  computing=False
+  [po 2. Znovu] dokument=D2  _undo=['D0', 'D2', 'D1']  _redo=[]  spočítaný=D2  těleso má t=24  computing=False
+
+=== 4) místo toho nová úprava (t=30 → D3) ===
+  [výchozí: D0→D1→D2 hotovo] dokument=D2  _undo=['D0', 'D1']  _redo=[]  spočítaný=D2  těleso má t=24  computing=False
+  [po Zpět (přepočet běží)] dokument=D1  _undo=['D0']  _redo=['D2']  spočítaný=D2  těleso má t=24  computing=True
+  [po Zastavit (cancel vrátil True)] dokument=D2  _undo=['D0']  _redo=['D2', 'D1']  spočítaný=D2  těleso má t=24  computing=False
+  [po nové úpravě] dokument=D3  _undo=['D0', 'D2']  _redo=[]  spočítaný=D3  těleso má t=30  computing=False
+  stavy dosažitelné přes Zpět/Znovu: ['D0', 'D2', 'D3'] → D1 v historii NENÍ
+  opakované Zpět prochází: ['D2', 'D0']
+
+=== 5) srovnání: Zastavit po dopředné úpravě (pokryté testy) ===
+  [D0→D1 hotovo, D2 zastaveno] dokument=D1  _undo=['D0']  _redo=['D2']  spočítaný=D1  těleso má t=20  computing=False
+
+real	0m17.335s
+user	0m15.999s
+sys	0m1.351s

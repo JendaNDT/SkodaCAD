@@ -1,0 +1,142 @@
+[
+ {
+  "id": "prvky-R1",
+  "druh": "rozpor",
+  "oblast": "Výběr ploch a hran významem, pokročilé prvky modelování a import STEP",
+  "tvrzeni": "Rozložení pro tisk P6.19 je „v PR“ (řádek P6 tabulky Plán: „rozložení pro tisk (v38, P6.19, v PR)“).",
+  "zdroj_tvrzeni": "CLAUDE.md:2135",
+  "skutecnost": "P6.19 je sloučené a je posledním commitem větve; formát 38 i rozložení pro tisk jsou v kódu.",
+  "dukaz": "git log: 06de9f5 „P6.19: rozložení pro tisk u rozříznutí (formát 38) (#144)“ = HEAD; src/skodacad/document.py:74; src/skodacad/split.py:216–230",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "prvky-R2",
+  "druh": "rozpor",
+  "oblast": "Výběr ploch a hran významem, pokročilé prvky modelování a import STEP",
+  "tvrzeni": "P7.78–P7.80 a P7.81–P7.82 jsou „v PR“ a ve sloupci Co zbývá stojí „P7.78–P7.82“.",
+  "zdroj_tvrzeni": "CLAUDE.md:2136",
+  "skutecnost": "Obě dávky jsou sloučené; druhá spolu s uzavřením P6.16. Zda jsou i ověřeně vydané, z gitu nepoznám.",
+  "dukaz": "git log: 68df322 „P7.78–P7.80 … (#139)“ a 69c9b5f „P6.16 + P7.81–P7.82 … (#142)“",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "prvky-R3",
+  "druh": "rozpor",
+  "oblast": "Výběr ploch a hran významem, pokročilé prvky modelování a import STEP",
+  "tvrzeni": "Tabulka Plán je nadepsaná „Stav k 5. 11. 2026“.",
+  "zdroj_tvrzeni": "CLAUDE.md:2125",
+  "skutecnost": "Tabulka popisuje práci až do 16. 11. 2026 (úkos, žebro a sloupek, P6.16, rozříznutí, rozložení pro tisk; PR #140–#144).",
+  "dukaz": "CLAUDE.md:2135; git log -12 (commity 7e9a95a až 06de9f5)",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prvky-R4",
+  "druh": "rozpor",
+  "oblast": "Výběr ploch a hran významem, pokročilé prvky modelování a import STEP",
+  "tvrzeni": "„Nejnovější formát je 33 (čtení 1–33)“; „díly se dál ukládají v nejnižší potřebné verzi 24–28“; README: „Uložení novou aplikací zapisuje verzi 21“ a „Díly zůstávají ve své verzi (24–28)“.",
+  "zdroj_tvrzeni": "CLAUDE.md:2299, CLAUDE.md:2054, README.md:1577, README.md:1746",
+  "skutecnost": "Nejnovější formát je 38 a čte se 1–38; díl se ukládá v nejnižší potřebné verzi 24–38 podle použitých prvků. Správně to uvádí README.md:1308–1312.",
+  "dukaz": "src/skodacad/document.py:74–76, :306–319",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prvky-R5",
+  "druh": "rozpor",
+  "oblast": "Výběr ploch a hran významem, pokročilé prvky modelování a import STEP",
+  "tvrzeni": "Víc hran v jednom prvku proměnného zaoblení by znamenalo „změnu formátu (37)“.",
+  "zdroj_tvrzeni": "CLAUDE.md:566, docs/p6-16-zaobleni-vice-hran-a-kruhy.md:35",
+  "skutecnost": "Číslo 37 mezitím obsadilo rozříznutí a 38 rozložení pro tisk; případné rozšíření by potřebovalo nejméně formát 39.",
+  "dukaz": "src/skodacad/document.py:72–74, :184",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prvky-R6",
+  "druh": "rozpor",
+  "oblast": "Výběr ploch a hran významem, pokročilé prvky modelování a import STEP",
+  "tvrzeni": "„Není to zatím uživatelský import“ (step_probe) a „Izolovaný experiment P3.3“ (step_task).",
+  "zdroj_tvrzeni": "src/skodacad/step_probe.py:1–4, src/skodacad/step_task.py:1",
+  "skutecnost": "Oba moduly jsou produkční cesta importu STEP: volá je přepočet prvku i dialog okna.",
+  "dukaz": "src/skodacad/features.py:1244–1262; src/skodacad/gui/main_window.py:1774, :1787",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prvky-R7",
+  "druh": "rozpor",
+  "oblast": "Výběr ploch a hran významem, pokročilé prvky modelování a import STEP",
+  "tvrzeni": "U normalizovaných dílů jsou „zdroje u každé tabulky“.",
+  "zdroj_tvrzeni": "src/skodacad/standards.py:3–4",
+  "skutecnost": "Tabulka trubek CHS má jen číslo normy a „běžné rozměry“, žádný jmenovaný zdroj. Ostatní tabulky zdroje mají, ale v komentářích, ne v docstringu (pravidlo o docstringu je v CLAUDE.md:239 psané pro holes.py, který ho plní).",
+  "dukaz": "src/skodacad/standards.py:165–166; src/skodacad/holes.py:8–19",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prvky-R8",
+  "druh": "rozpor",
+  "oblast": "Výběr ploch a hran významem, pokročilé prvky modelování a import STEP",
+  "tvrzeni": "„Víčko se při both neotáčí a nepřikládá na desku – jen se odsune. Otočení pro tisk je na dalším kroku.“",
+  "zdroj_tvrzeni": "docs/p6-17-rozriznuti.md:43–44",
+  "skutecnost": "Otočení a položení víčka vedle základny je hotové (P6.19, `arrange: print`, formát 38).",
+  "dukaz": "src/skodacad/split.py:216–230; src/skodacad/document.py:186; commit 06de9f5",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prvky-R9",
+  "druh": "rozpor",
+  "oblast": "Výběr ploch a hran významem, pokročilé prvky modelování a import STEP",
+  "tvrzeni": "Test W16: „pokyn AI obsahuje oba typy a verzi 23“.",
+  "zdroj_tvrzeni": "docs/p2-3-overeni.md:65",
+  "skutecnost": "Test dnes ověřuje, že pokyn AI obsahuje verzi 24.",
+  "dukaz": "tests/test_direct_edit.py:470–472",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prvky-R10",
+  "druh": "rozpor",
+  "oblast": "Výběr ploch a hran významem, pokročilé prvky modelování a import STEP",
+  "tvrzeni": "`gui/viewer.py` je „jediné místo GUI, které sahá na OCCT“ a GUI modeluje jen přes `ModelSession` (pravidlo 8).",
+  "zdroj_tvrzeni": "CLAUDE.md:719, CLAUDE.md:743",
+  "skutecnost": "Dialog importu STEP v hlavním okně spouští `StepTask` sám a tvar pro náhled dekóduje soukromou funkcí `worker._shape_from` (build123d a BinTools) přímo v okně; model pak mění přes `ModelSession.add_step_import`. Není to modelování, ale okno se tu jádra dotýká mimo viewer. Přímý import build123d nebo OCP má podle grep i gui/app.py a gui/drawing_preview.py (ty jsem nečetl).",
+  "dukaz": "src/skodacad/gui/main_window.py:1773–1775, :1787, :1827, :1850; src/skodacad/worker.py:43–49",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prvky-K1",
+  "druh": "riziko",
+  "oblast": "Výběr ploch a hran významem, pokročilé prvky modelování a import STEP",
+  "popis": "Synchronní import STEP může zůstat viset. `StepTask._receive` chytá jen `EOFError` a `OSError`; jiná výjimka při příjmu odpovědi (chyba rozbalení, nedostatek paměti) nezveřejní žádný výsledek, dohled po skončení procesu tiše skončí a `poll()` pak vrací pořád None. Smyčka v `build_step_import` nemá vlastní časový limit. Okno se tomu vyhne (dialog jde zrušit, přepočet běží v pomocném procesu); týká se přepočtu bez pomocného procesu – příkazová řádka, testy, kopie modelu. Pravděpodobnost je malá, test této cesty jsem nenašel.",
+  "dukaz": "src/skodacad/step_task.py:207–217 a :189–190; src/skodacad/features.py:1254–1257",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prvky-K2",
+  "druh": "riziko",
+  "oblast": "Výběr ploch a hran významem, pokročilé prvky modelování a import STEP",
+  "popis": "Převod STEP se opakuje při každém přepočtu dílu, protože prvek nemá mezipaměť tvaru. Při synchronním přepočtu vzniká pokaždé nový proces a v okně se soubor převede dvakrát (náhled, pak přepočet). U velkého souboru (až 16 MiB) může každá změna parametru trvat dlouho a narazit na limit 60 s. Na Linuxu se paměť měří spuštěním `ps` desetkrát za sekundu; bez `ps` selže každý import (záměrně bezpečně).",
+  "dukaz": "src/skodacad/features.py:1244–1262; src/skodacad/gui/main_window.py:1787, :1850; src/skodacad/step_task.py:118–124; src/skodacad/worker.py:284–286",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prvky-K3",
+  "druh": "riziko",
+  "oblast": "Výběr ploch a hran významem, pokročilé prvky modelování a import STEP",
+  "popis": "U díry se výslovně zadaný průměr, který vyjde přesně 0 (například výrazem), tiše nahradí tabulkovou hodnotou, protože `hole_shape` používá zápis `diameter or tabulka`; kontrola „průměr musí být větší než 0“ se k němu nedostane. U vymodelovaného závitu se zadaný průměr mlčky ignoruje a záporná hloubka vyznačeného závitu se neodmítne.",
+  "dukaz": "src/skodacad/holes.py:162, :171, :178, :183, :192, :194, :157–160, :163–169; src/skodacad/features.py:1095–1096, :1103, :1108",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prvky-K4",
+  "druh": "riziko",
+  "oblast": "Výběr ploch a hran významem, pokročilé prvky modelování a import STEP",
+  "popis": "Kontroly při načtení souboru nejsou jednotné. `Document.from_dict` hlídá verzi i strukturu u řízeného přechodu, úkosu, žebra, sloupku a rozříznutí, ale přímé úpravy (formát 23) nemají pojistku verze vůbec a import STEP s proměnným zaoblením mají jen pojistku verze. Vadný záznam těchto prvků se projeví až chybou prvku při přepočtu a starý soubor s prvkem `move_face` se načte bez upozornění.",
+  "dukaz": "src/skodacad/document.py:162–224 (o `move_face` je v souboru jen komentář na :53)",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "prvky-K5",
+  "druh": "riziko",
+  "oblast": "Výběr ploch a hran významem, pokročilé prvky modelování a import STEP",
+  "popis": "Šest testů ukázek načítá soubory cestou relativní k pracovní složce, takže projdou jen při spuštění z kořene repozitáře. Ostatní testy oblasti používají `conftest.EXAMPLES` nebo absolutní cestu.",
+  "dukaz": "tests/test_rib.py:238, :249; tests/test_boss.py:220; tests/test_split.py:217, :237, :480",
+  "zavaznost": "nizka"
+ }
+]

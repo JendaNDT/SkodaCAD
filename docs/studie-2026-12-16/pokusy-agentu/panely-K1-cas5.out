@@ -1,0 +1,9 @@
+rebuild 3.66 s; ok=True; objem=363707.0; ploch=728; studie: [('s1', 'stale'), ('s2', 'stale')]
+stavy: []
+po potvrzení: [('s1', 'ok'), ('s2', 'ok')]
+odhad: (2, 8.793599999999998) za 2.85 s
+návrh: 27.9 s
+   Původní passed {} volume 363707.0259693485 target: done RtMap volume []
+   V1 passed {'B': 110.0} volume 400097.0259693485 target: done RtMap volume []
+   V2 passed {'B': 120.0} volume 436487.0259693484 target: done RtMap volume []
+exit 0

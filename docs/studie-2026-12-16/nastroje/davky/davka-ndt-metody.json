@@ -1,0 +1,140 @@
+[
+ {
+  "id": "ndt-metody-R1",
+  "druh": "rozpor",
+  "oblast": "NDT: PT, MT, RT, předběžný audit a konstrukční návrh",
+  "tvrzeni": "Audit nikdy nepíše „vyhovuje\"; slova „vyhovuje\", „protokol o zkoušce\" a „zkušební protokol\" ve zprávě být nesmí (test).",
+  "zdroj_tvrzeni": "src/skodacad/ndt/audit.py:12 (docstring); CLAUDE.md, Známé pasti (NDT – předběžný audit); README.md:904",
+  "skutecnost": "Zpráva vkládá do oddílu „Souhrn metody\" doslova summary() každého spočítaného výsledku. U položky mapy tloušťky, jejíž mez díl splní, je to věta „Celý díl má stěnu aspoň … mm – vyhovuje.\" Test zakázaných slov tuto cestu nepokrývá (zpráva v testu nemá mapu tloušťky; test se session volí mez 21 mm na 20mm desce, tedy větev „Pod minimem\"). Zjištěno četbou kódu, nespuštěno.",
+  "dukaz": "src/skodacad/thickness_map.py:192; src/skodacad/ndt/audit.py:442-444 a 654-658; src/skodacad/session.py:3280-3284 a 3384-3386; tests/test_ndt_audit.py:116-133; tests/test_ndt_audit_session.py:96-108; tests/test_thickness_map.py:68",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "ndt-metody-R2",
+  "druh": "rozpor",
+  "oblast": "NDT: PT, MT, RT, předběžný audit a konstrukční návrh",
+  "tvrzeni": "Povinné texty návrhu jsou „v panelu, zprávě i CSV, doslova\": obecné upozornění a povinné upozornění metody cílové studie (a dalších zahrnutých studií).",
+  "zdroj_tvrzeni": "docs/ndt/26-navrh-etapa-15.md:84-87",
+  "skutecnost": "Panel konstrukčního návrhu ukazuje jen obecné upozornění a DESIGN_NOTE; upozornění metody (UT / PT / MT / RT) v něm není, ačkoli tabulka ukazuje procenta cílové studie. Zpráva HTML, CSV a výpis CLI ho přes DesignResult.disclaimers() mají. Test okna kontroluje jen slovo „pevnost\".",
+  "dukaz": "src/skodacad/gui/design_panel.py:296-299 (jediné použití DISCLAIMER v souboru, žádné volání disclaimers()); src/skodacad/ndt/design.py:582-583 a 641-643; tests/test_ndt_design_gui.py:61",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "ndt-metody-R3",
+  "druh": "rozpor",
+  "oblast": "NDT: PT, MT, RT, předběžný audit a konstrukční návrh",
+  "tvrzeni": "Starší soubory verze 1–20 se načtou beze změny. Uložení novou aplikací zapisuje verzi 21.",
+  "zdroj_tvrzeni": "README.md:1577-1578",
+  "skutecnost": "Document.to_dict zapisuje nejméně verzi 24 (až 38 podle prvků); i model se zadáním ndt.design se uloží jako verze 24.",
+  "dukaz": "src/skodacad/document.py:306-319 (VERSION = 38 na ř. 74); tests/test_ndt_design_session.py:19 a 27",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "ndt-metody-R4",
+  "druh": "rozpor",
+  "oblast": "NDT: PT, MT, RT, předběžný audit a konstrukční návrh",
+  "tvrzeni": "PT zkouší pevnou sadu 65 směrů; nejmenší volný úhel se dohledá s přesností 0,5°; síť má nejvýš asi 2000 vzorků; výstup píše „odhad z 65 směrů\".",
+  "zdroj_tvrzeni": "src/skodacad/ndt/pt.py:8-9 (docstring); CLAUDE.md:377 (Rozhodnutí, etapa 11); docs/ndt/19-navrh-etapa-11.md:104-115",
+  "skutecnost": "Kód používá 81 směrů (kolmice + 64 + prstenec 16 směrů 88° od kolmice) a výstup píše „Odhad z 81 pevných směrů\"; přesnost dohledání je 0,1° a automatický krok cílí na 1500 vzorků. Oddíl Známé pasti (PT) v CLAUDE.md prstenec i 0,1° popisuje správně.",
+  "dukaz": "src/skodacad/ndt/pt.py:31-35 a 75-77",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "ndt-metody-R5",
+  "druh": "rozpor",
+  "oblast": "NDT: PT, MT, RT, předběžný audit a konstrukční návrh",
+  "tvrzeni": "Test rozsahu (test_ndt_scope.py) bude hlídat, že zpráva HTML i CSV obsahují upozornění všech zahrnutých metod a žádné zakázané označení.",
+  "zdroj_tvrzeni": "docs/ndt/25-navrh-etapa-14.md:98-99",
+  "skutecnost": "tests/test_ndt_scope.py zprávu auditu vůbec nekontroluje. Upozornění v HTML a v mista.csv a tři zakázaná slova (jen v HTML) hlídá tests/test_ndt_audit.py.",
+  "dukaz": "tests/test_ndt_scope.py (86 řádků, žádná zmínka o auditu ani HTML); tests/test_ndt_audit.py:128-133 a 145-146",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "ndt-metody-R6",
+  "druh": "rozpor",
+  "oblast": "NDT: PT, MT, RT, předběžný audit a konstrukční návrh",
+  "tvrzeni": "Ověření polovičním krokem: … UT: rozteč řádků a krok cíle.",
+  "zdroj_tvrzeni": "docs/ndt/26-navrh-etapa-15.md:236-238",
+  "skutecnost": "U UT se půlí jen rozteč řádků plánu. PlanOptions.for_plan krok cíle nepřenáší, takže objemový cíl se při ověření počítá stejným (doporučeným) krokem cíle; u plošného cíle se krok cíle bere z rozteče řádků plánu.",
+  "dukaz": "src/skodacad/ndt/design.py:1046-1047; src/skodacad/ndt/plan.py:417-421 a 1356-1360",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "ndt-metody-R7",
+  "druh": "rozpor",
+  "oblast": "NDT: PT, MT, RT, předběžný audit a konstrukční návrh",
+  "tvrzeni": "Etapa 14: „implementace po krocích ve vývojové větvi\"; etapa 15: „zatím neslučovat\", „Výsledek CI ještě není potvrzen\", „Zatím neslučovat do main bez souhlasu autora\".",
+  "zdroj_tvrzeni": "docs/ndt/25-navrh-etapa-14.md:3-4; docs/ndt/26-navrh-etapa-15.md:486, 494 a 506",
+  "skutecnost": "Oba moduly jsou na main (HEAD = main = 06de9f5 obsahuje src/skodacad/ndt/audit.py i design.py) a záhlaví téhož dokumentu 26 uvádí sloučení 15B v PR #29. Samotné PR #28 a #29 jsem v mělkém klonu ověřit nemohl.",
+  "dukaz": "docs/ndt/26-navrh-etapa-15.md:3-4; git log (HEAD 06de9f5; klon je mělký, 54 commitů)",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "ndt-metody-R8",
+  "druh": "rozpor",
+  "oblast": "NDT: PT, MT, RT, předběžný audit a konstrukční návrh",
+  "tvrzeni": "skodacad navrh … [--ulozit]; „--ulozit uloží zadání do modelu\".",
+  "zdroj_tvrzeni": "docs/ndt/26-navrh-etapa-15.md:289-292",
+  "skutecnost": "Volba se jmenuje --ulozit-zadani (README ji uvádí správně).",
+  "dukaz": "src/skodacad/cli.py:267; README.md:1933-1937",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "ndt-metody-R9",
+  "druh": "rozpor",
+  "oblast": "NDT: PT, MT, RT, předběžný audit a konstrukční návrh",
+  "tvrzeni": "P7.78–P7.80 a P7.81–P7.82 jsou „v PR\"; rozložení pro tisk (v38, P6.19) je „v PR\".",
+  "zdroj_tvrzeni": "CLAUDE.md, tabulka Plán (řádky P6 a P7)",
+  "skutecnost": "Všechny tři dávky jsou sloučené na main: #139 (68df322), #142 (69c9b5f) a #144 (06de9f5, současný HEAD). Je to mimo moji oblast, uvádím jen jako zastaralý stavový údaj.",
+  "dukaz": "git log --oneline: 68df322, 69c9b5f, 06de9f5",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "ndt-metody-K1",
+  "druh": "riziko",
+  "oblast": "NDT: PT, MT, RT, předběžný audit a konstrukční návrh",
+  "popis": "Zpráva auditu (HTML a z něj PDF v okně) obsahuje slovo „vyhovuje\", když je v auditu mapa tloušťky se splněnou mezí: AuditEntry.summary() vrací ThicknessMap.summary() a html() ho bez filtru vloží do „Souhrn metody\". Mapa tloušťky s mezí se do auditu zařadí sama (bez výběru studií). Testy tuto větev nespouštějí. Zjištěno četbou kódu, nespuštěno.",
+  "dukaz": "src/skodacad/thickness_map.py:184-192; src/skodacad/ndt/audit.py:442-444 a 654-658; src/skodacad/session.py:3274-3284 a 3384-3386; src/skodacad/gui/audit_panel.py:440; tests/test_ndt_audit.py:116-133; tests/test_ndt_audit_session.py:96-108",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "ndt-metody-K2",
+  "druh": "riziko",
+  "oblast": "NDT: PT, MT, RT, předběžný audit a konstrukční návrh",
+  "popis": "Zastavení návrhu (nebo pád pomocného procesu) během ověřování polovičním krokem může dát v neúplném výsledku zdvojené řádky variant: run() předává on_variant i jako on_verify, takže ověřená varianta přijde z pomocného procesu podruhé, session ji jen připojí do seznamu a neúplný výsledek se složí z celého seznamu. Dokončený běh je v pořádku (bere výsledek z run()). Testy pozadí mají ověření vypnuté a zastavují hned po startu. Zjištěno četbou kódu, nespuštěno.",
+  "dukaz": "src/skodacad/ndt/design.py:1073-1074 a 1127; src/skodacad/worker.py:139-147; src/skodacad/session.py:457-458, 562-563 a 3692-3699; tests/test_ndt_design_session.py:111-135",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "ndt-metody-K3",
+  "druh": "riziko",
+  "oblast": "NDT: PT, MT, RT, předběžný audit a konstrukční návrh",
+  "popis": "Výstup MT (souhrn, CSV a přes ně zpráva auditu) uvádí meze prohlídky bez zdroje a oko Ø 50 bez označení „zvoleno pro výpočet\", ačkoli vymezení MT žádá uvést, které hodnoty jsou zvolené, a dialog nastavení MT původ ukazuje. V PT výstupu zdroj i označení jsou, ale šikmá mez 5° je tam pod zdrojem ASME / BINDT, zatímco dialog MT ji vede jako zvolenou. Pro NDT-17 to znamená neúplnou dohledatelnost původu hodnot.",
+  "dukaz": "src/skodacad/ndt/mt.py:269-272 proti src/skodacad/ndt/pt.py:177-181; docs/ndt/22-vymezeni-mt.md:56-58; src/skodacad/gui/mt_dialog.py:25 a 44-47",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "ndt-metody-K4",
+  "druh": "riziko",
+  "oblast": "NDT: PT, MT, RT, předběžný audit a konstrukční návrh",
+  "popis": "Dosah náhledu RT je zapsaný dvakrát: konstanta PREVIEW_REACH v session a natvrdo 0,45 / 0,75 v AuditResult.rt_previews. Změna jedné hodnoty by rozešla náhled v panelu a obrázek ve zprávě auditu.",
+  "dukaz": "src/skodacad/session.py:259 a 3186; src/skodacad/ndt/audit.py:570-572",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "ndt-metody-K5",
+  "druh": "riziko",
+  "oblast": "NDT: PT, MT, RT, předběžný audit a konstrukční návrh",
+  "popis": "Moduly sahají na privátní rozhraní jiných modulů: návrh volá ModelSession._run_plan, RT bere volume_coverage._sample_volume, PT thickness_map._Surface. Přejmenování se projeví až za běhu v dané větvi (návrh s UT plánem, RT objem svaru).",
+  "dukaz": "src/skodacad/ndt/design.py:1050; src/skodacad/ndt/rt.py:1201 a 1206; src/skodacad/ndt/pt.py:28",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "ndt-metody-K6",
+  "druh": "riziko",
+  "oblast": "NDT: PT, MT, RT, předběžný audit a konstrukční návrh",
+  "popis": "Čísla verzí 19–22 v kódu nic nevynucují: načtení přijme klíč pt / mt / rt / ndt.design u souboru s jakoukoli nižší verzí a dodané ukázky nesou neodpovídající čísla (otvor.json verze 13 s klíčem rt). Starší aplikaci chrání jen to, že zápis dává nejméně verzi 24.",
+  "dukaz": "src/skodacad/document.py:265-272, 294-300 a 306-319; src/skodacad/ndt/study.py:118-145; examples/ndt/otvor.json:3 a 26",
+  "zavaznost": "nizka"
+ }
+]

@@ -1,0 +1,190 @@
+ŠkodaCAD 0.1.0, vývojová verze (git 06de9f5)
+Python 3.13.18 (linux)
+Open CASCADE (OCP) 8.0.1.1, build123d 0.13.0, PySide6 6.11.3
+✓ cep.json: objem 24339 mm³, export STEP/STL/3MF
+✓ deska.json: objem 137645 mm³, export STEP/STL/3MF
+✓ deska_workflow.json: objem 38835 mm³, export STEP/STL/3MF
+✓ drzak_loziska.json: objem 17942 mm³, export STEP/STL/3MF
+✓ hridel.json: objem 120666 mm³, export STEP/STL/3MF
+✓ koleno.json: objem 122007 mm³, export STEP/STL/3MF
+✓ krabicka.json: objem 21045 mm³, export STEP/STL/3MF
+✓ krabicka_pro_tisk.json: objem 32281 mm³, export STEP/STL/3MF
+✓ kryt.json: objem 43037 mm³, export STEP/STL/3MF
+✓ loft_stena.json: objem 33880 mm³, export STEP/STL/3MF
+✓ paka.json: objem 22718 mm³, export STEP/STL/3MF
+✓ prilozka.json: objem 16455 mm³, export STEP/STL/3MF
+✓ prime_upravy.json: objem 37922 mm³, export STEP/STL/3MF
+✓ priruba.json: objem 311093 mm³, export STEP/STL/3MF
+✓ promenne_zaobleni.json: objem 23926 mm³, export STEP/STL/3MF
+✓ ram.json: objem 555618 mm³, export STEP/STL/3MF
+✓ rizeny_prechod.json: objem 77760 mm³, export STEP/STL/3MF
+✓ rozriznuta_krabicka.json: objem 32281 mm³, export STEP/STL/3MF
+✓ sloupky.json: objem 21532 mm³, export STEP/STL/3MF
+✓ sloupky_krabicka.json: objem 21825 mm³, export STEP/STL/3MF
+✓ trubka.json: objem 611392 mm³, export STEP/STL/3MF
+✓ ukos_krabicka.json: objem 28557 mm³, export STEP/STL/3MF
+✓ vysypka.json: objem 908807 mm³, export STEP/STL/3MF
+✓ zebro_krabicka.json: objem 28338 mm³, export STEP/STL/3MF
+✓ Referenční díly NDT: 10 postaveno
+✓ NDT geometrie: OK (paprsek trubkou 12.00 mm, přímka v ploše nejistá, kolize sondy 1500 mm³)
+✓ PT přístupnost: OK (dno kapsy – nástroj Ø 10, jen Ø 3, nevejde se)
+✓ MT jho: OK (deska – podél X rozteč 100, podél Y 75; kapsa – nevejde se; Ukázat jho vysvětlí chybějící směr)
+✓ RT projekce: OK (deska s otvorem – plech 20,10 mm, otvor průhledný, bez kolize)
+✓ Okno a 3D prohlížeč: OK (snímek /tmp/claude-0/s/881969570313/scratchpad/skodacad-home/self-test-3d.png: True, OpenGL: Mesa / llvmpipe (LLVM 20.1.2, 256 bits) / 4.5 (Compatibility Profile) Mesa 25.2.8-0ubuntu0.24.04.5; okno OCCT 960×528, Qt 960×528, poměr myši 1.00, OpenGL 960×528)
+  … kreslení „line“
+  … kreslení „point“
+  … kreslení „ball“
+  … kreslení „label“
+  … kreslení „arial“
+  … kreslení „map“
+  … kreslení „map_top“
+  … kreslení „accent“
+  … kreslení „probe“
+  … kreslení „target“
+  … kreslení „points“
+  … kreslení „plan“
+✓ Kreslení značek měření: OK (line, point, ball, label, arial, map, map_top, accent, probe, target, points, plan)
+✓ Výběr kliknutím: OK (Hrana – úsečka, délka 80.00 mm)
+✓ Měření: OK (Délka hrany: 80.00 mm, čára ve 3D: True, snímek /tmp/claude-0/s/881969570313/scratchpad/skodacad-home/self-test-mereni.png: True)
+  … mapa tloušťky
+✓ Mapa tloušťky: OK (nejtenčí 2.00 mm, 14000 bodů za 1.8 s, snímek /tmp/claude-0/s/881969570313/scratchpad/skodacad-home/self-test-mapa.png: True)
+  … řez modelem
+✓ Řez modelem: OK (plocha řezu 1025 mm², i s mapou, snímek /tmp/claude-0/s/881969570313/scratchpad/skodacad-home/self-test-rez.png: True)
+✓ Skicář a řešič vazeb (SolveSpace): OK (i kružnice a tečnost)
+  … AI asistent (bez sítě)
+✓ AI asistent (bez sítě): OK (anthropic 1.15.0, krok s modelem, obrázek dílu 18016 znaků, Zpět)
+  … NDT studie
+✓ NDT studie: OK (✓ UT desky shora (UT) – platná; po změně tloušťky zastaralá, Zpět platná)
+  … NDT sonda
+✓ NDT sonda: OK (přiloženo · volno, β 45° · půlkrok 20.0 mm · dráha 56.6 mm, Volně: 0–10 mm., snímek /tmp/claude-0/s/881969570313/scratchpad/skodacad-home/self-test-sonda.png: True)
+✓ Mapa geometrického pokrytí UT: 0.54 %, snímek /tmp/claude-0/s/881969570313/scratchpad/skodacad-home/self-test-pokryti.png: True
+✓ NDT cílový objem (07A): 14613.843876 mm³; načtení v okně a oddělení od pokrytí OK
+✓ NDT náhled cílového objemu (07C): průhledný svar ve 3D, snímek /tmp/claude-0/s/881969570313/scratchpad/skodacad-home/self-test-cil.png: True
+  … NDT objemové pokrytí (07B)
+✓ NDT objemové pokrytí (07B, panel 07C): 1000.000000 / 1000.000000 mm³, 100.00 %; citlivost na krok ověřena
+  … NDT objemová kresba a průřez (07C)
+✓ NDT objemová kresba (07C): povrch 600 mm², průřez svarem 400 mm² zeleně, snímek /tmp/claude-0/s/881969570313/scratchpad/skodacad-home/self-test-objem.png: True
+Mapa geometrického pokrytí UT
+ŠkodaCAD provádí pouze geometrické posouzení přístupnosti ultrazvukové sondy a pokrytí kontrolované oblasti na základě zjednodušeného modelu ultrazvukového svazku. Nevyhodnocuje fyzikální prozvučitelnost materiálu ani detekovatelnost vad. Výsledky nenahrazují kvalifikovaný NDT postup ani odborné posouzení.
+Procento vyjadřuje pouze geometrický podíl zasažené oblasti, nikoli pravděpodobnost nalezení vady.
+Cíl: objem; účinný objem 1000 mm³, zadaný 1000 mm³.
+Součet vah 1000 mm³; odchylka 0 mm³.
+Polohy sondy: 45, platné 21, nejisté 0.
+Geometricky pokryto: 100.00 % (1000 mm³).
+Geometricky nepokryto: 0.00 % (0 mm³).
+Nelze spolehlivě vyhodnotit: 0.00 % (0 mm³).
+Krok pojezdu 25 mm, cíle 5 mm, tolerance 17.6777 mm, rozevření 0°.
+Stav vnitřního bodu zastupuje objem jeho kusu buňky; není důkazem zásahu každého místa.
+Citlivost na krok: největší rozdíl tří stavů 0.00 procentního bodu; kroky pojezdu/cíle (25.0, 5.0) / (50.0, 10.0) mm, tolerance 17.7 / 35.4 mm. Geometricky pokryto 100.00 / 100.00 %; Geometricky nepokryto 0.00 / 0.00 %; Nelze spolehlivě vyhodnotit 0.00 / 0.00 %. Nízká pozorovaná citlivost do 1 p. b.; není zárukou přesnosti.
+Výpočet 1.0 s; algoritmus ndt-ut-objemove-pokryti 1.
+  … NDT audit
+✓ NDT audit (14): 2 místa RT u okrajů, zpráva mista.csv, studie-s2-rt.csv, zprava.html, zprava.pdf (PDF 129361 B), obrázky map z 3D: 1
+  … Konstrukční návrh (15B)
+✓ Konstrukční návrh (15B): 2 varianty, náhled bez změny modelu, HTML/CSV/PDF
+✓ Proměnné zaoblení: lineární R2 → R6, objem 23925,604697 mm³, obrácení, Zpět/Znovu, uložení v32 a značky R1/R2
+✓ CAD přehled stěny: 25 normálových měření 3 mm, tabulka a značka ve 3D
+✓ Stěna přechodu: kolmo / v rovinách skic, formulář, Zpět/Znovu, zápis v33 a zachovaná geometrie staré výsypky
+✓ Tažení rukojeti ve 3D: Qt události, OCCT projekce XY, náhled bez změny modelu, jeden krok Zpět/Znovu a zrušení Esc
+✓ Krok tažení: ovládání 1 mm / 0,1 mm / Volně, stejné přichycení náhledu a výsledku, pevné Z, jeden krok Zpět/Znovu, volba beze změny receptu
+✓ Směr tažení: pouze X zepředu / pouze Y zprava / XY, krok 1 mm, pevné Z a druhá souřadnice, jeden krok Zpět/Znovu, volba beze změny receptu
+✓ Řízený přechod: 77760 mm³, čtyři vodítka a řídicí polygon ve 3D, úprava rukojeti, Zpět/Znovu, uložení/otevření v34 a STEP
+✓ Úkos stěn: ukázka, objem 28556.588413 mm³ podle vzorce, změna úhlu, Zpět, zvýraznění čtyř stěn a uložení v35
+✓ Žebro: ukázka, objem 28337.500000 mm³ podle vzorce, změna tloušťky, Zpět a uložení v36
+✓ Sloupek: ukázka, objem 21825.392624 mm³ podle vzorce, změna výšky, Zpět a uložení v36
+✓ Rozříznutí s lemem: základna 18693.780 + víčko 13587.212 mm³ podle vzorce, změna roviny, Zpět, uložení v37 a rozložení pro tisk (v38)
+✓ Prostředí CAD: pás příkazů, 8 pravých panelů, široká pole všech rukojetí, 78009/77760 mm³ a historie, kompaktní okno 1024, obnova panelů a oddělené nastavení okna (verze 2 se sekcemi pravé karty)
+✓ Karty nad 3D: strom a 8 pravých panelů nad 3D, bez překryvu (1440: 3D 840/1440; 1024: 3D 706/1024; 960: 3D 642/960), díl mezi kartami, klik vedle karty vybral Plocha – rovinná, obsah 8 879.55 mm², normála (0.00, 0.00, 1.00), snímek /tmp/claude-0/s/881969570313/scratchpad/skodacad-home/self-test-karty.png
+✓ Hlavní lišta a paleta: lišta 52 px s činnostmi a hledáním, klik na činnost a na tlačítko palety, paleta mezi kartami (1440: paleta 633 px; 1024: paleta 633 px; 960: paleta 633 px)
+✓ Levá karta: záložky Prvky/Parametry/Díl klikem i zkratkami, 6 řádků po 26 px, „6 prvků“; řádek „Upínání · M6 ×4  ✓“, klik → karta „Válcové zahloubení · Na ploše: Horní plocha“ jen s vyplněnými hodnotami, sekcí „Polohy děr  4“ a sbalenými dalšími volbami (7; klik rozbalí a sbalí, 302 px), pilulka „Vybráno: Upínání · 4 díry M6“
+✓ Pravá karta: titulek „Upínání“, náhled „Úprava prvku · náhled“, patička Esc zahodí · Zrušit · Potvrdit, Esc bez změny modelu (karta 778 px)
+✓ Pilulka a pohledy: „✓ Spočítáno | F1: zkratky a ovládání myší“, stavový řádek skrytý, přepínač Izo/Zepředu/Shora/Celý díl, Shora = kamera +Z, díl nad pilulkou (648 < 782 px)
+✓ Karty nástrojů: měření „Rozteč os: 40.00 mm“ v pilulce („Vybráno: 2 díry · Závity M8 ×2“, řádek „Osy: rovnoběžné“), Uložit/Smazat, řez 1 493,91 mm² (zaškrtávátko, pilulka „Na plochy řezu jde klikat a měřit“), náhled „● Náhled · Sražení 1“ s modrými hranami bez tlačítka Náhled, řádkem ve stromu a Esc; obsah karet 288/302/302 px se vejde
+✓ NDT průvodce: skupina studií v levé kartě (klik), ✓ platná, kroky hotovo/hotovo/aktivní/budoucí, přiložení („Paprsek s 1 odrazem · horní plocha“), skutečné „Další: pokrytí“, pokryto 43.36 % v pilulce i pruhu, vymezení UT přibalené, obsah karty 304 px se vejde; PT/MT/RT čtyři kroky, výpočet RT přejde na mapu s pruhem, karty 318/318/304 px
+✓ Responzivita okna: 960×600: paleta nabídka », hledání short; 1280×800: paleta ikony, hledání full; 960×600: paleta popisky, hledání short (NDT); karty bez překryvu, patička průvodce NDT vidět
+✓ Skicář v okně: plátno místo 3D, paleta Skica, pohledy „Kolmo na skicu | Celá skica“ (klik přizpůsobí), karta Výběr bez opakovaného stavu, skutečné kliky (obdélník 4 čáry), Esc ukončí čáru, „Zbývá určit: 2 rozměry“ v pilulce, karta Výběr 302 px se vejde, Hotovo → náhled skici, Zrušit bez změny modelu
+✓ Vzhled a ikony: 41 ikon Duo ve světlém i tmavém vzhledu, paleta z návrhu, pozadí 3D tmavé/světlé [66, 246], písmo Sans Serif
+✓ Náhled nového prvku: izolovaný díl a historie, neplatný rozepsaný vstup, Zrušit, Qt klik Potvrdit, jeden krok Zpět/Znovu, 12000 → 11717,256661 mm³ a uložení
+✓ Úprava prvku: Qt vstup a klik, izolovaný náhled, neplatný rozepsaný vstup, navazující otvory/R2 a blokace při jejich chybě, Zrušit, Potvrdit, jeden krok Zpět/Znovu, 80×50×15 mm / 58252,035526 mm³, platné těleso, uložení/otevření a nativní snímek
+✓ Modelování desky: 80×50×10, čtyři Ø6 skrz, R2, 38834,690351 mm³, délka 100/80 a Zpět/Znovu, uložení/otevření, STEP/STL, Qt klik na plochu a čtyři hrany ve 3D
+✓ Životnost 3D ploch: 4× otevření, změna velikosti, plné rozlišení OpenGL před exportem, kreslení, zavření a zničení nativního widgetu
+✓ Hledání příkazů (díl): zkratka, bez diakritiky, šipky, Esc beze změn, Enter spustí existující příkaz jednou
+✓ Text hledání (díl): po Zrušit se vrátí označený, po spuštění příkazu je pole prázdné
+✓ Oblíbené příkazy (díl): připnutí z hledání bez spuštění, tlačítko spustí původní příkaz jednou a přebírá jeho stav
+✓ Naposledy použité příkazy (díl): Enter zopakuje poslední příkaz bez psaní
+✓ Filtr stromu prvků: Ctrl+F, psaní, Enter vybere „fillet1“, Esc obnoví všech 4 řádků beze změny modelu
+✓ Filtr parametrů: Ctrl+Shift+F rozbalí skupinu, psaní, Enter skočí do „tloustka“, Esc obnoví všechny parametry (3) beze změny dílu
+✓ Filtr uložených měření: Ctrl+Shift+M, trubka, „tloustka“ = 2 ze 3, Enter vybere první, Esc obnoví všechna beze změny dílu
+✓ Přehled zkratek (díl): F1, 30 zkratek příkazů + 14 ovládání myší a kláves, filtr „ulozit“ = 2, Esc, Ovládání myší otevře skupinu Myš ve 3D, bez kolizí a beze změny modelu
+✓ Sestava: 31309 mm³, 6 komponent, víčko z = 26…32, 3D snímek /tmp/claude-0/s/881969570313/scratchpad/skodacad-home/self-test-sestava.png: True
+✓ Panely sestavy: 3D šířka 638/462 při skutečném okně 1200/1024 (požadavek 1200/1024), panely a mezery ≤580, šest polí ≥90, Enter posun 1,5 mm a Zpět, skrytí/obnova kontrol bez změny sestavy
+✓ Hledání příkazů (sestava): zkratka, bez diakritiky, šipky, Esc beze změn, Enter spustí existující příkaz jednou
+✓ Text hledání (sestava): po Zrušit se vrátí označený, po spuštění příkazu je pole prázdné
+✓ Oblíbené příkazy (sestava): připnutí z hledání bez spuštění, tlačítko spustí původní příkaz jednou a přebírá jeho stav
+✓ Naposledy použité příkazy (sestava): Enter zopakuje poslední příkaz bez psaní
+✓ Filtr stromu komponent: Ctrl+F, psaní, Enter vybere „nozicka_4“, vybraný řádek zůstane vidět, Ctrl+A jen nalezené, Esc obnoví 6 komponent beze změny sestavy
+✓ Přehled zkratek (sestava): F1, 28 zkratek příkazů + 12 ovládání myší a kláves, filtr „ulozit“ = 2, Esc, Ovládání myší otevře skupinu Myš ve 3D, bez kolizí a beze změny modelu
+✓ Pohledy sestavy: lišta 1024/960, tlačítka i klávesy 7/1/0, správné směry kamery, F vměstná vrcholy všech kopií, recept/historie/výběr beze změny
+✓ Izolace sestavy: nativní tlačítka, AIS 1/6 → 6/6 těles, objem/obálka, kamera a F, recept/historie/rozepsané pole beze změny
+✓ Viditelnost sestavy: checkbox/H/tlačítka, AIS 6→5→6, izolace 5→1→5, prázdný pohled 0→6, objem, kamera, recept/historie/rozepsané pole beze změny
+✓ Průhlednost sestavy: checkbox/AX/T, AIS 70→0→70 %, obraz změněn, skrytí/izolace, výběr/kamera/objem/recept/historie/rozepsané pole beze změny
+✓ Míra průhlednosti sestavy: Qt/AX 35/85/55/0/100 %, T obnoví míru, samostatné materiály, návrat do okna, kamera/výběr/objem/recept/historie a rozepsané pole beze změny
+✓ Hromadný výběr sestavy: první paint zachová výběr, strom Ctrl/⌘/Shift/A/Esc, 3D přidat/ubrat, H 6→4→6, I 2/6, společná míra 60 %, plochy pro vazby, kamera, objem/recept/historie beze změny
+✓ Panel pohybu sestavy: skutečné kliky Posun/Otočení a sbalení sekcí, rozepsaná pole/model/historie/kamera zachovány, starý tah odmítnut
+✓ Hromadný posun sestavy: nativní Enter, posun [2,5; −1; −4] mm, pevná komponenta blokována, výrazy poloh zachovány, H a izolace, kamera/otočení/ostatní díly/objem beze změny, jeden krok Zpět/Znovu
+✓ Tažení výběru sestavy: nativní myš XYZ, oba díly, 35/85 %, náhled bez změny modelu, stejný posun, jeden krok Zpět/Znovu, Esc/krok/fokus zachovají historii i rozepsaná pole, pevný díl blokován
+✓ Posun jednoho dílu: nativní Enter, posun [2,5; −1; −4] mm, pevná komponenta blokována, výrazy poloh zachovány, H a izolace, kamera/otočení/ostatní díly/objem beze změny, jeden krok Zpět/Znovu
+✓ Tažení jednoho dílu: nativní myš XYZ, jeden díl, 35 %, náhled bez změny modelu, stejný posun, jeden krok Zpět/Znovu, Esc/krok/fokus zachovají historii i rozepsaná pole, pevný díl blokován
+✓ Společné otočení sestavy: nativní osa/Enter 37,5° XYZ, tuhý pohyb obou dílů včetně skrytého, neměnný společný střed, pevný díl blokován, 35/85 %, kamera/okolní díly/parametry/objem zachovány, jeden krok Zpět/Znovu, 360° bez historie
+✓ Rotační rukojeti: skutečné tažení XYZ, náhled bez změny modelu, přichycení 15° → pohyb 30°, oba díly včetně skrytého, 35/85 %, pevný střed, kamera/okolí/objem/pole zachovány, jeden krok Zpět/Znovu, Esc/krok/režim/fokus/resize a 360° bez historie
+✓ Vlastní střed otáčení: skutečné tažení XYZ, náhled bez změny modelu, přichycení 15° → pohyb 30°, oba díly včetně skrytého, 35/85 %, pevný střed, kamera/okolí/objem/pole zachovány, jeden krok Zpět/Znovu, Esc/krok/režim/fokus/resize a 360° bez historie, změna bodu/volby/chybný bod ruší tah, převzetí těžiště, počátek sestavy a číselné otočení Enterem
+✓ Výběr středu ve 3D: skutečný klik na střed kružnice, vrchol a přesný bod plochy jiného dílu; výběr komponent/ploch/vazeb, kamera, materiály 35/85 %, pole a historie zachovány; Esc/tlačítko/změna druhu, prázdný klik čeká; převzatý bod řídí otočení s jedním Zpět/Znovu
+✓ Obrácení směru osy (válec): tři skutečné kliky, druhý vrátí původní směr; bod, výběr a historie beze změny; Enter 90° i tažení 30° kolem obrácené osy, jeden Zpět/Znovu
+✓ Osa válce: skutečný výběr reference (válcovou plochu); přesný bod i směr, rovina odmítnuta, výběr/plochy/vazby/kamera/pole a historie zachovány; Enter 90° i tažení 30° kolem stejné osy, 35/85 %, jeden krok Zpět/Znovu; Esc/tlačítko/změna osy ruší výběr
+✓ Obrácení směru osy (hrana): tři skutečné kliky, druhý vrátí původní směr; bod, výběr a historie beze změny; Enter 90° i tažení 30° kolem obrácené osy, jeden Zpět/Znovu
+✓ Osa hrany: skutečný výběr reference (přímou hranu); přesný bod i směr, kružnice odmítnuta, výběr/plochy/vazby/kamera/pole a historie zachovány; Enter 90° i tažení 30° kolem stejné osy, 35/85 %, jeden krok Zpět/Znovu; Esc/tlačítko/změna osy ruší výběr
+✓ Obrácení směru osy (plocha): tři skutečné kliky, druhý vrátí původní směr; bod, výběr a historie beze změny; Enter 90° i tažení 30° kolem obrácené osy, jeden Zpět/Znovu
+✓ Kolmice k ploše: skutečný výběr reference (rovinnou plochu); přesný bod i směr, válec odmítnut, výběr/plochy/vazby/kamera/pole a historie zachovány; Enter 90° i tažení 30° kolem stejné osy, 35/85 %, jeden krok Zpět/Znovu; Esc/tlačítko/změna osy ruší výběr
+✓ Obrácení směru osy (dva vrcholy): tři skutečné kliky, druhý vrátí původní směr; bod, výběr a historie beze změny; Enter 90° i tažení 30° kolem obrácené osy, jeden Zpět/Znovu
+✓ Osa dvou vrcholů: skutečný výběr reference (dvojici vrcholů různých dílů); přesný bod i směr, první vrchol bez změny, stejný druhý odmítnut, výběr/plochy/vazby/kamera/pole a historie zachovány; Enter 90° i tažení 30° kolem stejné osy, 35/85 %, jeden krok Zpět/Znovu; Esc/tlačítko/změna osy ruší výběr
+✓ Rotační rukojeti jednoho dílu: skutečné tažení XYZ, náhled bez změny modelu, přichycení 15° → pohyb 30°, jeden díl, 35 %, pevný střed, kamera/okolí/objem/pole zachovány, jeden krok Zpět/Znovu, Esc/krok/režim/fokus/resize a 360° bez historie
+✓ Vlastní střed otáčení jednoho dílu: skutečné tažení XYZ, náhled bez změny modelu, přichycení 15° → pohyb 30°, jeden díl, 35 %, pevný střed, kamera/okolí/objem/pole zachovány, jeden krok Zpět/Znovu, Esc/krok/režim/fokus/resize a 360° bez historie, změna bodu/volby/chybný bod ruší tah, převzetí těžiště, počátek sestavy a číselné otočení Enterem
+✓ Obrácení směru osy (válec): tři skutečné kliky, druhý vrátí původní směr; bod, výběr a historie beze změny; Enter 90° i tažení 30° kolem obrácené osy, jeden Zpět/Znovu
+✓ Osa válce jednoho dílu: skutečný výběr reference (válcovou plochu); přesný bod i směr, rovina odmítnuta, výběr/plochy/vazby/kamera/pole a historie zachovány; Enter 90° i tažení 30° kolem stejné osy, 35 %, jeden krok Zpět/Znovu; Esc/tlačítko/změna osy ruší výběr
+✓ Obrácení směru osy (hrana): tři skutečné kliky, druhý vrátí původní směr; bod, výběr a historie beze změny; Enter 90° i tažení 30° kolem obrácené osy, jeden Zpět/Znovu
+✓ Osa hrany jednoho dílu: skutečný výběr reference (přímou hranu); přesný bod i směr, kružnice odmítnuta, výběr/plochy/vazby/kamera/pole a historie zachovány; Enter 90° i tažení 30° kolem stejné osy, 35 %, jeden krok Zpět/Znovu; Esc/tlačítko/změna osy ruší výběr
+✓ Obrácení směru osy (plocha): tři skutečné kliky, druhý vrátí původní směr; bod, výběr a historie beze změny; Enter 90° i tažení 30° kolem obrácené osy, jeden Zpět/Znovu
+✓ Kolmice k ploše jednoho dílu: skutečný výběr reference (rovinnou plochu); přesný bod i směr, válec odmítnut, výběr/plochy/vazby/kamera/pole a historie zachovány; Enter 90° i tažení 30° kolem stejné osy, 35 %, jeden krok Zpět/Znovu; Esc/tlačítko/změna osy ruší výběr
+✓ Obrácení směru osy (dva vrcholy): tři skutečné kliky, druhý vrátí původní směr; bod, výběr a historie beze změny; Enter 90° i tažení 30° kolem obrácené osy, jeden Zpět/Znovu
+✓ Osa dvou vrcholů jednoho dílu: skutečný výběr reference (dvojici vrcholů různých dílů); přesný bod i směr, první vrchol bez změny, stejný druhý odmítnut, výběr/plochy/vazby/kamera/pole a historie zachovány; Enter 90° i tažení 30° kolem stejné osy, 35 %, jeden krok Zpět/Znovu; Esc/tlačítko/změna osy ruší výběr
+✓ Vazby: 7 splněných, víčko plně určené, mezera 15 → z = 47 a Zpět
+✓ Parametry sestavy: skutečný editor, Enter v buňce, desetinná čárka, závislý výraz, víčko +12,5 mm a 7 splněných vazeb; jeden krok Zpět/Znovu, kamera zachována, smazání používaného parametru odmítnuto, Zrušit beze změn
+✓ Použití parametrů sestavy: skutečný výběr řádku, přímý odkaz do parametru mezera a nepřímý do vzdálenostní vazby přes mezera, živá změna pracovní závislosti, nepoužitá hodnota; prohlížení bez změny modelu a historie
+✓ Přejmenování parametru sestavy: skutečné tlačítko a Enter, mezera → vule_vicka v parametru/poloze/otočení/vazbě i přehledu použití; geometrie a kamera zachovány, 7 vazeb splněno, jeden Zpět/Znovu, kolize názvu odmítnuta, Zrušit i zdrojové soubory beze změn
+✓ Výběr z použití parametru sestavy: skutečné kliknutí na díl, vazbu a navazující parametr; strom i nativní 3D zvýraznění, rozbalení vazeb, pracovní přejmenování a 12,5 zachovány; starý tah odmítnut, kamera, model, výsledek, historie a zdroje beze změn, 7 vazeb splněno, Zrušit ponechá pouze výběr
+✕ Náhled parametrů sestavy:
+Traceback (most recent call last):
+  File "/home/user/SkodaCAD/src/skodacad/gui/app.py", line 4660, in _self_test_assembly_parameter_preview
+    assert not failures, "\n".join(failures)
+           ^^^^^^^^^^^^
+AssertionError: Traceback (most recent call last):
+  File "/home/user/SkodaCAD/src/skodacad/gui/app.py", line 4583, in inspect_preview
+    assert dialog.viewer.ready and dialog.viewer._ais is not None
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+Traceback (most recent call last):
+  File "/home/user/SkodaCAD/src/skodacad/gui/app.py", line 4632, in inspect_parameters
+    assert not failures, "\n".join(failures)
+           ^^^^^^^^^^^^
+AssertionError: Traceback (most recent call last):
+  File "/home/user/SkodaCAD/src/skodacad/gui/app.py", line 4583, in inspect_preview
+    assert dialog.viewer.ready and dialog.viewer._ais is not None
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+
+
+✓ Kontrola sestavy: přijatá kolize 12,959 mm³, kusovník 2 řádky, STEP /tmp/claude-0/s/881969570313/scratchpad/skodacad-home/self-test-sestava.step (53521 B)
+✓ Přepočet na pozadí (pomocný proces): OK (cep.json, 3.6 s i se startem procesu)
+✓ Import STEP: jedno těleso, objem 24000 mm³, uložení a otevření
+VÝSLEDEK: CHYBA

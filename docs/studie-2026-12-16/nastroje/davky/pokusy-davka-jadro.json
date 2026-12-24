@@ -1,0 +1,34 @@
+[
+ {
+  "id": "jadro-K1",
+  "druh": "riziko",
+  "oblast": "Jádro dílu, formát souboru, příkazová řádka a AI asistent",
+  "popis": "AI nástroj replace_model tiše zahodí práci uživatele, kterou model v odpovědi neuvede: zachovává jen NDT studie a výkres, ale replace_document přepíše všechna pole dokumentu – uložená měření, nastavení mapy tloušťky, popis i materiál spadnou na výchozí hodnoty. U dílu s importem STEP navíc AI vložená data nikdy nedostane (odstraňuje je _ai_document), takže je vrátit nemůže a prvek step_import po náhradě skončí chybou, dokud uživatel nedá Zpět.",
+  "dukaz": "src/skodacad/assistant.py:412–432 (zachování jen ndt 422–424 a drawing 426–429), 463–469 (_ai_document maže data); src/skodacad/session.py:733–744; src/skodacad/step_source.py (chybějící data = „Údaje vloženého STEP jsou neúplné nebo neplatné“). Testy kryjí jen NDT (tests/test_assistant.py – slova measurements ani thickness_map v něm nejsou) a výkres (tests/test_drawing_dimensions.py:100–119). Ověřeno čtením, nespuštěno.",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "jadro-K3",
+  "druh": "riziko",
+  "oblast": "Jádro dílu, formát souboru, příkazová řádka a AI asistent",
+  "popis": "AI nástroj set_parameters není atomický: parametry zapisuje po jednom, takže když pozdější selže (chybný výraz, neznámý název), dřívější už zůstanou změněné, přestože nástroj Claudovi odpoví „Změna se nepřijala, model je beze změny“. Souhrn přepočtu se nepřipojí a po tahu se self.seen nastaví na aktuální stav, takže se změněný model AI znovu nepošle. Pořadí v objektu také rozhoduje, zda projde dvojice parametrů, které na sebe odkazují.",
+  "dukaz": "src/skodacad/assistant.py:339–343 (smyčka set_parameter / add_parameter), 315–316 (text chyby), 318–324 (souhrn jen při changed), 733–734 (seen); src/skodacad/session.py:748–769. Test částečného selhání v tests/test_assistant.py není. Ověřeno čtením, nespuštěno.",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "jadro-K4",
+  "druh": "riziko",
+  "oblast": "Jádro dílu, formát souboru, příkazová řádka a AI asistent",
+  "popis": "Popis prvku do stromu (describe) se v rebuild volá mimo ochranu _run_feature. U ručně psaného nebo AI vytvořeného receptu se špatným typem pole (positions jako číslo, section jako seznam) vyhodí TypeError, takže místo chyby u jednoho prvku spadne celý přepočet; synchronní ModelSession.rebuild ji nechytá a _change v tu chvíli už nový dokument přijal.",
+  "dukaz": "src/skodacad/rebuild.py:115 (describe před _run_feature); src/skodacad/features.py:1345 a 1379 (len(positions)), 1370 (sizes.get(section)); src/skodacad/session.py:398–401 a 715–722; Document.from_dict typ těchto polí nekontroluje (src/skodacad/document.py:150–222). Ověřeno čtením a semantikou Pythonu (len(5) → TypeError), nespuštěno.",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "jadro-K5",
+  "druh": "riziko",
+  "oblast": "Jádro dílu, formát souboru, příkazová řádka a AI asistent",
+  "popis": "REPEATABLE_FEATURES jádro nevynucuje: pole a zrcadlení přijmou jakýkoli prvek, který má záznam operací. Ručně psaný nebo AI recept tak může opakovat i import STEP (má záznam z ctx.apply), přestože v seznamu není; seznam používá jen schéma a okno. Chybová hláška navíc jmenuje jen „vysunutí, rotace, díry, pole a zrcadlení“, i když opakovat jde i tažení, přechod, řízený přechod, normalizovaný díl, žebro a sloupek.",
+  "dukaz": "src/skodacad/features.py:1134–1136 (komentář „jen ty jde opakovat“), 1152–1170 (_source_operations seznam nečte), 1263 (step_import volá ctx.apply), 1164–1167 (text hlášky); seznam čtou jen src/skodacad/schema.py:615, src/skodacad/gui/feature_preview.py:55 a src/skodacad/gui/main_window.py:2933. Ověřeno čtením, nespuštěno.",
+  "zavaznost": "nizka"
+ }
+]

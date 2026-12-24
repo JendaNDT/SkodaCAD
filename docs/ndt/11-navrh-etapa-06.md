@@ -95,6 +95,27 @@ podíl bodů, nikoli plocha; plochy se váží obsahy trojúhelníků.
 Při dopočtu mezilehlé polohy po odrazu se cíl postupně zrcadlí zpět přes odrazové roviny
 k přímému rameni; posun zdroje totiž nemusí posunout odražené rameno stejným směrem.
 Nalezená poloha i všechny odrazy se následně znovu ověří skutečným trasováním.
+**Oprava 24. 12. 2026 – stín při rozevřeném svazku** (rozhodnutí autora „ok, doplň hlídání
+stínu za dírou“, algoritmus `ndt-ut-pokryti 3`): vzorek uvnitř kužele ($h \le s\tan\gamma$)
+mimo osu se dřív počítal jako pokrytý, i když k němu přímka od sondy vedla dírou – ověřený
+byl jen střední paprsek. Nově k němu musí od výstupního bodu vést cesta samým materiálem
+(`coverage._cone_path`):
+- 1. rameno: přímka od sondy k místu,
+- odraz od roviny: místo se zrcadlí zpět přes odrazovou rovinu; paprsek se musí odrazit od
+  téže roviny a k místu dojít bez přerušení,
+- odraz od zakřivené stěny: tečná rovina je jen odhad, bod odrazu se dohledá opakovaným
+  zpřesněním; když se nenajde, je místo nejisté, a leží-li přesná cesta mimo svazek, nepočítá se,
+- dotyk hrany nebo díry cestou = nelze spolehlivě vyhodnotit, nikdy pokryto.
+
+Přerušená cesta = místo leží ve stínu: nepokryto, s důvodem v souhrnu, CSV a auditu, pokud ho
+nezasáhne jiná poloha nebo osa paprsku z mezilehlé polohy. Výchozí rozevření 0° dává stejné
+výsledky jako dřív. Ověřeno proti výpočtu nezávislému na jádru (1 560 míst na dně kvádru s dírou
+Ø 10: dřív 161 neshod, teď žádná; 989 míst v desce s jedním odrazem bez neshody).
+
+Dál platí: rameno svazku končí tam, kde skončí střední paprsek. Když osa narazí na díru, místa
+hlouběji se z této polohy nepočítají, ani kdyby k nim kraj svazku prošel, a při hrubém kroku
+může chybět proužek těsně vedle stínu díry. Obojí pokrytí jen podhodnocuje.
+
 U přímého osového pojezdu se hodnotí průnik paprsku se skutečnou trojúhelníkovou ploškou,
 nemusí projít přesně jejím těžištěm. Obarvený pás má šířku danou rozlišením cílové sítě;
 s jejím zjemňováním se zužuje. Podíl plochy z jediné osové čáry proto závisí na rozlišení.

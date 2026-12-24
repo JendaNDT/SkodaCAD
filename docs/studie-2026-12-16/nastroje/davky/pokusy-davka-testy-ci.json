@@ -1,0 +1,50 @@
+[
+ {
+  "id": "testy-ci-K1",
+  "druh": "riziko",
+  "oblast": "Testy, GitHub Actions, sestavení balíčků a výkonnostní měření",
+  "popis": "Výměna vydání má mezeru: nejdřív `gh release delete … || true`, potom `gh release create`. Selže-li druhý příkaz nebo je-li běh mezi nimi zrušen (další push do main ruší běžící běh přes `cancel-in-progress`), odkaz ke stažení z README nevede na žádný soubor, dokud neproběhne další úspěšné vydání.",
+  "dukaz": ".github/workflows/windows.yml:155-160 a :29-31; .github/workflows/macos.yml:175-181 a :31-33; README.md:13, 31",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "testy-ci-K2",
+  "druh": "riziko",
+  "oblast": "Testy, GitHub Actions, sestavení balíčků a výkonnostní měření",
+  "popis": "Nástroje kontrol a přechodné závislosti nejsou zamčené: `pytest>=8`, `ruff>=0.6`, žádný zámkový soubor; jádro OCCT určuje jen rozsah z build123d (`cadquery-ocp-novtk<8.1,>=8.0`), numpy a scipy volně. CI i cloud instalují při každém běhu znovu, takže nové vydání ruff, pytest nebo jádra může shodit kontrolu PR či změnit geometrii beze změny v repozitáři.",
+  "dukaz": "pyproject.toml:13-18, 38; .github/workflows/windows.yml:57, 60; metadata nainstalovaného build123d 0.13.0 (Requires-Dist cadquery-ocp-novtk<8.1,>=8.0); nainstalováno pytest 9.2.0 a ruff 0.17.7; v kořeni není uv.lock ani requirements",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "testy-ci-K3",
+  "druh": "riziko",
+  "oblast": "Testy, GitHub Actions, sestavení balíčků a výkonnostní měření",
+  "popis": "Sada nejde spustit bez Qt: 22 modulů testů okna importuje PySide6 na úrovni modulu bez `importorskip` a 4 volání `importorskip` nemají `exc_type=ImportError`. Bez PySide6 nebo bez systémových knihoven Qt skončí sběr chybami a pytest nespustí ani testy jádra (odvozeno z kódu a chování pytest, nespouštěno).",
+  "dukaz": "tests/test_p84_windows.py:2; tests/test_viewer_surface.py:7; tests/test_command_search.py:7; tests/test_guide_drag.py:7 (a 18 dalších); tests/test_assembly_gui.py:9; tests/test_ndt_design_gui.py:8; tests/test_assembly_access.py:7; tests/test_window_state.py:8",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "testy-ci-K4",
+  "druh": "riziko",
+  "oblast": "Testy, GitHub Actions, sestavení balíčků a výkonnostní měření",
+  "popis": "Workflow P8.3 při každé změně `assembly_window.py` nebo `tests/test_assembly_gui.py` znovu vkládá do aktuálního souboru historickou metodu `_refresh_tree_visibility` z commitu `93843f4` a srovnávač vyžaduje přesné počty volání (800/1600 čtení zdrojů, 1× viditelnost stromu, 5× analýza použití). Správná úprava okna sestavy, která změní atributy používané starou metodou nebo počet čtení zdrojů, tuto kontrolu shodí.",
+  "dukaz": ".github/workflows/p83-tree-appearance.yml:6-11, 44, 49-114; tests/compare_p83.py:67-73",
+  "zavaznost": "stredni"
+ },
+ {
+  "id": "testy-ci-K5",
+  "druh": "riziko",
+  "oblast": "Testy, GitHub Actions, sestavení balíčků a výkonnostní měření",
+  "popis": "Kontrola PR závisí na cizí síťové adrese: `fetch_onshape` stahuje STEP z gistu třetí osoby (otisk SHA-256 se hlídá, obsah tedy podvrhnout nejde), a to ve dvou úlohách u každého hotového PR měnícího `src/**` nebo `tests/**`. Smazání gistu nebo výpadek shodí workflow bez vztahu ke změně.",
+  "dukaz": "tests/p35_cross_os.py:32-42; .github/workflows/p35-cross-os.yml:6-7, 32, 51",
+  "zavaznost": "nizka"
+ },
+ {
+  "id": "testy-ci-K6",
+  "druh": "riziko",
+  "oblast": "Testy, GitHub Actions, sestavení balíčků a výkonnostní měření",
+  "popis": "Měřiče P8.1 a P8.2 jsou navázané na soukromá jména produkčního kódu (`_refresh_tree_visibility`, `_build_level`, `_shape_bytes`, `runner._active`, `runner._idle` …), ale jejich workflow běží jen při změně měřicích souborů a `tests/test_p82_profile.py` zkouší jen `Recorder`. Přejmenování v produkci se projeví až při dalším měření; dnes všech 33 cílů existuje (ověřeno hledáním v `src/`).",
+  "dukaz": "tests/profile_p8.py:81-132; tests/benchmark_p8.py:184-187; .github/workflows/p81-performance.yml:6-9; .github/workflows/p82-profile.yml:6-9",
+  "zavaznost": "nizka"
+ }
+]

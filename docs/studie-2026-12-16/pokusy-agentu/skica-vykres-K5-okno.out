@@ -1,0 +1,33 @@
+1) otevření souboru: vrátilo True; okna: []
+   stavy prvků: [('s', 'error', "Neočekávaná chyba jádra (TypeError: unhashable type: 'list')."), ('e', 'skipped', 'přeskočeno kvůli chybě v předchozím prvku')]
+   řádky stromu (text, bublina): [('✕  Skica s', "Skica s\nNeočekávaná chyba jádra (TypeError: unhashable type: 'list')."), ('·  Vysunutí e', 'Vysunutí e\npřeskočeno kvůli chybě v předchozím prvku')]
+Neočekávaná chyba:
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/881969570313/scratchpad/pokusy/skica-vykres-K5-okno.py", line 81, in <lambda>
+    QTimer.singleShot(0, lambda: returned.append(window.edit_profile(profile)))
+                                                 ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/user/SkodaCAD/src/skodacad/gui/main_window.py", line 2077, in edit_profile
+    dialog = SketcherDialog(profile, self.session.solve_profile, self, projection)
+  File "/home/user/SkodaCAD/src/skodacad/gui/sketcher.py", line 435, in __init__
+    self._resolve()
+    ~~~~~~~~~~~~~^^
+  File "/home/user/SkodaCAD/src/skodacad/gui/sketcher.py", line 888, in _resolve
+    self.solution = self._solve(target)
+                    ~~~~~~~~~~~^^^^^^^^
+  File "/home/user/SkodaCAD/src/skodacad/session.py", line 982, in solve_profile
+    solved = solve(profile, lambda value: evaluate(value, params))
+  File "/home/user/SkodaCAD/src/skodacad/solver.py", line 308, in solve
+    _check_constraint(index, constraint, {**points, **ref_points},
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      {**segments, **ref_segments}, fixed)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/SkodaCAD/src/skodacad/solver.py", line 232, in _check_constraint
+    if refs and all(ref == ORIGIN or ref in fixed for ref in refs):
+                ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/SkodaCAD/src/skodacad/solver.py", line 232, in <genexpr>
+    if refs and all(ref == ORIGIN or ref in fixed for ref in refs):
+                                     ^^^^^^^^^^^^
+TypeError: unhashable type: 'list'
+
+2) otevření skicáře nad obrysem: skicář se otevřel: []; edit_profile vrátil: []
+   zobrazená okna: [('critical', 'Neočekávaná chyba', "TypeError: unhashable type: 'list'\n\nPodrobnosti jsou v souboru:\n/tmp/claude-0/s/881969570313/scratchpad/pokusy/home/skodacad-K5-okno.log")]

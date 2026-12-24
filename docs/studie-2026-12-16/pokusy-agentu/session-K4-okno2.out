@@ -1,0 +1,3 @@
+  kolo 15: řez při t=445 ukázal 1335000; po 23 úpravách (t=468) má díl stejnou adresu -> po zapnutí řezu okno ukázalo 1335000, správně 1404000 -> ZASTARALÝ ŘEZ; panel: 'Řez je jen pohled. Model se nemění a do souboru se neukládá.'
+  kolo 21: řez při t=624 ukázal 1872000; po 2 úpravách (t=626) má díl stejnou adresu -> po zapnutí řezu okno ukázalo 1872000, správně 1878000 -> ZASTARALÝ ŘEZ; panel: 'Řez je jen pohled. Model se nemění a do souboru se neukládá.'
+  celkem 40 kol, 1165 úprav, shoda adresy 2×, zastaralý řez v okně 2×, čas 104 s

@@ -1,0 +1,3 @@
+krok 8: čára 40 %, chybí x = [-7, -6, 6, 7]; plocha 56 %, chybí x = []
+krok 4: čára 56 %, chybí x = []; plocha 64 %, chybí x = []
+krok 2: čára 64 %, chybí x = []
